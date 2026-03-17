@@ -165,45 +165,309 @@ layout: default
 <!-- HOW IT WORKS -->
 <section class="py-5 d-flex align-items-center" style="min-height: 100vh;">
     <div class="container py-4">
-        <div class="row">
-            <div class="col-md-5">
-                <h2 class="fw-bold mb-5">How It Works</h2>
-                <ol class="list-unstyled d-flex flex-column gap-4">
-                    <li class="d-flex gap-3 align-items-start">
-                        <span class="badge bg-success rounded-circle fs-6 px-3 py-2">1</span>
-                        <div>
-                            <h5 class="fw-bold mb-1">Connect your graph database</h5>
+        <h2 class="fw-bold mb-2">How It Works</h2>
+        <p class="text-secondary mb-5">Six steps from connection to explainable insight.</p>
+
+        <div class="row g-0" style="min-height: 480px;">
+
+            <!-- Left tab list -->
+            <div class="col-md-4 col-lg-3">
+                <div class="d-flex flex-column gap-1" id="hiw-tab-list" role="tablist">
+                    <button class="hiw-tab-btn active" data-hiw-target="hiw-pane-1" role="tab" aria-selected="true">
+                        <span class="hiw-step-num">1</span>
+                        <span class="hiw-step-label">🔌 Connect Your Graph Database</span>
+                    </button>
+                    <button class="hiw-tab-btn" data-hiw-target="hiw-pane-2" role="tab" aria-selected="false">
+                        <span class="hiw-step-num">2</span>
+                        <span class="hiw-step-label">🧩 Define Your Ontology</span>
+                    </button>
+                    <button class="hiw-tab-btn" data-hiw-target="hiw-pane-3" role="tab" aria-selected="false">
+                        <span class="hiw-step-num">3</span>
+                        <span class="hiw-step-label">🔎 Query Your Graph</span>
+                    </button>
+                    <button class="hiw-tab-btn" data-hiw-target="hiw-pane-4" role="tab" aria-selected="false">
+                        <span class="hiw-step-num">4</span>
+                        <span class="hiw-step-label">⚙️ Run Simulations</span>
+                    </button>
+                    <button class="hiw-tab-btn" data-hiw-target="hiw-pane-5" role="tab" aria-selected="false">
+                        <span class="hiw-step-num">5</span>
+                        <span class="hiw-step-label">📊 Analyze Impact</span>
+                    </button>
+                    <button class="hiw-tab-btn" data-hiw-target="hiw-pane-6" role="tab" aria-selected="false">
+                        <span class="hiw-step-num">6</span>
+                        <span class="hiw-step-label">🔍 Explain Results</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right content panes -->
+            <div class="col-md-8 col-lg-9 ps-md-5">
+
+                <div id="hiw-pane-1" class="hiw-pane active">
+                    <h4 class="fw-bold mb-4">🔌 Connect Your Graph Database</h4>
+                    <div class="row g-4">
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">What you do</p>
+                            <ul class="hiw-list">
+                                <li>Provide connection details (URL, credentials)</li>
+                                <li>Select query interface:
+                                    <ul>
+                                        <li>Gremlin (JanusGraph, Neptune)</li>
+                                        <li>Cypher (Neo4j, Memgraph)</li>
+                                        <li>SQL (ArcadeDB)</li>
+                                        <li>SPARQL (optional later)</li>
+                                    </ul>
+                                </li>
+                            </ul>
                         </div>
-                    </li>
-                    <li class="d-flex gap-3 align-items-start">
-                        <span class="badge bg-success rounded-circle fs-6 px-3 py-2">2</span>
-                        <div>
-                            <h5 class="fw-bold mb-1">Define your ontology</h5>
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">What Invana does</p>
+                            <ul class="hiw-list">
+                                <li>Establishes connection via connector</li>
+                                <li>Introspects schema (labels, edges, properties)</li>
+                                <li>Builds internal metadata model</li>
+                                <li>Prepares query translation layer (IR → native query)</li>
+                            </ul>
                         </div>
-                    </li>
-                    <li class="d-flex gap-3 align-items-start">
-                        <span class="badge bg-success rounded-circle fs-6 px-3 py-2">3</span>
-                        <div>
-                            <h5 class="fw-bold mb-1">Query your graph</h5>
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">Result</p>
+                            <p class="text-secondary small">Your graph becomes accessible through a unified API — no migration required.</p>
                         </div>
-                    </li>
-                    <li class="d-flex gap-3 align-items-start">
-                        <span class="badge bg-success rounded-circle fs-6 px-3 py-2">4</span>
-                        <div>
-                            <h5 class="fw-bold mb-1">Run simulations</h5>
+                    </div>
+                </div>
+
+                <div id="hiw-pane-2" class="hiw-pane">
+                    <h4 class="fw-bold mb-4">🧩 Define Your Ontology</h4>
+                    <div class="row g-4">
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">What you do</p>
+                            <ul class="hiw-list">
+                                <li>Create entity types (e.g., Country, Organization)</li>
+                                <li>Define relationships (ALLY_OF, OWNS, DEPENDS_ON)</li>
+                                <li>Add properties (GDP, risk_score)</li>
+                                <li>Define constraints (required fields, types)</li>
+                            </ul>
                         </div>
-                    </li>
-                    <li class="d-flex gap-3 align-items-start">
-                        <span class="badge bg-success rounded-circle fs-6 px-3 py-2">5</span>
-                        <div>
-                            <h5 class="fw-bold mb-1">Analyze and explain outcomes</h5>
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">What Invana does</p>
+                            <ul class="hiw-list">
+                                <li>Maps ontology → graph schema</li>
+                                <li>Validates incoming/query data against ontology</li>
+                                <li>Enables semantic queries (meaning-aware, not just structure)</li>
+                            </ul>
                         </div>
-                    </li>
-                </ol>
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">Why it matters</p>
+                            <ul class="hiw-list">
+                                <li>Standardizes your data model</li>
+                                <li>Enables consistent simulations</li>
+                                <li>Makes queries more expressive and explainable</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="hiw-pane-3" class="hiw-pane">
+                    <h4 class="fw-bold mb-4">🔎 Query Your Graph</h4>
+                    <div class="row g-4">
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">What you do</p>
+                            <ul class="hiw-list">
+                                <li>Use UI / API to query (filters, patterns, relationships)</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">What Invana does</p>
+                            <ul class="hiw-list">
+                                <li>Converts query → Query IR (internal representation)</li>
+                                <li>Translates IR → Gremlin / Cypher / SQL</li>
+                                <li>Executes on your graph database</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">Result</p>
+                            <ul class="hiw-list">
+                                <li>Backend-independent querying</li>
+                                <li>Clean abstraction over graph complexity</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="hiw-pane-4" class="hiw-pane">
+                    <h4 class="fw-bold mb-4">⚙️ Run Simulations (What-if Scenarios)</h4>
+                    <div class="row g-4">
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">What you do</p>
+                            <ul class="hiw-list">
+                                <li>Modify entities or relationships (e.g., remove alliance, add dependency)</li>
+                                <li>Create a scenario (branch)</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">What Invana does</p>
+                            <ul class="hiw-list">
+                                <li>Creates <strong>GraphDelta</strong> (change set)</li>
+                                <li>Applies changes on a virtual graph state (not original data)</li>
+                                <li>Runs impact propagation across relationships</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-4">
+                            <p class="hiw-pane-label">Examples &amp; Result</p>
+                            <ul class="hiw-list">
+                                <li>Remove alliance → see geopolitical impact</li>
+                                <li>Add supplier → see supply chain changes</li>
+                            </ul>
+                            <p class="text-secondary small mt-2">Safe experimentation and decision testing before real-world action.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="hiw-pane-5" class="hiw-pane">
+                    <h4 class="fw-bold mb-4">📊 Analyze Impact</h4>
+                    <div class="row g-4">
+                        <div class="col-sm-6">
+                            <p class="hiw-pane-label">What Invana does</p>
+                            <ul class="hiw-list">
+                                <li>Traverses affected nodes and edges</li>
+                                <li>Calculates influence / dependency spread</li>
+                                <li>Generates structured outputs: tables, ranked entities, affected subgraphs</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="hiw-pane-label">UI experience</p>
+                            <ul class="hiw-list">
+                                <li>Click a row → see graph context</li>
+                                <li>Filter → results update instantly</li>
+                                <li>Compare scenarios side-by-side</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="hiw-pane-6" class="hiw-pane">
+                    <h4 class="fw-bold mb-4">🔍 Explain Results</h4>
+                    <div class="row g-4">
+                        <div class="col-sm-6">
+                            <p class="hiw-pane-label">What Invana does</p>
+                            <ul class="hiw-list">
+                                <li>Tracks execution steps: traversal paths, rules applied, simulation changes</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="hiw-pane-label">Output</p>
+                            <ul class="hiw-list">
+                                <li>"Why this result?" → path-based explanation</li>
+                                <li>"What changed?" → before vs after diff</li>
+                                <li>Decision trace (step-by-step reasoning)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
 </section>
+
+<style>
+/* ── How It Works: vertical tab layout ── */
+.hiw-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-left: 3px solid transparent;
+    padding: 12px 16px;
+    text-align: left;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    color: #6c757d;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+.hiw-tab-btn:hover {
+    background: rgba(25, 135, 84, 0.06);
+    color: #198754;
+    border-left-color: rgba(25, 135, 84, 0.3);
+}
+.hiw-tab-btn.active {
+    background: rgba(25, 135, 84, 0.08);
+    border-left-color: #198754;
+    color: #198754;
+    font-weight: 600;
+}
+.hiw-step-num {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e9f5ee;
+    color: #198754;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.hiw-tab-btn.active .hiw-step-num {
+    background: #198754;
+    color: #fff;
+}
+.hiw-step-label {
+    flex: 1;
+}
+
+/* Content panes */
+.hiw-pane { display: none; }
+.hiw-pane.active { display: block; }
+
+.hiw-pane-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #198754;
+    margin-bottom: 8px;
+}
+.hiw-list {
+    padding-left: 1.1rem;
+    margin: 0;
+    color: #495057;
+    font-size: 0.875rem;
+    line-height: 1.7;
+}
+.hiw-list li {
+    margin-bottom: 4px;
+}
+</style>
+
+<script>
+(function () {
+    var tabList = document.getElementById('hiw-tab-list');
+    if (!tabList) return;
+    tabList.addEventListener('click', function (e) {
+        var btn = e.target.closest('.hiw-tab-btn');
+        if (!btn) return;
+        // deactivate all
+        tabList.querySelectorAll('.hiw-tab-btn').forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.hiw-pane').forEach(function (p) {
+            p.classList.remove('active');
+        });
+        // activate clicked
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        var pane = document.getElementById(btn.dataset.hiwTarget);
+        if (pane) pane.classList.add('active');
+    });
+})();
+</script>
 
 <!-- USE CASES -->
 <section class="bg-body-tertiary border-top d-flex align-items-center" style="min-height: 100vh;">
