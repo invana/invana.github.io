@@ -4,251 +4,364 @@ title: {{site.title}}
 description: {{site.description}}
 ---
 
-
-<section class="hero-banner  " role="main"> <!--  h-100 -->
-    <!-- style="min-height: calc(100% - 50px);"> -->
-    <div class="container   h-100 ">
-        <div class="row mb-5  hero-text">
-            <div class="col-md-10  col-sm-12 ">
+<!-- HERO -->
+<section class="hero-banner d-flex align-items-center" role="main" style="min-height: 100vh; padding-bottom: 4rem;">
+    <div class="container">
+        <div class="row mb-5 hero-text">
+            <div class="col-md-10 col-sm-12">
                 <p>
                     <span class="badge rounded-pill text-bg-success">Under active development</span>
                 </p>
-                <h1 class="fw-bold">{{site.home_title}}</h1>
+                <h1 class="fw-bold">Build Intelligence Into Your Systems</h1>
                 <p class="fs-4 lh-base text-secondary">
-                    High-performance graph query engine and visualisations for curious people.
+                    Invana is an ontology-driven data operating system to model, simulate, and understand
+                    complex systems—without black boxes.
                 </p>
-                <!-- <a href="#toolkit-overview" class="btn btn-lg btn-outline-secondary mb-5">Know more</a> -->
+                <div class="d-flex gap-3 mt-4">
+                    <a href="https://github.com/invana" class="btn btn-success btn-lg">Get Started</a>
+                    <a href="https://github.com/invana/invana-studio" class="btn btn-outline-secondary btn-lg">View Demo</a>
+                </div>
+                <div class="d-flex gap-4 mt-4">
+                    <span class="text-secondary small"><strong class="text-body">✦</strong> Ontology-driven</span>
+                    <span class="text-secondary small"><strong class="text-body">✦</strong> Explainable by design</span>
+                    <span class="text-secondary small"><strong class="text-body">✦</strong> Simulation-ready</span>
+                </div>
             </div>
-            <div class="col-md-12 mt-3">
+        </div>
+    </div>
+</section>
+
+<!-- PROBLEM → SOLUTION -->
+<section class="border-top py-5">
+    <div class="container py-4">
+
+        <p class="text-uppercase text-secondary small fw-semibold mb-5 letter-spacing-wide">The challenge &amp; our answer</p>
+
+        <div class="row g-0 align-items-stretch">
+
+            <!-- LEFT: Problem -->
+            <div class="col-md-5 pe-md-5">
+                <div class="border-start border-danger border-3 ps-4 pb-2 mb-4">
+                    <p class="text-danger small fw-semibold text-uppercase mb-1">The Problem</p>
+                    <h2 class="fw-bold lh-sm">Most systems answer questions. They don't understand impact.</h2>
+                </div>
+                <div class="d-flex flex-column gap-3 mt-4">
+                    <div class="d-flex gap-3 align-items-start">
+                        <span class="text-danger fw-bold mt-1" style="min-width:16px">✗</span>
+                        <p class="mb-0 text-secondary">Data is fragmented across systems</p>
+                    </div>
+                    <div class="d-flex gap-3 align-items-start">
+                        <span class="text-danger fw-bold mt-1" style="min-width:16px">✗</span>
+                        <p class="mb-0 text-secondary">AI systems operate as black boxes</p>
+                    </div>
+                    <div class="d-flex gap-3 align-items-start">
+                        <span class="text-danger fw-bold mt-1" style="min-width:16px">✗</span>
+                        <p class="mb-0 text-secondary">No way to simulate decisions before acting</p>
+                    </div>
+                    <div class="d-flex gap-3 align-items-start">
+                        <span class="text-danger fw-bold mt-1" style="min-width:16px">✗</span>
+                        <p class="mb-0 text-secondary">Hard to trace <em>why</em> something happened</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIVIDER -->
+            <div class="col-md-2 d-flex align-items-center justify-content-center py-4 py-md-0">
+                <div class="d-none d-md-flex flex-column align-items-center gap-2 text-secondary">
+                    <div style="width:1px; height:60px; background: linear-gradient(to bottom, transparent, currentColor);"></div>
+                    <span class="fw-bold fs-4 text-success">→</span>
+                    <div style="width:1px; height:60px; background: linear-gradient(to top, transparent, currentColor);"></div>
+                </div>
+                <span class="d-md-none text-success fw-bold fs-2">↓</span>
+            </div>
+
+            <!-- RIGHT: Solution -->
+            <div class="col-md-5 ps-md-5">
+                <div class="border-start border-success border-3 ps-4 pb-2 mb-4">
+                    <p class="text-success small fw-semibold text-uppercase mb-1">Invana's Answer</p>
+                    <h2 class="fw-bold lh-sm">Turn your data into a living, explainable system</h2>
+                </div>
+                <div class="d-flex flex-column gap-3 mt-4">
+                    <div class="d-flex gap-3 align-items-start">
+                        <span class="text-success fw-bold mt-1" style="min-width:16px">✓</span>
+                        <p class="mb-0">Model your world as a <strong>graph + ontology</strong></p>
+                    </div>
+                    <div class="d-flex gap-3 align-items-start">
+                        <span class="text-success fw-bold mt-1" style="min-width:16px">✓</span>
+                        <p class="mb-0">Run <strong>what-if simulations</strong></p>
+                    </div>
+                    <div class="d-flex gap-3 align-items-start">
+                        <span class="text-success fw-bold mt-1" style="min-width:16px">✓</span>
+                        <p class="mb-0">Generate <strong>traceable, explainable outcomes</strong></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+ 
+<!-- CORE FEATURES -->
+<section class="bg-body-tertiary border-top py-5">
+    <div class="container py-4">
+        <h2 class="fw-bold mb-5">Core Features</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <div class="fs-2 mb-3">🧩</div>
+                        <h3 class="h5 fw-bold">Ontology-Driven Modeling</h3>
+                        <p class="text-secondary">Define entities, relationships, constraints, and rules that reflect your real-world system.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <div class="fs-2 mb-3">🔗</div>
+                        <h3 class="h5 fw-bold">Unified Graph + Identity Layer</h3>
+                        <p class="text-secondary">Connect data across sources with a global identity system that resolves entities consistently.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <div class="fs-2 mb-3">🔎</div>
+                        <h3 class="h5 fw-bold">Federated Query Engine</h3>
+                        <p class="text-secondary">Query across graph, vector, and document stores using a unified abstraction layer.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <div class="fs-2 mb-3">⚙️</div>
+                        <h3 class="h5 fw-bold">Simulation Engine</h3>
+                        <p class="text-secondary">Run scenarios and understand impact before making decisions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <div class="fs-2 mb-3">🔍</div>
+                        <h3 class="h5 fw-bold">Explainability Engine</h3>
+                        <p class="text-secondary">Trace every result—see exactly how and why outcomes occur.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <div class="fs-2 mb-3">📊</div>
+                        <h3 class="h5 fw-bold">Interactive Graph UI</h3>
+                        <p class="text-secondary">Explore, visualize, and manipulate your system in real time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-md-5">
+                <h2 class="fw-bold mb-5">How It Works</h2>
+                <ol class="list-unstyled d-flex flex-column gap-4">
+                    <li class="d-flex gap-3 align-items-start">
+                        <span class="badge bg-success rounded-circle fs-6 px-3 py-2">1</span>
+                        <div>
+                            <h5 class="fw-bold mb-1">Connect your data</h5>
+                            <p class="text-secondary mb-0">Plug in any source—databases, APIs, streams.</p>
+                        </div>
+                    </li>
+                    <li class="d-flex gap-3 align-items-start">
+                        <span class="badge bg-success rounded-circle fs-6 px-3 py-2">2</span>
+                        <div>
+                            <h5 class="fw-bold mb-1">Define your ontology</h5>
+                            <p class="text-secondary mb-0">Model entities, relationships, rules, and constraints.</p>
+                        </div>
+                    </li>
+                    <li class="d-flex gap-3 align-items-start">
+                        <span class="badge bg-success rounded-circle fs-6 px-3 py-2">3</span>
+                        <div>
+                            <h5 class="fw-bold mb-1">Link entities via identity graph</h5>
+                            <p class="text-secondary mb-0">Resolve and unify entities across all sources.</p>
+                        </div>
+                    </li>
+                    <li class="d-flex gap-3 align-items-start">
+                        <span class="badge bg-success rounded-circle fs-6 px-3 py-2">4</span>
+                        <div>
+                            <h5 class="fw-bold mb-1">Query and simulate</h5>
+                            <p class="text-secondary mb-0">Ask questions and run what-if scenarios.</p>
+                        </div>
+                    </li>
+                    <li class="d-flex gap-3 align-items-start">
+                        <span class="badge bg-success rounded-circle fs-6 px-3 py-2">5</span>
+                        <div>
+                            <h5 class="fw-bold mb-1">Analyze and explain outcomes</h5>
+                            <p class="text-secondary mb-0">Understand results with full traceability.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- USE CASES -->
+<section class="bg-body-tertiary border-top py-5">
+    <div class="container py-4">
+        <h2 class="fw-bold mb-5">Use Cases</h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <div class="fs-2 mb-2">🛡️</div>
+                        <h3 class="h5 fw-bold">Geopolitical / Defense Analysis</h3>
+                        <ul class="text-secondary ps-3 mt-2">
+                            <li>Model alliances, risks, and dependencies</li>
+                            <li>Simulate policy or conflict scenarios</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <div class="fs-2 mb-2">💰</div>
+                        <h3 class="h5 fw-bold">Financial Risk & Network Analysis</h3>
+                        <ul class="text-secondary ps-3 mt-2">
+                            <li>Understand entity relationships and exposure</li>
+                            <li>Simulate cascading failures</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <div class="fs-2 mb-2">🚚</div>
+                        <h3 class="h5 fw-bold">Supply Chain Intelligence</h3>
+                        <ul class="text-secondary ps-3 mt-2">
+                            <li>Track dependencies across systems</li>
+                            <li>Predict disruption impact</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <div class="fs-2 mb-2">🧠</div>
+                        <h3 class="h5 fw-bold">Knowledge Graph + Explainable Search</h3>
+                        <ul class="text-secondary ps-3 mt-2">
+                            <li>Build intelligent search systems</li>
+                            <li>Provide reasoning behind results</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY INVANA -->
+<section class="py-5">
+    <div class="container py-4">
+        <h2 class="fw-bold mb-5">Why Invana</h2>
+        <div class="row">
+            <div class="col-md-8">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Traditional Tools</th>
+                            <th class="text-success">Invana</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-secondary">Static dashboards</td>
+                            <td>Dynamic simulations</td>
+                        </tr>
+                        <tr>
+                            <td class="text-secondary">Black-box AI</td>
+                            <td>Explainable logic</td>
+                        </tr>
+                        <tr>
+                            <td class="text-secondary">Data silos</td>
+                            <td>Unified graph + ontology</td>
+                        </tr>
+                        <tr>
+                            <td class="text-secondary">Query → answer</td>
+                            <td>Query → simulate → explain</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BUILT FOR BUILDERS -->
+<section class="bg-body-tertiary border-top py-5">
+    <div class="container py-4">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2 class="fw-bold mb-4">Built for Builders</h2>
+                <ul class="list-unstyled d-flex flex-column gap-2 fs-5">
+                    <li>✦ Modular architecture (<code>pip install invana[...]</code>)</li>
+                    <li>✦ Pluggable graph backends (Gremlin / Cypher)</li>
+                    <li>✦ API-first design</li>
+                    <li>✦ Extend with custom connectors</li>
+                </ul>
+            </div>
+            <div class="col-md-6 mt-4 mt-md-0">
                 <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <h4 class="h5 fw-bold">Invana Engine </h4>
-                        <p class="fs-5 text-secondary">Query engine for graph databases with GraphQL abilities</p>
+                    <div class="col-6 mb-3">
                         <a href="https://github.com/invana/invana-engine">
                             <img alt="GitHub Repo stars"
                                 src="https://img.shields.io/github/stars/invana/invana-engine?style=flat">
                         </a>
-
+                        <p class="small text-secondary mt-1 mb-0">invana-engine</p>
                     </div>
-                    <div class="col-md-4 mb-3">
-                        <h4 class="h5 fw-bold">Invana Studio</h4>
-                        <p class="fs-5 text-secondary">Data Navigator for connected data through time and space </p>
+                    <div class="col-6 mb-3">
                         <a href="https://github.com/invana/invana-studio">
                             <img alt="GitHub Repo stars"
                                 src="https://img.shields.io/github/stars/invana/invana-studio?style=flat">
                         </a>
+                        <p class="small text-secondary mt-1 mb-0">invana-studio</p>
                     </div>
                 </div>
+                <h5 class="mt-2 mb-3">Supported backends</h5>
+                <nav class="nav flex-wrap gap-2">
+                    {% for vendor in site.data.vendors %}
+                        <a href="{{vendor.url}}" target="_blank" title="{{vendor.title}}"
+                            class="nav-link ps-0 text-decoration-none text-reset">
+                            <img src="{{vendor.logo}}" class="img-fluid" alt="{{vendor.title}}">
+                        </a>
+                    {% endfor %}
+                </nav>
             </div>
-
- 
-        </div>
-        <!-- <hr> -->
-        <div class="row mt-5 mb-5">
-                <div class="col-md-12 mt-1 mb-3">
-                    <h5 class="mb-2">Supported databases</h5>
-                </div>
-                <div class="col-md-12">
-                    <nav class="nav">
-                        {% for vendor in site.data.vendors %}
-                            <a href="{{vendor.url}}" target="_blank" title="{{vendor.title}}"
-                            class="nav-link ps-0 text-decoration-none text-reset text-underline-0">
-                                <img src="{{vendor.logo}}" class="img-fluid" alt="{{vendor.title}}">
-                                <!-- <h6 class="mt-2 small">{{vendor.title}}</h6> -->
-                            </a>
-                        {% endfor %}
-                    </nav>
-                </div>     
         </div>
     </div>
- 
 </section>
 
-
-
-
-<!-- <section id="toolkit-overview" class=" h-100">
-    <div class="container h-100">
-        <div class="row ">
-            <div class="col-md-8 col-sm-12 mt-5 pt-5">
-                <div class="clearfix mt-5 mb-5"></div>
-                <h2 class="fw-bold  text-success">Enjoy Analytics like your favorite Game</h2>
-                <p class="fs-5 lh-base"> Our core capabilities helps you focus on the data analytics,
-                    simplifying your data development activities.</p>
-            </div>
+<!-- CTA -->
+<section class="py-5">
+    <div class="container py-4 text-center">
+        <h2 class="fw-bold mb-3">Start Building Intelligent Systems</h2>
+        <p class="fs-5 text-secondary mb-4">
+            Turn your data into a system that can analyze, simulate, and explain itself.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="https://github.com/invana" class="btn btn-success btn-lg">Try Invana</a>
+            <a href="https://github.com/invana/invana-engine" class="btn btn-outline-secondary btn-lg">View Documentation</a>
+            <a href="https://discord.gg/ebv9kgxW" class="btn btn-outline-secondary btn-lg">Join Community</a>
         </div>
-        <div class="row  mt-5 mb-5">
-            <div class="col-md-4">
-                <h3 class="h5 fw-bold">Stitch and Model data</h3>
-                <p>A simplified, single programming model for your connected data.</p>
-            </div>
-            <div class="col-md-4">
-                <h3 class="h5 fw-bold">Interactive search engine</h3>
-                <p></p>
-            </div>
-            <div class="col-md-4">
-                <h3 class="h5 fw-bold">Beautiful UI & Data representations</h3>
-            </div>
-        </div>
+        <p class="mt-5 text-secondary fst-italic fs-5">Model. Simulate. Understand.</p>
     </div>
-</section> -->
-
-
-<!-- <section id="know-more">
-    <div class="container pt-5 pb-5">
-        <div class="row   mt-5">
-
-            <div class="col-md-12  mt-5">
-                <h2 class="fw-bold text-success">Powering research and analytics methodologies</h2>
-
-            </div>
-            <div class="col-md-8 col-sm-12   mb-5">
-                <p class="fs-4 lh-base">Our core capabilities helps you focus on the data science, simplifying your data
-                    development and analytics activities.</p>
-            </div>
-
-            <div class="col-md-12 mt-5">
-                <div class="row">
-                    <div class="col-md-6 mb-4">
-                        <h3 class="fw-bold "> <i class="bi bi-rocket-takeoff "></i> Stitch and Model your data</h3>
-                        <p class="fs-5 lh-base">Model your data as knowledge graphs - entity and relationships with
-                            properties. Model multiple sources data into Unified Schema.</p>
-                    </div>
-                    <div class="col-md-6 mb-4">
-                        <h3 class="fw-bold  "> <i class="bi bi-rocket-takeoff "></i> Search & Traverse</h3>
-                        <p class="fs-5 lh-base">Instantly build and ship all your data as secured GraphQL API; making
-                            your data model integrations ready.</p>
-                    </div>
-                    <div class="col-md-6 mb-4">
-                        <h3 class="fw-bold h4"> <i class="bi bi-rocket-takeoff "></i> Stitch your data sources</h3>
-                        <p class="fs-5 lh-base">
-                            Connect all your data from your apps, tools,
-                            datasets, data and AI pipelines using Python and GraphQL API.
-                        </p>
-                    </div>
-                    <div class="col-md-6 mb-4">
-                        <h3 class="fw-bold h4"> <i class="bi bi-rocket-takeoff "></i> Automate Insights and Inferences
-                        </h3>
-
-                        <p class="fs-5 lh-base">Schedule investigations with pattern recognition and rule-based
-                            algorithms on your data .</p>
-                    </div>
-                    <div class="col-md-6 mb-4">
-                        <h3 class="fw-bold h4"> <i class="bi bi-rocket-takeoff "></i> Interactive Graph search </h3>
-                        <p class="fs-5 lh-base">Extend your curiosity by traversing and filtering through the entities
-                            and relationships interactively with out code. </p>
-                    </div>
-                    <div class="col-md-6 mb-4">
-                        <h3 class="fw-bold h4"> <i class="bi bi-rocket-takeoff "></i> Visualisations and Annotations
-                        </h3>
-                        <p class="fs-5 lh-base">Visualise, interact and annotate entities and relationships to generate
-                            intuitive and meaningful data representation. </p>
-                    </div>
-                    <div class="col-md-6 mb-4">
-                        <h3 class="fw-bold h4"> <i class="bi bi-rocket-takeoff "></i> Publish your work, make it
-                            re-usable </h3>
-                        <p class="fs-5 lh-base">Publish and share your data models, integrations and visualisations.</p>
-                    </div>
-
-
-                </div>
-
-            </div>
-        </div>
-    </div>
-</section> -->
-
-
-<!-- <section>
-    <div class="container pt-5" id="how-it-works">
-        <div class="row mt-5">
-            <div class="col-md-4">
-                <h2 class="fw-bold text-success">Connect your data</h2>
-            </div>
-            <div class="col-md-8">
-                {% include api-usage.html %}
-            </div>
-        </div>
-    </div>
-</section> -->
-
-
-
-
-
-
-<!-- <section id="ecosystem" class="mb-5">
- 
-    <div class="container pt-5 pb-5">
-        <div class="row">
-            <div class="col-12 mt-5">
-                <hr class="mb-5">
-            </div>
-        </div>
-        <div class="row text-center ">
- 
-
-            <div class="col-md-12   mb-3 mt-5 ">
-                <h2 class="fw-bold text-success">Ecosytem</h2>
-                <p class="fs-5 mb-5">Integrate Invana with your web applications and data analytics pipelines.</p>
-            </div>
-            <div class="col-md-6 ">
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="h5 mb-2 mt-2">Supported graph data backends</h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="row mt-3 justify-content-md-center">
-
- 
-                            {% for vendor in site.data.vendors %}
-                            <div class="col-md-3 mt-1 col-sm-6 col-6 mb-4">
-                                <a href="{{vendor.url}}" target="_blank"
-                                    class="text-decoration-none text-reset text-underline-0">
-                                    <img src="{{vendor.logo}}" class="img-fluid" alt="{{vendor.title}}">
-                                    <h6 class="mt-2 small">{{vendor.title}}</h6>
-                                </a>
-                            </div>
-                            {% endfor %}
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 ">
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="h5 mb-2 mt-2">integrations</h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="row mt-3 justify-content-md-center">
-
-                            {% for vendor in site.data.integrations %}
-                            <div class="col-md-3 mt-1 col-sm-6 col-6 mb-4">
-                                <a href="{{vendor.url}}" target="_blank"
-                                    class="text-decoration-none text-reset text-underline-0">
-                                    <img src="{{vendor.logo}}" class="img-fluid" alt="{{vendor.title}}">
-                                    <h6 class="mt-2 small">{{vendor.title}}</h6>
-                                </a>
-                            </div>
-                            {% endfor %}
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>  
-
-
-
-
-
-<div class="clearfix mt-5 mb-5"></div>
-
-<!-- <section class=" bg-body-tertiary border-top mt-5 ">
-    <div class="container">
-        {% include build-first-graph.html %}
-    </div>
-</section> -->
+</section>
