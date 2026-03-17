@@ -1,7 +1,5 @@
 ---
 layout: default
-title: {{site.title}}
-description: {{site.description}}
 ---
 
 <!-- HERO -->
@@ -111,16 +109,16 @@ description: {{site.description}}
                     <div class="card-body">
                         <div class="fs-2 mb-3">🧩</div>
                         <h3 class="h5 fw-bold">Ontology-Driven Modeling</h3>
-                        <p class="text-secondary">Define entities, relationships, constraints, and rules that reflect your real-world system.</p>
+                        <p class="text-secondary">Define entities, relationships, constraints, and rules that reflect your real-world system—on top of your existing graph.</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="card h-100 border-0 shadow-sm p-3">
                     <div class="card-body">
-                        <div class="fs-2 mb-3">🔗</div>
-                        <h3 class="h5 fw-bold">Unified Graph + Identity Layer</h3>
-                        <p class="text-secondary">Connect data across sources with a global identity system that resolves entities consistently.</p>
+                        <div class="fs-2 mb-3">🔌</div>
+                        <h3 class="h5 fw-bold">Graph Integration Layer</h3>
+                        <p class="text-secondary">Connect your own graph database (Neo4j, JanusGraph, ArcadeDB) using Gremlin, Cypher, or SQL.</p>
                     </div>
                 </div>
             </div>
@@ -128,8 +126,8 @@ description: {{site.description}}
                 <div class="card h-100 border-0 shadow-sm p-3">
                     <div class="card-body">
                         <div class="fs-2 mb-3">🔎</div>
-                        <h3 class="h5 fw-bold">Federated Query Engine</h3>
-                        <p class="text-secondary">Query across graph, vector, and document stores using a unified abstraction layer.</p>
+                        <h3 class="h5 fw-bold">Query Engine</h3>
+                        <p class="text-secondary">Query your graph using a unified abstraction layer, independent of the underlying query language.</p>
                     </div>
                 </div>
             </div>
@@ -138,7 +136,7 @@ description: {{site.description}}
                     <div class="card-body">
                         <div class="fs-2 mb-3">⚙️</div>
                         <h3 class="h5 fw-bold">Simulation Engine</h3>
-                        <p class="text-secondary">Run scenarios and understand impact before making decisions.</p>
+                        <p class="text-secondary">Run scenarios by modifying graph states, branching possibilities, and analyzing impact before making decisions.</p>
                     </div>
                 </div>
             </div>
@@ -147,7 +145,7 @@ description: {{site.description}}
                     <div class="card-body">
                         <div class="fs-2 mb-3">🔍</div>
                         <h3 class="h5 fw-bold">Explainability Engine</h3>
-                        <p class="text-secondary">Trace every result—see exactly how and why outcomes occur.</p>
+                        <p class="text-secondary">Trace every result—see exactly how and why outcomes occur through paths, rules, and changes.</p>
                     </div>
                 </div>
             </div>
@@ -156,7 +154,7 @@ description: {{site.description}}
                     <div class="card-body">
                         <div class="fs-2 mb-3">📊</div>
                         <h3 class="h5 fw-bold">Interactive Graph UI</h3>
-                        <p class="text-secondary">Explore, visualize, and manipulate your system in real time.</p>
+                        <p class="text-secondary">Explore, visualize, and manipulate your graph and simulations in real time.</p>
                     </div>
                 </div>
             </div>
@@ -174,36 +172,31 @@ description: {{site.description}}
                     <li class="d-flex gap-3 align-items-start">
                         <span class="badge bg-success rounded-circle fs-6 px-3 py-2">1</span>
                         <div>
-                            <h5 class="fw-bold mb-1">Connect your data</h5>
-                            <p class="text-secondary mb-0">Plug in any source—databases, APIs, streams.</p>
+                            <h5 class="fw-bold mb-1">Connect your graph database</h5>
                         </div>
                     </li>
                     <li class="d-flex gap-3 align-items-start">
                         <span class="badge bg-success rounded-circle fs-6 px-3 py-2">2</span>
                         <div>
                             <h5 class="fw-bold mb-1">Define your ontology</h5>
-                            <p class="text-secondary mb-0">Model entities, relationships, rules, and constraints.</p>
                         </div>
                     </li>
                     <li class="d-flex gap-3 align-items-start">
                         <span class="badge bg-success rounded-circle fs-6 px-3 py-2">3</span>
                         <div>
-                            <h5 class="fw-bold mb-1">Link entities via identity graph</h5>
-                            <p class="text-secondary mb-0">Resolve and unify entities across all sources.</p>
+                            <h5 class="fw-bold mb-1">Query your graph</h5>
                         </div>
                     </li>
                     <li class="d-flex gap-3 align-items-start">
                         <span class="badge bg-success rounded-circle fs-6 px-3 py-2">4</span>
                         <div>
-                            <h5 class="fw-bold mb-1">Query and simulate</h5>
-                            <p class="text-secondary mb-0">Ask questions and run what-if scenarios.</p>
+                            <h5 class="fw-bold mb-1">Run simulations</h5>
                         </div>
                     </li>
                     <li class="d-flex gap-3 align-items-start">
                         <span class="badge bg-success rounded-circle fs-6 px-3 py-2">5</span>
                         <div>
                             <h5 class="fw-bold mb-1">Analyze and explain outcomes</h5>
-                            <p class="text-secondary mb-0">Understand results with full traceability.</p>
                         </div>
                     </li>
                 </ol>
@@ -235,7 +228,7 @@ description: {{site.description}}
                         <div class="fs-2 mb-2">💰</div>
                         <h3 class="h5 fw-bold">Financial Risk & Network Analysis</h3>
                         <ul class="text-secondary ps-3 mt-2">
-                            <li>Understand entity relationships and exposure</li>
+                            <li>Understand relationships and exposure</li>
                             <li>Simulate cascading failures</li>
                         </ul>
                     </div>
@@ -278,22 +271,22 @@ description: {{site.description}}
                 <table class="table table-bordered align-middle">
                     <thead class="table-light">
                         <tr>
-                            <th>Traditional Tools</th>
+                            <th>Traditional Graph Usage</th>
                             <th class="text-success">Invana</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="text-secondary">Static dashboards</td>
+                            <td class="text-secondary">Static relationship queries</td>
                             <td>Dynamic simulations</td>
                         </tr>
                         <tr>
-                            <td class="text-secondary">Black-box AI</td>
+                            <td class="text-secondary">Black-box AI on top</td>
                             <td>Explainable logic</td>
                         </tr>
                         <tr>
-                            <td class="text-secondary">Data silos</td>
-                            <td>Unified graph + ontology</td>
+                            <td class="text-secondary">Schema without meaning</td>
+                            <td>Ontology-driven models</td>
                         </tr>
                         <tr>
                             <td class="text-secondary">Query → answer</td>
@@ -314,9 +307,9 @@ description: {{site.description}}
                 <h2 class="fw-bold mb-4">Built for Builders</h2>
                 <ul class="list-unstyled d-flex flex-column gap-2 fs-5">
                     <li>✦ Modular architecture (<code>pip install invana[...]</code>)</li>
-                    <li>✦ Pluggable graph backends (Gremlin / Cypher)</li>
+                    <li>✦ Works with your graph (no migration needed)</li>
+                    <li>✦ Pluggable backends (Gremlin / Cypher / SQL)</li>
                     <li>✦ API-first design</li>
-                    <li>✦ Extend with custom connectors</li>
                 </ul>
             </div>
             <div class="col-md-6 mt-4 mt-md-0">
@@ -355,13 +348,14 @@ description: {{site.description}}
     <div class="container py-4 text-center">
         <h2 class="fw-bold mb-3">Start Building Intelligent Systems</h2>
         <p class="fs-5 text-secondary mb-4">
-            Turn your data into a system that can analyze, simulate, and explain itself.
+            Turn your graph into a system that can analyze, simulate, and explain itself.
         </p>
         <div class="d-flex gap-3 justify-content-center flex-wrap">
             <a href="https://github.com/invana" class="btn btn-success btn-lg">Try Invana</a>
             <a href="https://github.com/invana/invana-engine" class="btn btn-outline-secondary btn-lg">View Documentation</a>
             <a href="https://discord.gg/ebv9kgxW" class="btn btn-outline-secondary btn-lg">Join Community</a>
         </div>
-        <p class="mt-5 text-secondary fst-italic fs-5">Model. Simulate. Understand.</p>
+        <p class="mt-5 text-secondary mb-1 fst-italic fs-5">Model. Simulate. Understand.</p>
+        <p class="text-secondary small">Invana is an open, ontology-driven platform for building explainable, simulation-ready systems on top of graph data.</p>
     </div>
 </section>

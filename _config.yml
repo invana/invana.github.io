@@ -18,11 +18,17 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Invana
+# title: Invana
+
+title: Build Intelligence Into Your Systems
+description: >- # this means to ignore newlines until "baseurl:"
+ Invana is an ontology-driven data operating system to model, simulate, and understand complex systems—without black boxes
+
+
 email: hi@invana.io
 home_title: Opensource Thinker's Toolkit
-description: >- # this means to ignore newlines until "baseurl:"
-  High-performance graph query engine and visualisations for curious people.
+# description: >- # this means to ignore newlines until "baseurl:"
+#   High-performance graph query engine and visualisations for curious people.
 
 vision_statement: Building toolkit to detect and analyse the patterns.
 
