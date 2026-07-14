@@ -171,17 +171,19 @@ export function HowItWorks() {
     <Tabs
       defaultValue={steps[0].id}
       orientation="vertical"
-      className="grid gap-6 md:grid-cols-[260px_1fr]"
+      className="grid gap-8 md:grid-cols-[300px_minmax(0,1fr)]"
     >
-      <TabsList className="flex h-auto w-full flex-col items-stretch gap-1 bg-transparent p-0">
+      <TabsList className="flex h-auto w-full min-w-0 flex-col items-stretch gap-1.5 bg-transparent p-0">
         {steps.map((step, i) => (
           <TabsTrigger
             key={step.id}
             value={step.id}
-            className="justify-start gap-3 rounded-md border-l-2 border-transparent px-4 py-3 text-left data-[state=active]:border-primary data-[state=active]:bg-secondary"
+            className="h-auto w-full min-w-0 items-start justify-start gap-3 whitespace-normal rounded-lg border-l-2 border-transparent px-4 py-3 text-left leading-snug data-[state=active]:border-primary data-[state=active]:bg-secondary"
           >
-            <span aria-hidden>{step.icon}</span>
-            <span className="font-medium">
+            <span aria-hidden className="mt-0.5 shrink-0">
+              {step.icon}
+            </span>
+            <span className="min-w-0 font-medium">
               {i + 1}. {step.title}
             </span>
           </TabsTrigger>
@@ -189,28 +191,28 @@ export function HowItWorks() {
       </TabsList>
 
       {steps.map((step) => (
-        <TabsContent key={step.id} value={step.id} className="mt-0">
-          <div className="rounded-lg border border-border bg-card p-6">
-            <h3 className="flex items-center gap-2 text-xl font-bold">
+        <TabsContent key={step.id} value={step.id} className="mt-0 min-w-0">
+          <div className="rounded-xl border border-border bg-card p-8">
+            <h3 className="flex items-center gap-2.5 text-2xl font-bold">
               <span aria-hidden>{step.icon}</span>
               {step.title}
             </h3>
-            <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
               {step.columns.map((col) => (
                 <div key={col.heading}>
-                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {col.heading}
                   </div>
-                  <ul className="mt-2 space-y-1.5 text-sm">
+                  <ul className="mt-3 space-y-2.5 text-sm">
                     {col.items.map((item, idx) => (
-                      <li key={idx} className="flex gap-2">
-                        <span className="mt-1 size-1.5 shrink-0 rounded-full bg-primary" />
+                      <li key={idx} className="flex gap-2.5">
+                        <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                   {col.note && (
-                    <p className="mt-3 text-sm text-muted-foreground">
+                    <p className="mt-4 text-sm text-muted-foreground">
                       {col.note}
                     </p>
                   )}
