@@ -14,14 +14,14 @@ export default async function BlogIndex(props: {
   );
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16">
-      <h1 className="text-4xl font-bold">Blog</h1>
-      <p className="mt-2 text-muted-foreground">
+    <div className="mx-auto max-w-4xl px-6 py-20">
+      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Blog</h1>
+      <p className="mt-4 text-muted-foreground">
         Product updates and engineering notes.
       </p>
 
       {/* Tag filter */}
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-8 flex flex-wrap gap-2">
         <TagChip active={!tag} href="/blog">
           All
         </TagChip>
@@ -32,18 +32,18 @@ export default async function BlogIndex(props: {
         ))}
       </div>
 
-      <ul className="mt-10 flex flex-col divide-y divide-border">
+      <ul className="mt-12 flex flex-col divide-y divide-border">
         {posts.map((post) => (
-          <li key={post.url} className="py-6">
+          <li key={post.url} className="py-8">
             <Link href={post.url} className="group block">
               <div className="text-sm text-muted-foreground">
                 {formatDate(post.data.date)}
               </div>
-              <h2 className="mt-1 text-xl font-semibold group-hover:text-primary">
+              <h2 className="mt-2 text-2xl font-semibold group-hover:text-primary">
                 {post.data.title}
               </h2>
               {post.data.description && (
-                <p className="mt-1 text-muted-foreground">
+                <p className="mt-2 text-muted-foreground">
                   {post.data.description}
                 </p>
               )}

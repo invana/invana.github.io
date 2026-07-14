@@ -24,7 +24,7 @@ export default async function IntegrationDetail(props: {
   if (!i) notFound();
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16">
+    <div className="mx-auto max-w-3xl px-6 py-20">
       <Link
         href="/integrations"
         className="text-sm text-muted-foreground hover:text-foreground"

@@ -93,6 +93,19 @@ html {
   font-size: 0.95rem;
 }
 
+/* ---------------------------------------------------------------------------
+ * Marketing type scale — centralized here so pages don't repeat text-lg on
+ * every paragraph. Applied via the `.marketing` wrapper (docs keep Fumadocs'
+ * own scale). Elements with an explicit text-* utility are unaffected; plain
+ * body text and paragraphs inherit this comfortable base.
+ * ------------------------------------------------------------------------- */
+.marketing {
+  font-size: 1.0625rem;
+}
+.marketing :is(p, li) {
+  line-height: 1.65;
+}
+
 /* Article typography for marketing MDX (blog, use-cases) — design-kit tokens,
    no Fumadocs layout chrome. */
 .prose {

@@ -30,13 +30,13 @@ export function IntegrationsBrowser({
 
   return (
     <div>
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+      <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
         <input
           type="search"
           placeholder="Search integrations…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full max-w-xs rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:border-primary"
+          className="w-full max-w-xs rounded-md border border-input bg-card px-4 py-2.5 text-base outline-none focus:border-primary"
         />
         <div className="flex flex-wrap gap-2">
           <Chip active={!category} onClick={() => setCategory(null)}>

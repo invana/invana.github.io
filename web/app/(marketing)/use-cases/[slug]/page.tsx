@@ -26,7 +26,7 @@ export default async function UseCaseDetail(props: {
   const paragraphs = u.explanation.split("\n\n");
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16">
+    <div className="mx-auto max-w-4xl px-6 py-20">
       <Link
         href="/use-cases"
         className="text-sm text-muted-foreground hover:text-foreground"
@@ -34,13 +34,15 @@ export default async function UseCaseDetail(props: {
         ← All use cases
       </Link>
 
-      <div className="mt-6">
+      <div className="mt-8">
         <Badge variant="secondary">{u.hero.eyebrow}</Badge>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight">{u.title}</h1>
-        <p className="mt-3 text-lg text-muted-foreground">{u.summary}</p>
+        <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+          {u.title}
+        </h1>
+        <p className="mt-4 text-xl text-muted-foreground">{u.summary}</p>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-10">
         <UseCaseVisualization viz={u.visualization} />
       </div>
 

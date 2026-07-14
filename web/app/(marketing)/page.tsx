@@ -16,6 +16,7 @@ import {
   CardDescription,
 } from "@/components/dk";
 import { HowItWorks } from "@/components/marketing/how-it-works";
+import { PoweredBy } from "@/components/marketing/powered-by";
 
 const heroPills = [
   "Ontology-driven",
@@ -198,6 +199,19 @@ export default function Home() {
                 </CardHeader>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Powered by */}
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <SectionEyebrow
+            title="Built on your stack, not ours"
+            note="Invana connects to what you already run."
+          />
+          <div className="mt-16">
+            <PoweredBy />
           </div>
         </div>
       </section>
