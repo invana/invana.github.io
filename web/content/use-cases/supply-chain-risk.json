@@ -1,0 +1,12 @@
+{
+  "slug": "supply-chain-risk",
+  "title": "Supply-chain risk simulation",
+  "summary": "Trace dependency chains and simulate the impact of a supplier failure across your network.",
+  "category": "Operations",
+  "hero": { "eyebrow": "Operations", "accent": "impact" },
+  "visualization": { "type": "placeholder", "kind": "impact-map", "note": "Awaiting spec: dependency graph with impact propagation on node removal." },
+  "explanation": "Model organizations and DEPENDS_ON relationships.\n\nBranch the graph to simulate a supplier going offline and measure downstream impact through the dependency paths.\n\nEvery result is explainable — trace exactly which paths propagate the risk.",
+  "relatedDocs": [
+    { "label": "Ontology", "href": "/docs/invana/latest/ontology" }
+  ]
+}

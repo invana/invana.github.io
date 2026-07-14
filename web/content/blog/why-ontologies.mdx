@@ -1,0 +1,25 @@
+---
+title: Why ontologies matter for graph data
+description: Structure and meaning turn a graph into an explainable system.
+date: 2026-06-20
+authors:
+  - name: Ravi Raja Merugu
+    title: Invana
+tags:
+  - engineering
+  - ontology
+---
+
+A graph gives you structure. An **ontology** gives you *meaning* — entity types,
+relationships, constraints, and rules.
+
+## What you get
+
+1. Validation — data conforms to the model.
+2. Semantic queries — ask by meaning, not just structure.
+3. Explainability — trace results through rules and paths.
+
+```python
+ontology.entity("Country", properties=["gdp", "risk_score"])
+ontology.relationship("ALLY_OF", "Country", "Country")
+```

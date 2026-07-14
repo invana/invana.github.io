@@ -1,0 +1,14 @@
+{
+  "slug": "cypher",
+  "name": "Cypher",
+  "category": "Graph Query Language",
+  "tagline": "Declarative graph query language.",
+  "description": "Invana compiles its unified query IR to Cypher for Neo4j-compatible stores.",
+  "logo": "/integrations/cypher.svg",
+  "website": "https://opencypher.org",
+  "docsUrl": "/docs/invana/latest/ontology",
+  "tags": ["declarative", "neo4j"],
+  "links": [{ "label": "openCypher", "url": "https://opencypher.org" }],
+  "setup": { "language": "text", "code": "MATCH (c:Country)-[:ALLY_OF]->(o) RETURN o" },
+  "featured": false
+}

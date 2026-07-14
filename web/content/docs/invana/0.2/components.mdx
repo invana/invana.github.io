@@ -1,0 +1,25 @@
+---
+title: Design Kit components
+description: Live @invana/ui components rendered inside an MDX doc page.
+---
+
+MDX doc pages can import and render **live design-kit components** — the same
+`@invana/ui` components used across the marketing site.
+
+<Card>
+  <CardHeader>
+    <CardTitle>
+      Live component <Badge variant="secondary">@invana/ui</Badge>
+    </CardTitle>
+    <CardDescription>
+      Rendered from the shared design kit, themed by the same tokens as the docs
+      chrome.
+    </CardDescription>
+  </CardHeader>
+  <CardContent>
+    <Button>Primary button</Button>
+  </CardContent>
+</Card>
+
+These come from the MDX components map in `components/mdx.tsx` — authors just use
+the tags, no imports needed.

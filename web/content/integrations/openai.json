@@ -1,0 +1,14 @@
+{
+  "slug": "openai",
+  "name": "OpenAI",
+  "category": "LLM Providers",
+  "tagline": "GPT models for natural-language graph queries.",
+  "description": "Connect OpenAI's GPT models to power natural-language querying and explanations over your graph.",
+  "logo": "/integrations/openai.svg",
+  "website": "https://openai.com",
+  "docsUrl": "/docs/invana/latest/getting-started",
+  "tags": ["gpt", "nl-query", "cloud"],
+  "links": [{ "label": "Website", "url": "https://openai.com" }],
+  "setup": { "language": "python", "code": "app = Invana(llm=\"openai\", model=\"gpt-4o\", api_key=\"sk-...\")" },
+  "featured": true
+}

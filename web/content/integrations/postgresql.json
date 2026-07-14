@@ -1,0 +1,14 @@
+{
+  "slug": "postgresql",
+  "name": "PostgreSQL",
+  "category": "Databases",
+  "tagline": "Graph over relational via SQL projection.",
+  "description": "Project a graph model onto PostgreSQL tables and query through Invana's unified layer.",
+  "logo": "/integrations/postgresql.svg",
+  "website": "https://postgresql.org",
+  "docsUrl": "/docs/invana/latest/getting-started",
+  "tags": ["sql"],
+  "links": [{ "label": "Website", "url": "https://postgresql.org" }],
+  "setup": { "language": "python", "code": "app = Invana(connector=\"postgres\", url=\"postgresql://localhost/graph\")" },
+  "featured": false
+}

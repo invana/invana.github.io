@@ -1,0 +1,12 @@
+{
+  "slug": "knowledge-graph-explorer",
+  "title": "Knowledge graph explorer",
+  "summary": "Let analysts explore an enterprise knowledge graph visually, with Invana Canvas.",
+  "category": "Analytics",
+  "hero": { "eyebrow": "Analytics", "accent": "explore" },
+  "visualization": { "type": "placeholder", "kind": "canvas", "note": "Awaiting spec: embedded Invana Canvas explorer over a sample dataset." },
+  "explanation": "Connect a graph database and browse it in Invana Canvas.\n\nPan, zoom, expand neighborhoods, and run semantic queries — all scoped by the ontology.",
+  "relatedDocs": [
+    { "label": "Canvas docs", "href": "/docs/canvas/latest" }
+  ]
+}

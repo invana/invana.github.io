@@ -1,0 +1,140 @@
+/* Tailwind v4 must come first. */
+@import "tailwindcss";
+
+/* Fumadocs chrome (docs routes only) — neutral theme + preset. */
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+/* Invana Design Kit tokens (Tailwind v4 @theme). Brand light values are the
+   defaults; dark values are defined under `.dark` below. */
+@import "@invana/styling";
+
+/* Prebuilt component classes are tree-shaken unless we scan their dist. */
+@source "../node_modules/@invana/ui/dist";
+@source "../node_modules/fumadocs-ui/dist";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+ * Dark theme = design-kit "default-dark" token values, applied on the `.dark`
+ * class that next-themes / Fumadocs toggle. Light values already ship as the
+ * @invana/styling defaults, so we only override for dark here.
+ * (Raw HSL triplets power @invana/ui's `hsl(var(--token)/<alpha>)` classes.)
+ * ------------------------------------------------------------------------- */
+.dark {
+  --background: 210 4% 10%;
+  --foreground: 0 0% 85%;
+  --muted: 210 6% 18%;
+  --accent: 210 6% 22%;
+  --primary: 142 70% 60%;
+  --secondary: 210 8% 28%;
+  --destructive: 0 60% 45%;
+
+  --color-background: hsl(210 4% 10%);
+  --color-foreground: hsl(0 0% 85%);
+  --color-card: hsl(210 4% 14%);
+  --color-card-foreground: hsl(0 0% 85%);
+  --color-popover: hsl(210 4% 11%);
+  --color-popover-foreground: hsl(0 0% 85%);
+  --color-primary: hsl(142 70% 60%);
+  --color-primary-foreground: hsl(210 4% 13%);
+  --color-secondary: hsl(210 8% 28%);
+  --color-secondary-foreground: hsl(0 0% 85%);
+  --color-muted: hsl(210 6% 18%);
+  --color-muted-foreground: hsl(210 8% 60%);
+  --color-accent: hsl(210 6% 22%);
+  --color-accent-foreground: hsl(0 0% 85%);
+  --color-destructive: hsl(0 60% 45%);
+  --color-destructive-foreground: hsl(0 0% 95%);
+  --color-border: hsl(210 6% 22%);
+  --color-input: hsl(210 6% 22%);
+  --color-ring: hsl(142 70% 60%);
+}
+
+/* ---------------------------------------------------------------------------
+ * Map Fumadocs chrome variables (--color-fd-*) onto design-kit tokens so the
+ * docs sidebar / navbar / code blocks match the marketing site. The var()
+ * indirection means dark mode flips automatically (the --color-* values above
+ * change under .dark), and being declared after the imports these win.
+ * ------------------------------------------------------------------------- */
+:root {
+  --color-fd-background: var(--color-background);
+  --color-fd-foreground: var(--color-foreground);
+  --color-fd-muted: var(--color-muted);
+  --color-fd-muted-foreground: var(--color-muted-foreground);
+  --color-fd-popover: var(--color-popover);
+  --color-fd-popover-foreground: var(--color-popover-foreground);
+  --color-fd-card: var(--color-card);
+  --color-fd-card-foreground: var(--color-card-foreground);
+  --color-fd-border: var(--color-border);
+  --color-fd-primary: var(--color-primary);
+  --color-fd-primary-foreground: var(--color-primary-foreground);
+  --color-fd-secondary: var(--color-secondary);
+  --color-fd-secondary-foreground: var(--color-secondary-foreground);
+  --color-fd-accent: var(--color-accent);
+  --color-fd-accent-foreground: var(--color-accent-foreground);
+  --color-fd-ring: var(--color-ring);
+}
+/* Keep Fumadocs' sidebar-scoped overrides aligned in dark, too. */
+.dark #nd-sidebar {
+  --color-fd-muted: var(--color-muted);
+  --color-fd-secondary: var(--color-secondary);
+  --color-fd-muted-foreground: var(--color-muted-foreground);
+}
+
+/* The design kit ships a dense 13px base; use a comfortable base for a
+   marketing + docs site. */
+html {
+  font-size: 16px;
+}
+
+/* Article typography for marketing MDX (blog, use-cases) — design-kit tokens,
+   no Fumadocs layout chrome. */
+.prose {
+  color: var(--color-foreground);
+  line-height: 1.7;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 2rem 0 0.75rem;
+}
+.prose h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0.85rem 0;
+}
+.prose ul,
+.prose ol {
+  padding-inline-start: 1.4rem;
+  list-style: revert;
+}
+.prose li {
+  margin: 0.3rem 0;
+}
+.prose a {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose code:not(pre code) {
+  background: var(--color-muted);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+  font-size: 0.85em;
+}
+.prose pre {
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  margin: 1.15rem 0;
+}

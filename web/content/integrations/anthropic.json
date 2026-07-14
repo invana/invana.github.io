@@ -1,0 +1,14 @@
+{
+  "slug": "anthropic",
+  "name": "Anthropic",
+  "category": "LLM Providers",
+  "tagline": "Claude models for natural-language graph queries.",
+  "description": "Use Anthropic's Claude models to translate natural language into Invana queries and to assist with ontology modeling.",
+  "logo": "/integrations/anthropic.svg",
+  "website": "https://www.anthropic.com",
+  "docsUrl": "/docs/invana/latest/getting-started",
+  "tags": ["claude", "nl-query", "cloud"],
+  "links": [{ "label": "Website", "url": "https://www.anthropic.com" }],
+  "setup": { "language": "python", "code": "app = Invana(llm=\"anthropic\", model=\"claude-sonnet-5\", api_key=\"sk-ant-...\")" },
+  "featured": true
+}

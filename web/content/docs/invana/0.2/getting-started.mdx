@@ -1,0 +1,19 @@
+---
+title: Getting started
+description: Install Invana Core and connect your first graph database.
+---
+
+Install the package and connect to a graph database (Neo4j, JanusGraph, ArcadeDB).
+
+```bash
+pip install invana
+```
+
+```python
+from invana import Invana
+
+app = Invana(connector="neo4j", url="bolt://localhost:7687")
+```
+
+Invana introspects the schema and exposes a unified query layer. Next: define
+your [ontology](/docs/invana/0.2/ontology).

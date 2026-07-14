@@ -1,0 +1,14 @@
+{
+  "slug": "arcadedb",
+  "name": "ArcadeDB",
+  "category": "Databases",
+  "tagline": "Multi-model database with a graph engine.",
+  "description": "Invana connects to ArcadeDB for graph + document workloads.",
+  "logo": "/integrations/arcadedb.svg",
+  "website": "https://arcadedb.com",
+  "docsUrl": "/docs/invana/latest/getting-started",
+  "tags": ["gremlin", "sql"],
+  "links": [{ "label": "Website", "url": "https://arcadedb.com" }],
+  "setup": { "language": "python", "code": "app = Invana(connector=\"arcadedb\", url=\"http://localhost:2480\")" },
+  "featured": false
+}
