@@ -94,16 +94,41 @@ html {
 }
 
 /* ---------------------------------------------------------------------------
- * Marketing type scale — centralized here so pages don't repeat text-lg on
- * every paragraph. Applied via the `.marketing` wrapper (docs keep Fumadocs'
- * own scale). Elements with an explicit text-* utility are unaffected; plain
- * body text and paragraphs inherit this comfortable base.
+ * Marketing type scale — one place, whole scale.
+ *
+ * Tailwind v4 emits `text-*` utilities as `font-size: var(--text-*)` +
+ * `line-height: var(--text-*--line-height)`. Redefining those variables inside
+ * the `.marketing` wrapper re-scopes the ENTIRE scale (sizes + line-heights)
+ * for marketing pages — including text baked into design-kit components like
+ * Card (text-sm) — while docs keep the root scale. So pages never need to tune
+ * text-lg / leading per paragraph; the scale does it automatically.
  * ------------------------------------------------------------------------- */
 .marketing {
-  font-size: 1.0625rem;
-}
-.marketing :is(p, li) {
-  line-height: 1.65;
+  font-size: 1.05rem; /* base for unsized text */
+  line-height: 1.7;
+
+  --text-xs: 0.8rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.05rem;
+  --text-base--line-height: 1.7;
+  --text-lg: 1.2rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.4rem;
+  --text-xl--line-height: 1.5;
+  --text-2xl: 1.65rem;
+  --text-2xl--line-height: 1.35;
+  --text-3xl: 2.05rem;
+  --text-3xl--line-height: 1.25;
+  --text-4xl: 2.55rem;
+  --text-4xl--line-height: 1.15;
+  --text-5xl: 3.2rem;
+  --text-5xl--line-height: 1.08;
+  --text-6xl: 3.9rem;
+  --text-6xl--line-height: 1.03;
+  --text-7xl: 4.6rem;
+  --text-7xl--line-height: 1;
 }
 
 /* Article typography for marketing MDX (blog, use-cases) — design-kit tokens,
