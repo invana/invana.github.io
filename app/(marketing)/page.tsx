@@ -5,13 +5,13 @@ import {
   Search,
   GitBranch,
   Brain,
+  Github,
   ScrollText,
   Undo2,
   Workflow,
 } from "lucide-react";
 import {
   Button,
-  Badge,
   Card,
   CardHeader,
   CardTitle,
@@ -85,7 +85,7 @@ const capabilities = [
 
 function SectionEyebrow({ title, note }: { title: string; note: string }) {
   return (
-    <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
+    <h2 className="text-center text-3xl font-medium tracking-tight sm:text-4xl">
       {title}{" "}
       <span className="block text-lg font-normal text-muted-foreground sm:mt-2">
         {note}
@@ -97,49 +97,61 @@ function SectionEyebrow({ title, note }: { title: string; note: string }) {
 export default function Home() {
   return (
     <>
-      {/* Hero */}
+      {/* Hero — page rails, light display type, status meta row */}
       <section className="relative overflow-hidden">
-        {/* dashed grid guide lines */}
+        {/* vertical page rails */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 mx-auto max-w-5xl border-x border-dashed border-border/70"
+          className="pointer-events-none absolute inset-0 mx-auto max-w-5xl border-x border-border/70"
         />
         <div className="relative mx-auto max-w-4xl px-6 py-28 text-center sm:py-36">
-          <div className="flex justify-center">
-            <Badge variant="secondary" className="gap-2">
-              <span className="size-1.5 rounded-full bg-primary" />
-              Under active development
-            </Badge>
-          </div>
-          <h1 className="mx-auto mt-8 max-w-4xl text-balance text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-            Build systems that learn.
+          <p className="text-lg font-bold tracking-tight text-primary">
+            Invana
+          </p>
+          <h1 className="mx-auto mt-6 max-w-4xl text-balance text-5xl font-light leading-none tracking-tight sm:text-6xl">
+            Build operating systems
+            <br />
+            that learn.
           </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-balance text-lg text-muted-foreground sm:text-xl">
-            Invana helps scientists and engineers build systems — operating
-            systems, process systems, decision systems — that audit every
-            decision,{" "}
+          <p className="mx-auto mt-6 max-w-2xl text-balance text-lg font-light text-muted-foreground">
+            Invana helps scientists and engineers build operating systems that
+            audit every decision,{" "}
             <span className="text-foreground">learn from their mistakes,</span>{" "}
             and weigh performance, impact, and strategy before they act.
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg">
+          {/* meta row: live-status pill + GitHub pill */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <span className="flex h-10 items-center gap-2.5 rounded-full border border-border bg-background px-4 text-sm text-muted-foreground">
+              <span className="relative flex size-1.5">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
+              </span>
+              Under active development
+            </span>
+            <a
+              href="https://github.com/invana"
+              target="_blank"
+              rel="noreferrer"
+              className="flex h-10 items-center gap-2 rounded-full border border-border bg-background px-4 text-sm font-medium transition-colors hover:border-primary/50"
+            >
+              <Github className="size-4" />
+              View on GitHub
+            </a>
+          </div>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Button asChild size="lg" className="rounded-full">
               <Link href="/docs/invana/latest">Get Started</Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
+            <Button asChild size="lg" variant="outline" className="rounded-full">
               <Link href="/use-cases">View Demo</Link>
             </Button>
           </div>
           <p className="mt-8 font-mono text-sm text-muted-foreground">
             <span className="text-primary">▲</span> ~ pip install invana
           </p>
-          <div className="mt-12 flex flex-wrap justify-center gap-2">
+          <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {heroPills.map((p) => (
-              <span
-                key={p}
-                className="rounded-full border border-border px-4 py-1.5 text-sm text-muted-foreground"
-              >
-                ✦ {p}
-              </span>
+              <span key={p}>✦ {p}</span>
             ))}
           </div>
           <p className="mt-10 text-sm text-muted-foreground">
