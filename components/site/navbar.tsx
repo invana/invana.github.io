@@ -21,9 +21,8 @@ import {
 } from "lucide-react";
 import { listProducts } from "@/lib/products";
 import { listMarketingProducts } from "@/lib/marketing-products";
+import { verticals, horizontals } from "@/lib/solutions";
 
-/** Solutions are use cases, loaded by the server layout (lib/use-cases.ts is
- * server-only) and passed in as plain data. */
 export interface NavEntry {
   href: string;
   title: string;
@@ -37,6 +36,47 @@ interface NavGroup {
   label?: string;
   entries: NavEntry[];
 }
+
+/** Featured subsets for the Solutions dropdown; the full lists live at /solutions. */
+const featuredVerticals = [
+  "banking-financial-services",
+  "insurance",
+  "healthcare-life-sciences",
+  "manufacturing-industrial",
+  "telecom",
+  "energy-utilities",
+];
+const featuredHorizontals = [
+  "customer-support",
+  "software-engineering-it",
+  "finance-accounting",
+  "data-analytics",
+  "compliance-risk-audit",
+  "back-office-document-ops",
+];
+
+const solutionGroups: NavGroup[] = [
+  {
+    label: "By industry",
+    entries: verticals
+      .filter((v) => featuredVerticals.includes(v.slug))
+      .map((v) => ({
+        href: `/solutions#${v.slug}`,
+        title: v.name,
+        desc: v.domains,
+      })),
+  },
+  {
+    label: "By function",
+    entries: horizontals
+      .filter((h) => featuredHorizontals.includes(h.slug))
+      .map((h) => ({
+        href: `/solutions#${h.slug}`,
+        title: h.name,
+        desc: h.domains,
+      })),
+  },
+];
 
 const resourceGroups: NavGroup[] = [
   {
@@ -195,7 +235,7 @@ function ThemeToggle() {
   );
 }
 
-export function SiteNavbar({ solutions = [] }: { solutions?: NavEntry[] }) {
+export function SiteNavbar() {
   const products: NavEntry[] = listMarketingProducts().map((p) => ({
     href: `/products/${p.id}`,
     title: p.name,
@@ -218,8 +258,8 @@ export function SiteNavbar({ solutions = [] }: { solutions?: NavEntry[] }) {
           />
           <NavDropdown
             label="Solutions"
-            groups={[{ entries: solutions }]}
-            footer={{ href: "/use-cases", label: "All use cases" }}
+            groups={solutionGroups}
+            footer={{ href: "/solutions", label: "All solutions" }}
           />
           <NavDropdown label="Resources" groups={resourceGroups} />
           <Button variant="ghost" size="sm" asChild>
