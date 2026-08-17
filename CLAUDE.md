@@ -4,6 +4,24 @@ Next.js 16 (App Router, RSC) + Fumadocs 16 (docs only) + Tailwind v4, built on
 the **Invana Design Kit** (`@invana/ui` + `@invana/styling`). Package manager: pnpm.
 Run `pnpm dev` (port 3000). Docs live under `/docs/{product}/{version}/...`.
 
+## Content vision — `knowledge/`
+
+The `knowledge/` folder holds the vision/mission/context docs the site content
+derives from (copied from `../task-orchestration`, which remains the editing
+source; `system-design.md` referenced by them lives there too):
+
+- `knowledge/usecases.md` — nine agentic use cases + the agentic-pattern
+  coverage map (plan-and-execute, human gates, effect-gated autonomy, memory,
+  reinforcement, audit trails, …).
+- `knowledge/solutions.md` — authored here (not copied): the buyer's-view
+  synthesis — solution catalog, product mapping, common anatomy, the merged
+  industries/horizontals map (absorbed from task-orchestration's
+  industries.md), and how the site's Solutions section should be structured.
+
+When writing or restructuring site content (use cases, solutions, industries,
+product messaging, roadmap/changelog), ground it in these docs rather than
+inventing copy.
+
 ## Content authoring rules
 
 - **Do NOT write documentation content unless explicitly asked.** New docs pages
