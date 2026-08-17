@@ -4,7 +4,9 @@ import {
   Database,
   Search,
   GitBranch,
-  Route,
+  Brain,
+  ScrollText,
+  Undo2,
   Workflow,
 } from "lucide-react";
 import {
@@ -18,54 +20,65 @@ import {
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { PoweredBy } from "@/components/marketing/powered-by";
 
-const heroPills = [
-  "Ontology-driven",
-  "Explainable by design",
-  "Simulation-ready",
-];
+const heroPills = ["Auditable", "Learns from mistakes", "Simulates before it acts"];
 
 const problems = [
-  "Data is fragmented across systems",
   "AI systems operate as black boxes",
-  "No way to simulate decisions before acting",
-  "Hard to trace why something happened",
+  "No way to weigh a change before acting",
+  "Systems repeat the same mistakes",
+  "Hard to trace why a decision was made",
 ];
 
 const answers = [
-  "Model your world as a graph + ontology",
-  "Run what-if simulations",
-  "Generate traceable, explainable outcomes",
+  "Ground every decision in an ontology-driven context layer",
+  "Compare strategies — performance and impact — before you commit",
+  "Learn from mistakes with reinforced learnings",
+  "Audit and reverse any automated decision",
 ];
 
-const features = [
+// The engineering how — the stack every system you build stands on.
+const layers = [
   {
     icon: Boxes,
-    title: "Ontology-Driven Modeling",
-    body: "Define entities, relationships, constraints, and rules that reflect your real-world system — on top of your existing graph.",
+    name: "Context layer",
+    body: "An ontology-driven world model — entities, relationships, rules — that grounds every decision in your real system. No black boxes.",
   },
   {
+    icon: GitBranch,
+    name: "Simulation layer",
+    body: "Model a change, compare strategies, and calculate the performance and impact of each — before any decision touches the real world.",
+  },
+  {
+    icon: Brain,
+    name: "Learning layer",
+    body: "Systems learn from their mistakes. Reinforced learnings turn every outcome into a better next decision.",
+  },
+  {
+    icon: ScrollText,
+    name: "Audit layer",
+    body: "Every automated decision is recorded — what was decided, on what evidence, and why — as a first-class, queryable trail.",
+  },
+  {
+    icon: Undo2,
+    name: "Reversibility layer",
+    body: "Snapshot state and undo any automated action. A decision made is always a decision you can take back.",
+  },
+];
+
+const capabilities = [
+  {
     icon: Database,
-    title: "Graph Integration Layer",
+    title: "Graph integration",
     body: "Connect your own graph database (Neo4j, JanusGraph, ArcadeDB) using Gremlin, Cypher, or SQL.",
   },
   {
     icon: Search,
-    title: "Query Engine",
-    body: "Query your graph using a unified abstraction layer, independent of the underlying query language.",
-  },
-  {
-    icon: GitBranch,
-    title: "Simulation Engine",
-    body: "Run scenarios by modifying graph states, branching possibilities, and analyzing impact before making decisions.",
-  },
-  {
-    icon: Route,
-    title: "Explainability Engine",
-    body: "Trace every result — see exactly how and why outcomes occur through paths, rules, and changes.",
+    title: "Unified query engine",
+    body: "Query your graph through one abstraction, independent of the underlying query language.",
   },
   {
     icon: Workflow,
-    title: "Interactive Graph UI",
+    title: "Interactive graph UI",
     body: "Explore, visualize, and manipulate your graph and simulations in real time.",
   },
 ];
@@ -99,12 +112,14 @@ export default function Home() {
             </Badge>
           </div>
           <h1 className="mx-auto mt-8 max-w-4xl text-balance text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-            Build Intelligence Into Your Systems
+            Build systems that learn.
           </h1>
           <p className="mx-auto mt-8 max-w-2xl text-balance text-lg text-muted-foreground sm:text-xl">
-            Invana is an ontology-driven data operating system to model,
-            simulate, and understand complex systems —{" "}
-            <span className="text-foreground">without black boxes.</span>
+            Invana helps scientists and engineers build systems — operating
+            systems, process systems, decision systems — that audit every
+            decision,{" "}
+            <span className="text-foreground">learn from their mistakes,</span>{" "}
+            and weigh performance, impact, and strategy before they act.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
@@ -127,6 +142,12 @@ export default function Home() {
               </span>
             ))}
           </div>
+          <p className="mt-10 text-sm text-muted-foreground">
+            Built for the people solving humanity&apos;s hardest problems.{" "}
+            <Link href="/about" className="text-foreground underline underline-offset-4">
+              Why we exist →
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -174,15 +195,46 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Core features */}
+      {/* The Layers — the engineering how */}
+      <section id="layers" className="scroll-mt-20 border-t border-border">
+        <div className="mx-auto max-w-5xl px-6 py-24">
+          <SectionEyebrow
+            title="The Layers"
+            note="Every system you build with Invana stands on the same stack. Each decision passes through all five — grounded, simulated, learned from, audited, and reversible."
+          />
+          <ol className="mt-14 divide-y divide-border overflow-hidden rounded-xl border border-border">
+            {layers.map((l, i) => (
+              <li
+                key={l.name}
+                className="flex flex-col gap-3 px-6 py-6 transition-colors hover:bg-secondary/30 sm:flex-row sm:items-start sm:gap-6"
+              >
+                <div className="flex items-center gap-4 sm:w-60 sm:shrink-0">
+                  <span className="font-mono text-xs text-muted-foreground">
+                    0{i + 1}
+                  </span>
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
+                    <l.icon className="size-5" />
+                  </span>
+                  <span className="text-lg font-semibold">{l.name}</span>
+                </div>
+                <p className="text-base leading-relaxed text-muted-foreground">
+                  {l.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Capabilities — the plumbing under the layers */}
       <section className="border-t border-border">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <SectionEyebrow
-            title="Core Features"
-            note="Everything you need to turn a graph into an explainable system."
+            title="And the plumbing"
+            note="The capabilities the layers are built on."
           />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f) => (
+            {capabilities.map((f) => (
               <Card
                 key={f.title}
                 className="relative overflow-hidden p-2 transition-colors hover:border-primary/50"

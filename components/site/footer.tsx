@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div className="sm:col-span-1">
           <div className="text-lg font-bold text-primary">Invana</div>
           <p className="mt-2 text-sm text-muted-foreground">
-            Ontology-driven data operating system.
+            Build systems that learn.
           </p>
         </div>
         <FooterCol title="Docs">
