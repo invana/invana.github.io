@@ -25,10 +25,10 @@ export interface MarketingProduct {
 
 export const marketingProducts: MarketingProduct[] = [
   {
-    id: "ontology",
-    name: "Ontology",
+    id: "modeller",
+    name: "Modeller",
     tagline:
-      "The modeling layer — entities, relationships, rules — and the format all data enters Invana through.",
+      "The graph modelling layer — entities, relationships, rules — and the format all data enters Invana through.",
     icon: Boxes,
     status: "In development",
     capabilities: [

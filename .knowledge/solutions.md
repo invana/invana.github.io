@@ -31,7 +31,7 @@ onto Invana's five layers — this is the story every solution page should tell:
 | Stage of the loop | What happens | Invana layer / product |
 |---|---|---|
 | **Trigger** | A case arrives: alert, ticket, question, claim, event stream | Agents (ambient/event-driven or on-demand) |
-| **Ground** | The case is grounded in the real world: entities, relationships, schema, policy | Ontology + Graph Engine |
+| **Ground** | The case is grounded in the real world: entities, relationships, schema, policy | Modeller + Graph Engine |
 | **Investigate** | Read-only agents gather evidence in parallel — tools, graph traversal, documents, browser | Agents (plan-and-execute, fan-out, workers) |
 | **Weigh** | Strategies compared, risk scored, thresholds applied — *before* anything touches the real world | Simulation |
 | **Decide** | Clean cases go straight through; the tail hits a human gate; destructive effects always gated | Agents (effect-gated autonomy, human gates) |
@@ -46,14 +46,14 @@ one stands on; "Entry points" cross-references the by-industry view below.
 
 | Solution | Problem it removes | Products | Entry points (verticals · horizontals) |
 |---|---|---|---|
-| **Graph query copilot** (UC1) | Analysts wait on graph specialists to write Cypher/Gremlin | Ontology · Graph Engine · Agents · Studio | Any data-owning org · Data & analytics |
+| **Graph query copilot** (UC1) | Analysts wait on graph specialists to write Cypher/Gremlin | Modeller · Graph Engine · Agents · Studio | Any data-owning org · Data & analytics |
 | **Deep research agent** (UC2) | Days of manual research per question, unverifiable citations | Agents | Legal, Healthcare & Life Sciences, Real Estate · Procurement |
 | **Self-improving support triage** (UC3) | Ticket backlog; institutional knowledge trapped in senior agents | Agents | Retail & E-commerce · Customer support, HR |
 | **Agent quality harness** (UC4) | Agents ship on vibes; regressions reach production | Agents · Simulation | Media (judges) · Software engineering, Marketing |
 | **Incident response & remediation** (UC5) | On-call toil; the same incident diagnosed from scratch every time | Agents · Graph Engine (topology) | Telecom, Energy & Utilities · Software engineering & IT |
-| **KYC / AML investigator** (UC6) | Compliance analysts drowning in alerts, 95% false positives | Ontology · Graph Engine · Agents | Banking & Financial Services · Compliance, risk & audit |
+| **KYC / AML investigator** (UC6) | Compliance analysts drowning in alerts, 95% false positives | Modeller · Graph Engine · Agents | Banking & Financial Services · Compliance, risk & audit |
 | **Claims straight-through processing** (UC7) | Every claim touched by hand; leakage vs. delay trade-off | Agents · Simulation (thresholds) | Insurance, Healthcare, Public Sector · Finance & accounting, Back-office document ops |
-| **Autonomous data analyst** (UC8) | BI queue; ambiguous questions answered with wrong assumptions | Agents · Ontology (semantics memory) | Any data-owning org · Data & analytics |
+| **Autonomous data analyst** (UC8) | BI queue; ambiguous questions answered with wrong assumptions | Agents · Modeller (semantics memory) | Any data-owning org · Data & analytics |
 | **Ambient operations monitor** (UC9) | Nobody watches everything; alert fatigue buries the real signal | Agents · Studio | Manufacturing, Logistics, Energy, Travel · Back-office document ops (browser use) |
 
 Notes on product mapping:
@@ -61,7 +61,7 @@ Notes on product mapping:
 - **Agents appears in every row** — it is the orchestration engine underneath
   all solutions, which is why the source docs read as "mostly for agents."
   Solutions are how Agents becomes concrete.
-- **Ontology / Graph Engine** carry the rows where grounding in an
+- **Modeller / Graph Engine** carry the rows where grounding in an
   entity-relationship world model is the differentiator (UC1, UC6, UC8) — the
   graph is *why Invana's* version of these agents can explain themselves.
 - **Simulation** carries the rows where weighing-before-acting is the value

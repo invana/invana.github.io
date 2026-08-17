@@ -60,7 +60,7 @@ export const solutions: Solution[] = [
       "episodic memory",
       "reinforcement from user feedback",
     ],
-    products: ["ontology", "graph-engine", "agents", "studio"],
+    products: ["modeller", "graph-engine", "agents", "studio"],
     icon: MessageSquareCode,
   },
   {
@@ -146,7 +146,7 @@ export const solutions: Solution[] = [
       "regulatory audit trail",
       "outcome-reinforced alert scoring",
     ],
-    products: ["ontology", "graph-engine", "agents"],
+    products: ["modeller", "graph-engine", "agents"],
     icon: ShieldAlert,
   },
   {
@@ -182,7 +182,7 @@ export const solutions: Solution[] = [
       "self-correcting execution loop",
       "dataset-semantics memory",
     ],
-    products: ["agents", "ontology"],
+    products: ["agents", "modeller"],
     icon: TrendingUp,
   },
   {

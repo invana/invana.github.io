@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { listProducts } from "@/lib/products";
 import { listMarketingProducts } from "@/lib/marketing-products";
-import { verticals, horizontals } from "@/lib/solutions";
+import { verticals, horizontals, listSolutions } from "@/lib/solutions";
 
 export interface NavEntry {
   href: string;
@@ -75,6 +75,14 @@ const solutionGroups: NavGroup[] = [
         title: h.name,
         desc: h.domains,
       })),
+  },
+  {
+    label: "Use cases",
+    entries: listSolutions().map((s) => ({
+      href: `/solutions/${s.slug}`,
+      title: s.name,
+      icon: s.icon,
+    })),
   },
 ];
 
