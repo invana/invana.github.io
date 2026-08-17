@@ -173,28 +173,31 @@ export function HowItWorks() {
       orientation="vertical"
       className="grid gap-8 md:grid-cols-[300px_minmax(0,1fr)]"
     >
-      <TabsList className="flex h-auto w-full min-w-0 flex-col items-stretch gap-1.5 bg-transparent p-0">
+      <TabsList className="flex h-auto w-full min-w-0 flex-col items-stretch divide-y divide-border self-start border border-border bg-transparent p-0">
         {steps.map((step, i) => (
           <TabsTrigger
             key={step.id}
             value={step.id}
-            className="h-auto w-full min-w-0 items-start justify-start gap-3 whitespace-normal rounded-lg border-l-2 border-transparent px-4 py-3 text-left leading-snug data-[state=active]:border-primary data-[state=active]:bg-secondary"
+            className="h-auto w-full min-w-0 items-start justify-start gap-3 whitespace-normal rounded-none border-l-2 border-transparent px-4 py-3.5 text-left leading-snug transition-colors hover:bg-secondary/40 data-[state=active]:border-l-primary data-[state=active]:bg-secondary/30"
           >
-            <span aria-hidden className="mt-0.5 shrink-0">
-              {step.icon}
+            <span
+              aria-hidden
+              className="mt-0.5 shrink-0 font-mono text-xs text-muted-foreground"
+            >
+              0{i + 1}
             </span>
-            <span className="min-w-0 font-medium">
-              {i + 1}. {step.title}
-            </span>
+            <span className="min-w-0 font-medium">{step.title}</span>
           </TabsTrigger>
         ))}
       </TabsList>
 
-      {steps.map((step) => (
+      {steps.map((step, i) => (
         <TabsContent key={step.id} value={step.id} className="mt-0 min-w-0">
-          <div className="rounded-xl border border-border bg-card p-8">
-            <h3 className="flex items-center gap-2.5 text-2xl font-bold">
-              <span aria-hidden>{step.icon}</span>
+          <div className="relative border border-border bg-background p-8">
+            <span className="absolute right-8 top-8 font-mono text-xs text-muted-foreground">
+              0{i + 1} / 0{steps.length}
+            </span>
+            <h3 className="text-2xl font-medium tracking-tight">
               {step.title}
             </h3>
             <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">

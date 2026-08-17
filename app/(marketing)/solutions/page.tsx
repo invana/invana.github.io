@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import {
   listSolutions,
   verticals,
@@ -12,49 +13,6 @@ export const metadata = {
   description:
     "Solution blueprints for what you build on Invana — organised by industry and by function.",
 };
-
-/** The small squares that sit on every grid intersection (Cloudflare-style). */
-function CellCorners() {
-  const corners = [
-    "left-0 top-0 -translate-x-1/2 -translate-y-1/2",
-    "right-0 top-0 translate-x-1/2 -translate-y-1/2",
-    "bottom-0 left-0 -translate-x-1/2 translate-y-1/2",
-    "bottom-0 right-0 translate-x-1/2 translate-y-1/2",
-  ];
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0 z-10 select-none"
-    >
-      {corners.map((pos) => (
-        <span
-          key={pos}
-          className={`absolute ${pos} size-3.5 rounded-sm border border-border bg-background`}
-        />
-      ))}
-    </div>
-  );
-}
-
-/** Flush hairline grid: 1px gaps over a border-colored backdrop. */
-function FlushGrid({
-  children,
-  fillers = 0,
-}: {
-  children: React.ReactNode;
-  fillers?: number;
-}) {
-  return (
-    <div className="relative border border-border bg-border">
-      <div className="grid grid-cols-1 gap-px lg:grid-cols-3">
-        {children}
-        {Array.from({ length: fillers }, (_, i) => (
-          <div key={i} className="hidden bg-background lg:block" />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /** Cloudflare-style blueprint cell: icon → bold title → muted body → link. */
 function BlueprintCell({ slug }: { slug: string }) {
