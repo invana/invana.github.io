@@ -4,6 +4,7 @@ import { Button } from "@/components/dk";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { PoweredBy } from "@/components/marketing/powered-by";
 import { LayersTabs } from "@/components/marketing/layers-tabs";
+import { ModelBuildDeploy } from "@/components/marketing/model-build-deploy";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 
 const problems = [
@@ -16,7 +17,7 @@ const problems = [
 const answers = [
   "Ground every decision in an ontology-driven context layer",
   "Compare strategies — performance and impact — before you commit",
-  "Learn from mistakes with reinforced learnings",
+  "Reinforce learnings from every outcome — successes and mistakes alike",
   "Audit and reverse any automated decision",
 ];
 
@@ -60,19 +61,16 @@ export default function Home() {
 
       {/* Hero */}
       <section className="relative">
-        <div className="mx-auto max-w-4xl px-6 pb-16 pt-24 text-center sm:pt-28">
+        <div className="mx-auto px-6 pb-16 pt-24 text-center sm:pt-28">
           <p className="text-lg font-bold tracking-tight text-primary">
             Invana
           </p>
-          <h1 className="mx-auto mt-6 max-w-4xl text-balance text-5xl font-light leading-none tracking-tight sm:text-6xl">
-            Build operating systems
-            <br />
-            that learn.
+          <h1 className="mx-auto mt-6   text-balance text-4xl font-bold leading-none tracking-tight ">
+            Build operating systems that learn and evolve.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-balance text-lg font-light text-muted-foreground">
             Invana helps scientists and engineers build operating systems that
-            audit every decision,{" "}
-            <span className="text-foreground">learn from their mistakes,</span>{" "}
+            audit every decision,  <span className="text-foreground">learn from experience,</span> 
             and weigh performance, impact, and strategy before they act.
           </p>
           {/* meta row */}
@@ -164,6 +162,25 @@ export default function Home() {
                 </ul>
               </div>
             </FlushGrid>
+          </div>
+        </div>
+      </section>
+
+      {/* The flow — Model, Build, Deploy */}
+      <section className="relative border-t border-dashed border-border">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+            The flow
+          </p>
+          <h2 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">
+            Model, build, deploy.
+          </h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            Model your systems once. Build agents against them. Deploy with
+            gates, audit trails, and feedback loops.
+          </p>
+          <div className="mt-10">
+            <ModelBuildDeploy />
           </div>
         </div>
       </section>

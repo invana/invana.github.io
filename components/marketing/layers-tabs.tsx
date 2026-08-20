@@ -23,8 +23,8 @@ const layers: Layer[] = [
   {
     icon: Boxes,
     name: "Context",
-    short: "Ontology-driven world model",
-    body: "An ontology-driven world model — entities, relationships, rules — that grounds every decision in your real system. No black boxes.",
+    short: "Ontology-driven systems model",
+    body: "An ontology-driven systems model — entities, relationships, rules — that grounds every decision in your real system. No black boxes.",
   },
   {
     icon: GitBranch,
@@ -35,8 +35,8 @@ const layers: Layer[] = [
   {
     icon: Brain,
     name: "Learning",
-    short: "Reinforced learnings from mistakes",
-    body: "Systems learn from their mistakes. Reinforced learnings turn every outcome into a better next decision.",
+    short: "Reinforced learnings from every outcome",
+    body: "Systems learn from experience. Reinforced learnings turn every outcome — success or mistake — into a better next decision.",
   },
   {
     icon: ScrollText,

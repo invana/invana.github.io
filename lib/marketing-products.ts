@@ -33,8 +33,8 @@ export const marketingProducts: MarketingProduct[] = [
     status: "In development",
     capabilities: [
       {
-        title: "Ontology-driven world model",
-        body: "An ontology-driven world model — entities, relationships, rules — that grounds every decision in your real system. No black boxes.",
+        title: "Ontology-driven systems model",
+        body: "An ontology-driven systems model — entities, relationships, rules — that grounds every decision in your real system. No black boxes.",
       },
     ],
   },

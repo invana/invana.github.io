@@ -30,6 +30,13 @@ export interface NavEntry {
   icon?: LucideIcon;
 }
 
+/** Integration brand logo resolved server-side (SVG path, drawn in currentColor). */
+export interface NavBrand {
+  slug: string;
+  name: string;
+  path: string;
+}
+
 /** A dropdown column. `label` renders as a small uppercase column heading;
  * unlabeled groups are plain columns (used to split long lists). */
 interface NavGroup {
@@ -127,8 +134,32 @@ const resourceGroups: NavGroup[] = [
       },
     ],
   },
+];
+
+const developerGroups: NavGroup[] = [
   {
-    label: "Company",
+    entries: [
+      {
+        href: "/docs",
+        title: "Docs",
+        desc: "Guides and documentation for every product.",
+      },
+      {
+        href: "/api-reference",
+        title: "API Reference",
+        desc: "Endpoints, requests, and responses.",
+      },
+      {
+        href: "/cookbooks",
+        title: "Cookbooks",
+        desc: "Practical recipes and examples.",
+      },
+    ],
+  },
+];
+
+const companyGroups: NavGroup[] = [
+  {
     entries: [
       {
         href: "/about",
@@ -205,12 +236,88 @@ function NavDropdown({
   );
 }
 
-/** Split a flat entry list into `count` balanced columns. */
-function chunkColumns(entries: NavEntry[], count: number): NavGroup[] {
-  const size = Math.ceil(entries.length / count);
-  return Array.from({ length: count }, (_, i) => ({
-    entries: entries.slice(i * size, (i + 1) * size),
-  })).filter((g) => g.entries.length > 0);
+/** "Why Invana" mega menu — the platform view: product tiles, integration
+ * logos, and quick links (SqlDBM-style layout). */
+function WhyInvanaDropdown({ brands }: { brands: NavBrand[] }) {
+  const products = listMarketingProducts();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="sm" className="gap-1">
+          Why Invana <ChevronDown className="size-3.5 opacity-60" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-auto p-0">
+        <div className="flex divide-x divide-border">
+          {/* Platform + integrations */}
+          <div className="w-lg p-4">
+            <p className="mb-3 text-sm font-semibold">Platform</p>
+            <div className="grid grid-cols-2 gap-2">
+              {products.map((p) => (
+                <DropdownMenuItem
+                  key={p.id}
+                  asChild
+                  className="rounded-lg border border-border p-3"
+                >
+                  <Link href={`/products/${p.id}`} className="flex items-center gap-3">
+                    <p.icon className="size-4 shrink-0 text-primary" />
+                    <span className="truncate font-medium">{p.name}</span>
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </div>
+
+            <p className="mb-3 mt-5 text-sm font-semibold">Integrations</p>
+            <DropdownMenuItem
+              asChild
+              className="rounded-lg border border-border p-3"
+            >
+              <Link href="/integrations" className="flex items-center gap-3">
+                {brands.map((b) => (
+                  <svg
+                    key={b.slug}
+                    viewBox="0 0 24 24"
+                    className="size-5 shrink-0"
+                    fill="currentColor"
+                    aria-label={b.name}
+                  >
+                    <path d={b.path} />
+                  </svg>
+                ))}
+                <span className="ml-auto shrink-0 text-xs text-muted-foreground">
+                  See all →
+                </span>
+              </Link>
+            </DropdownMenuItem>
+          </div>
+
+          {/* Why Invana? sidebar */}
+          <div className="flex w-64 flex-col p-4">
+            <p className="mb-3 text-sm font-semibold">Why Invana?</p>
+            {[
+              { href: "/products", title: "All products" },
+              { href: "/integrations", title: "Integrations" },
+              { href: "/opensource", title: "Open source" },
+              { href: "/changelog", title: "Changelog" },
+            ].map((e) => (
+              <DropdownMenuItem key={e.href} asChild>
+                <Link href={e.href}>{e.title}</Link>
+              </DropdownMenuItem>
+            ))}
+            <div className="mt-4 rounded-lg bg-secondary p-4 text-center">
+              <p className="text-sm font-semibold">Have questions?</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Get in touch with us.
+              </p>
+              <Button size="sm" className="mt-3 w-full" asChild>
+                <Link href="/contact">Contact us</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
 }
 
 function SearchButton() {
@@ -243,39 +350,36 @@ function ThemeToggle() {
   );
 }
 
-export function SiteNavbar() {
-  const products: NavEntry[] = listMarketingProducts().map((p) => ({
-    href: `/products/${p.id}`,
-    title: p.name,
-    desc: p.tagline,
-    icon: p.icon,
-  }));
-
+export function SiteNavbar({
+  integrationBrands = [],
+}: {
+  integrationBrands?: NavBrand[];
+}) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
       <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4">
-        <Link href="/" className="text-lg font-bold text-primary">
-          Invana
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link href="/" className="text-lg font-bold text-primary">
+            Invana
+          </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
-          <NavDropdown
-            label="Products"
-            groups={chunkColumns(products, 2)}
-            footer={{ href: "/products", label: "All products" }}
-          />
-          <NavDropdown
-            label="Solutions"
-            groups={solutionGroups}
-            footer={{ href: "/solutions", label: "All solutions" }}
-          />
-          <NavDropdown label="Resources" groups={resourceGroups} />
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/pricing">Pricing</Link>
-          </Button>
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/blog">Blog</Link>
-          </Button>
+          <div className="hidden items-center gap-1 md:flex">
+            <WhyInvanaDropdown brands={integrationBrands} />
+            <NavDropdown
+              label="Solutions"
+              groups={solutionGroups}
+              footer={{ href: "/solutions", label: "All solutions" }}
+            />
+            <NavDropdown label="Developers" groups={developerGroups} />
+            <NavDropdown label="Resources" groups={resourceGroups} />
+            <NavDropdown label="Company" groups={companyGroups} />
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/pricing">Pricing</Link>
+            </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/blog">Blog</Link>
+            </Button>
+          </div>
         </div>
 
         <div className="flex items-center gap-1">

@@ -39,7 +39,7 @@ const trust = [
   },
   {
     icon: Brain,
-    title: "Learns from its mistakes",
+    title: "Learns from experience",
     body: "Reinforced learnings turn every outcome into a better next decision. The system gets sharper the more it runs.",
   },
   {
@@ -56,9 +56,9 @@ const trust = [
 
 // Short echo of the homepage's "The Layers" — the engineering how.
 const layers = [
-  { icon: Boxes, name: "Context layer", note: "Ontology-driven world model" },
+  { icon: Boxes, name: "Context layer", note: "Ontology-driven systems model" },
   { icon: GitBranch, name: "Simulation layer", note: "Strategy, performance & impact before you commit" },
-  { icon: Brain, name: "Learning layer", note: "Reinforced learnings from every mistake" },
+  { icon: Brain, name: "Learning layer", note: "Reinforced learnings from every outcome" },
   { icon: ScrollText, name: "Audit layer", note: "What was decided, on what evidence, why" },
   { icon: Undo2, name: "Reversibility layer", note: "Undo any automated action" },
 ];
@@ -85,7 +85,7 @@ export default function AboutPage() {
           <p className="mx-auto mt-8 max-w-2xl text-balance text-lg text-muted-foreground sm:text-xl">
             We help scientists and engineers build systems that{" "}
             <span className="text-foreground">learn</span> — systems that audit
-            every decision, improve from every mistake, and weigh performance,
+            every decision, improve with every outcome, and weigh performance,
             impact, and strategy before they act.
           </p>
         </div>
@@ -159,7 +159,7 @@ export default function AboutPage() {
           </p>
           <p className="mx-auto mt-8 max-w-3xl text-balance text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
             An ontology-driven platform for building systems that learn — that
-            audit themselves, improve from every mistake, and simulate impact
+            audit themselves, improve with every outcome, and simulate impact
             before they act.{" "}
             <span className="text-muted-foreground">No black boxes.</span>
           </p>
