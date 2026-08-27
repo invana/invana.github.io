@@ -10,6 +10,13 @@
  * Supersedes the five-layer story (Context · Simulation · Learning · Audit ·
  * Reversibility) that predates D9 — Simulation, Learning and Reversibility are
  * roadmap capabilities of the Decisions layer, not peer layers.
+ *
+ * Simulation is split in two (founder call, 28-08-2026). Scenario simulation —
+ * branch, propagate, compare strategies — is the v2 ambition and is marked as
+ * such; it is deliberately NOT a product in lib/marketing-products.ts. Impact
+ * analysis — "what breaks if this fails" — is the half that works today, because
+ * a blast-radius question is a multi-hop traversal the grounded asking path
+ * already answers.
  */
 
 /* -------------------------------------------------------------------------- */
@@ -145,7 +152,8 @@ export const capabilities: Capability[] = [
   { group: "L4", name: "Gated write-back", body: "An agent proposes, you see the diff, approved writes land provenance-stamped.", status: "building" },
   { group: "L4", name: "Visual trace replay", body: "The path a decision took, as a diagram you can hand to a reviewer.", status: "planned", when: "v1.1" },
   { group: "L4", name: "Compliance exports", body: "Regulator-shaped extracts of the decision ledger.", status: "planned", when: "v1.2" },
-  { group: "L4", name: "Simulation", body: "Branch a scenario, propagate impact across the graph, compare strategies before committing.", status: "planned", when: "v2" },
+  { group: "L4", name: "Impact analysis", body: "Ask what breaks. Walk the dependency graph from any node, get the blast radius back, and keep the traversal path as the evidence for it.", status: "shipping" },
+  { group: "L4", name: "Scenario simulation", body: "Branch a scenario, propagate impact across the graph, and compare strategies before committing. The long-term ambition, not a near-term product.", status: "planned", when: "v2" },
   { group: "L4", name: "Learning", body: "Reinforced learnings from outcomes — every decision improves the next one.", status: "planned", when: "v2" },
   { group: "L4", name: "Reversibility", body: "Snapshot and undo any automated action. A decision made stays a decision you can take back.", status: "planned", when: "v2" },
 
@@ -388,10 +396,11 @@ export const useCases = [
       "Which of our counterparties are within four ownership hops of a sanctioned entity — and show me the path.",
   },
   {
-    title: "Incident & dependency intelligence",
+    title: "What breaks if this fails",
+    note: "incident & dependency intelligence",
     buyer: "Platform and SRE teams",
     question:
-      "If this service degrades, which customer-facing journeys break, and who owns each one?",
+      "If this service degrades, which customer-facing journeys break, who owns each one — and what is the path?",
   },
   {
     title: "Supply-chain risk mapping",

@@ -111,7 +111,7 @@ export const solutions: Solution[] = [
       "regression gating",
       "self-optimization loop",
     ],
-    products: ["agents", "simulation"],
+    products: ["agents"],
     icon: FlaskConical,
   },
   {
@@ -163,7 +163,7 @@ export const solutions: Solution[] = [
       "fraud-signal scoring",
       "feedback-tuned thresholds",
     ],
-    products: ["agents", "simulation"],
+    products: ["agents"],
     icon: FileCheck,
   },
   {

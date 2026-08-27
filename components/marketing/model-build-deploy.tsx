@@ -1,3 +1,4 @@
+// NOTE: currently unused — the homepage moved to the D9 four-layer story.
 import Link from "next/link";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 
@@ -41,12 +42,9 @@ const stages: Stage[] = [
     points: [
       "Dynamic plan-and-execute with multi-agent collaboration.",
       "Short- and long-term memory, reinforced by outcomes.",
-      "Compare strategies — performance and impact — before you commit.",
+      "Ask what breaks before you commit — blast radius, with the path as evidence.",
     ],
-    products: [
-      { name: "Agents", href: "/products/agents" },
-      { name: "Simulation", href: "/products/simulation" },
-    ],
+    products: [{ name: "Agents", href: "/products/agents" }],
   },
   {
     step: "03",

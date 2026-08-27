@@ -29,11 +29,19 @@ Positioning guardrails that copy must hold (decisions D9 / D14 / D15):
   (`shipping` / `building` / `planned` / `never`), and the homepage publishes the
   honest built-vs-missing table.
 
-**Known drift — not yet resolved:** `lib/marketing-products.ts` and `/products/*`
-still carry the pre-D9 product set (Modeller, Graph Engine, **Simulation**, Agents,
-Studio). Under D9, Simulation is a v2 capability of the Decisions layer, not a
-product. The header mega-menu therefore contradicts the homepage. Restructuring the
-product IA is a founder decision — do not silently rewrite it.
+**Simulation is not a product** (founder call, 28-08-2026). Scenario branching —
+model a change, compare strategies — is the long-term ambition, not something a
+buyer can name, install or pay for in the next few quarters, so it is marked `v2`
+in `lib/platform.ts` and appears in no product registry. The near-term half,
+**impact analysis** ("what breaks if this fails"), *is* shipping: a blast-radius
+question is a multi-hop traversal the grounded asking path already answers. Keep
+the two separate in copy — do not re-merge them under one word.
+
+Marketing products are therefore: Modeller · Graph Engine · Agents · Studio.
+
+**Dead pre-D9 components**, kept but unused and marked with a header note:
+`components/marketing/how-it-works.tsx` and `model-build-deploy.tsx`. Both carry
+pre-D9 copy; rewrite before reviving either.
 
 ## Legacy content source — `.knowledge/`
 

@@ -4,7 +4,9 @@ import {
   Rocket,
   Car,
   Sun,
+  Database,
   Boxes,
+  Bot,
   Brain,
   ScrollText,
   Undo2,
@@ -54,13 +56,12 @@ const trust = [
   },
 ];
 
-// Short echo of the homepage's "The Layers" — the engineering how.
+// Short echo of the homepage's four layers (L1-L4) — the engineering how.
 const layers = [
-  { icon: Boxes, name: "Context layer", note: "Ontology-driven systems model" },
-  { icon: GitBranch, name: "Simulation layer", note: "Strategy, performance & impact before you commit" },
-  { icon: Brain, name: "Learning layer", note: "Reinforced learnings from every outcome" },
-  { icon: ScrollText, name: "Audit layer", note: "What was decided, on what evidence, why" },
-  { icon: Undo2, name: "Reversibility layer", note: "Undo any automated action" },
+  { icon: Database, name: "Knowledge graph", note: "Your data, in the databases you already run" },
+  { icon: Boxes, name: "Context", note: "A bounded domain agents are allowed to reason over" },
+  { icon: Bot, name: "Agents", note: "Agents as modelled entities, not scripts" },
+  { icon: ScrollText, name: "Decisions", note: "The record, and the control" },
 ];
 
 export default function AboutPage() {

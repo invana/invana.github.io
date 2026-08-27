@@ -1,3 +1,5 @@
+// NOTE: currently unused — superseded by the ten-step journey on /platform.
+// Retains pre-D9 copy (a 'Run Simulations' step); rewrite before reviving.
 "use client";
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@invana/ui";

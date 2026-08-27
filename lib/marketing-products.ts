@@ -1,11 +1,17 @@
 import type { LucideIcon } from "lucide-react";
-import { Database, Bot, Boxes, GitBranch, PanelsTopLeft } from "lucide-react";
+import { Database, Bot, Boxes, PanelsTopLeft } from "lucide-react";
 
 /**
  * Marketing product registry — the products shown in the site header and at
  * /products/<id>. Distinct from lib/products.ts, which tracks *docs* products
  * and their version histories; the two may converge once each marketing
  * product has its own docs tree.
+ *
+ * Simulation is deliberately NOT a product here (founder call, 28-08-2026):
+ * scenario-branching is the v2 ambition, not something buyers can name, install
+ * or pay for in the next few quarters. The near-term half of it — "what breaks
+ * if this fails" — is a multi-hop traversal the asking path already answers, and
+ * lives as the `Impact analysis` capability in lib/platform.ts.
  *
  * Copy rule (see CLAUDE.md): taglines/capabilities here come from the user or
  * existing site copy only — anything more is "coming soon" on the page.
@@ -58,20 +64,6 @@ export const marketingProducts: MarketingProduct[] = [
       {
         title: "Python & GraphQL API",
         body: "Python and GraphQL API for graph computing.",
-      },
-    ],
-  },
-  {
-    id: "simulation",
-    name: "Simulation",
-    tagline:
-      "Model a change and calculate its performance and impact — before it touches the real world.",
-    icon: GitBranch,
-    status: "In development",
-    capabilities: [
-      {
-        title: "Strategy comparison",
-        body: "Model a change, compare strategies, and calculate the performance and impact of each — before any decision touches the real world.",
       },
     ],
   },
