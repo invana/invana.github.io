@@ -33,6 +33,10 @@ const audiences = [
   { icon: Sun, label: "Wind & solar energy" },
 ];
 
+// The four properties Invana is built to be — stated as principles, not as a
+// spec. Only "Always audited" ships today; learning, weighing and reversibility
+// are v2 (see lib/platform.ts). The section standfirst says so explicitly, so
+// these bodies stay declarative rather than hedged.
 const trust = [
   {
     icon: ScrollText,
@@ -128,7 +132,19 @@ export default function AboutPage() {
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             When a wrong decision is expensive — or dangerous — autonomy is only
-            useful if you can trust it. So we made trust non-negotiable.
+            useful if you can trust it. So trust is non-negotiable: these four
+            properties are what Invana is built to be.{" "}
+            <span className="text-foreground">
+              Auditing ships today — the rest is why we are still building.
+            </span>{" "}
+            The{" "}
+            <Link
+              href="/platform"
+              className="text-primary underline underline-offset-4"
+            >
+              feature map
+            </Link>{" "}
+            marks every one.
           </p>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {trust.map((t) => (
