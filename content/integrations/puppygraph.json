@@ -2,13 +2,26 @@
   "slug": "puppygraph",
   "name": "PuppyGraph",
   "category": "Databases",
+  "status": "requested",
   "tagline": "Query relational data as a graph.",
   "description": "Connect Invana to PuppyGraph, which exposes existing data stores as a graph via Gremlin and openCypher.",
   "logo": "/integrations/puppygraph.svg",
   "website": "https://www.puppygraph.com",
   "docsUrl": "/docs/invana/latest/getting-started",
-  "tags": ["gremlin", "opencypher", "zero-etl"],
-  "links": [{ "label": "Website", "url": "https://www.puppygraph.com" }],
-  "setup": { "language": "python", "code": "app = Invana(connector=\"gremlin\", url=\"ws://your-host:8182/gremlin\")" },
+  "tags": [
+    "gremlin",
+    "opencypher",
+    "zero-etl"
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://www.puppygraph.com"
+    }
+  ],
+  "setup": {
+    "language": "python",
+    "code": "app = Invana(connector=\"gremlin\", url=\"ws://your-host:8182/gremlin\")"
+  },
   "featured": false
 }

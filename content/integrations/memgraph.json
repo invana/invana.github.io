@@ -2,13 +2,26 @@
   "slug": "memgraph",
   "name": "Memgraph",
   "category": "Databases",
+  "status": "planned",
   "tagline": "In-memory graph database, Cypher + Bolt.",
   "description": "Connect Invana to Memgraph over the Bolt protocol using Cypher / openCypher.",
   "logo": "/integrations/memgraph.svg",
   "website": "https://memgraph.com",
   "docsUrl": "/docs/invana/latest/getting-started",
-  "tags": ["cypher", "opencypher", "bolt"],
-  "links": [{ "label": "Website", "url": "https://memgraph.com" }],
-  "setup": { "language": "python", "code": "app = Invana(connector=\"memgraph\", url=\"bolt://localhost:7687\")" },
+  "tags": [
+    "cypher",
+    "opencypher",
+    "bolt"
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://memgraph.com"
+    }
+  ],
+  "setup": {
+    "language": "python",
+    "code": "app = Invana(connector=\"memgraph\", url=\"bolt://localhost:7687\")"
+  },
   "featured": false
 }

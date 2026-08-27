@@ -2,13 +2,25 @@
   "slug": "gremlin",
   "name": "Gremlin",
   "category": "Graph Query Language",
+  "status": "planned",
   "tagline": "The Apache TinkerPop graph traversal language.",
   "description": "Invana translates its unified query IR to Gremlin traversals for TinkerPop-enabled databases.",
   "logo": "/integrations/gremlin.svg",
   "website": "https://tinkerpop.apache.org",
   "docsUrl": "/docs/invana/latest/ontology",
-  "tags": ["traversal", "tinkerpop"],
-  "links": [{ "label": "TinkerPop", "url": "https://tinkerpop.apache.org" }],
-  "setup": { "language": "text", "code": "g.V().hasLabel('Country').out('ALLY_OF')" },
+  "tags": [
+    "traversal",
+    "tinkerpop"
+  ],
+  "links": [
+    {
+      "label": "TinkerPop",
+      "url": "https://tinkerpop.apache.org"
+    }
+  ],
+  "setup": {
+    "language": "text",
+    "code": "g.V().hasLabel('Country').out('ALLY_OF')"
+  },
   "featured": false
 }

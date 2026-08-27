@@ -2,13 +2,25 @@
   "slug": "aerospike-graph",
   "name": "Aerospike Graph",
   "category": "Databases",
+  "status": "requested",
   "tagline": "High-throughput graph on Aerospike.",
   "description": "Connect Invana to Aerospike Graph via Apache TinkerPop / Gremlin.",
   "logo": "/integrations/aerospike-graph.svg",
   "website": "https://aerospike.com/products/graph-database",
   "docsUrl": "/docs/invana/latest/getting-started",
-  "tags": ["gremlin", "tinkerpop"],
-  "links": [{ "label": "Website", "url": "https://aerospike.com/products/graph-database" }],
-  "setup": { "language": "python", "code": "app = Invana(connector=\"gremlin\", url=\"ws://your-host:8182/gremlin\")" },
+  "tags": [
+    "gremlin",
+    "tinkerpop"
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://aerospike.com/products/graph-database"
+    }
+  ],
+  "setup": {
+    "language": "python",
+    "code": "app = Invana(connector=\"gremlin\", url=\"ws://your-host:8182/gremlin\")"
+  },
   "featured": false
 }

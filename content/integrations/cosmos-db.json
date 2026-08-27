@@ -2,13 +2,25 @@
   "slug": "cosmos-db",
   "name": "Azure Cosmos DB",
   "category": "Databases",
+  "status": "requested",
   "tagline": "Multi-model database with a Gremlin API.",
   "description": "Connect Invana to Azure Cosmos DB using its Gremlin (graph) API.",
   "logo": "/integrations/cosmos-db.svg",
   "website": "https://azure.microsoft.com/products/cosmos-db",
   "docsUrl": "/docs/invana/latest/getting-started",
-  "tags": ["gremlin", "managed"],
-  "links": [{ "label": "Website", "url": "https://azure.microsoft.com/products/cosmos-db" }],
-  "setup": { "language": "python", "code": "app = Invana(connector=\"gremlin\", url=\"wss://your-account.gremlin.cosmos.azure.com:443/\")" },
+  "tags": [
+    "gremlin",
+    "managed"
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://azure.microsoft.com/products/cosmos-db"
+    }
+  ],
+  "setup": {
+    "language": "python",
+    "code": "app = Invana(connector=\"gremlin\", url=\"wss://your-account.gremlin.cosmos.azure.com:443/\")"
+  },
   "featured": false
 }

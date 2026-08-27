@@ -2,13 +2,25 @@
   "slug": "neo4j",
   "name": "Neo4j",
   "category": "Databases",
+  "status": "supported",
   "tagline": "The most widely used graph database.",
   "description": "Connect Invana to Neo4j over the Bolt protocol. Invana introspects the schema and exposes a unified query layer on top.",
   "logo": "/integrations/neo4j.svg",
   "website": "https://neo4j.com",
   "docsUrl": "/docs/invana/latest/getting-started",
-  "tags": ["cypher", "bolt"],
-  "links": [{ "label": "Website", "url": "https://neo4j.com" }],
-  "setup": { "language": "python", "code": "from invana import Invana\napp = Invana(connector=\"neo4j\", url=\"bolt://localhost:7687\")" },
+  "tags": [
+    "cypher",
+    "bolt"
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://neo4j.com"
+    }
+  ],
+  "setup": {
+    "language": "python",
+    "code": "from invana import Invana\napp = Invana(connector=\"neo4j\", url=\"bolt://localhost:7687\")"
+  },
   "featured": true
 }

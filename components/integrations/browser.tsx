@@ -4,6 +4,12 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Badge, Card, CardHeader, CardTitle, CardDescription } from "@invana/ui";
 import type { Integration } from "@/lib/integrations";
+import {
+  integrationStatusLabels,
+  integrationStatusOrder,
+  type IntegrationStatus,
+} from "@/lib/integration-status";
+import { IntegrationStatusChip } from "@/components/integrations/status";
 
 export function IntegrationsBrowser({
   integrations,
@@ -14,11 +20,13 @@ export function IntegrationsBrowser({
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string | null>(null);
+  const [status, setStatus] = useState<IntegrationStatus | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return integrations.filter((i) => {
       if (category && i.category !== category) return false;
+      if (status && i.status !== status) return false;
       if (!q) return true;
       return (
         i.name.toLowerCase().includes(q) ||
@@ -26,7 +34,7 @@ export function IntegrationsBrowser({
         i.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [integrations, query, category]);
+  }, [integrations, query, category, status]);
 
   return (
     <div>
@@ -54,6 +62,22 @@ export function IntegrationsBrowser({
         </div>
       </div>
 
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Chip active={!status} onClick={() => setStatus(null)}>
+          Any status
+        </Chip>
+        {integrationStatusOrder.map((st) => (
+          <Chip
+            key={st}
+            active={status === st}
+            onClick={() => setStatus(st)}
+          >
+            {integrationStatusLabels[st]} (
+            {integrations.filter((i) => i.status === st).length})
+          </Chip>
+        ))}
+      </div>
+
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((i) => (
           <Link key={i.slug} href={`/integrations/${i.slug}`}>
@@ -69,6 +93,9 @@ export function IntegrationsBrowser({
                   </div>
                 </div>
                 <CardDescription className="mt-3">{i.tagline}</CardDescription>
+                <div className="mt-3">
+                  <IntegrationStatusChip status={i.status} />
+                </div>
               </CardHeader>
             </Card>
           </Link>

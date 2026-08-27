@@ -50,13 +50,24 @@ deployments behind them; the last two were stubs. Cookbooks return when they are
 recipes actually run end to end — a cookbook written before anyone has used the
 product is a solutions page with a code block. All recoverable from git.
 
-**Known overclaim, still open:** `content/integrations/` ships 23 pages, but only
-Neo4j is tested against a live database. Seven of them (Aerospike, Cosmos,
-Spanner, TigerGraph, NebulaGraph, DataStax, PuppyGraph) are on no roadmap at all.
-The fix is a `status` field per integration rendered as the same chips as
-`/platform` — Supported / Compatible / Planned / Requested — not deletion: the
-pages are legitimate long-tail SEO and the proof surface for "bring your own
-graph database". Blocked on confirming which LLM providers genuinely work today.
+**Integration support levels.** `content/integrations/*.json` each carry a
+`status`, rendered as the same chips as `/platform`. Listing an integration is
+**not** a claim that it works:
+
+| Status | Means | Today |
+|---|---|---|
+| `supported` | tested by us against a live instance | Neo4j · Cypher · Anthropic · OpenAI · Ollama |
+| `compatible` | standard driver or OpenAI-compatible endpoint, untested by us | Azure OpenAI · Groq · LM Studio · Mistral |
+| `planned` | on the roadmap, on the existing connector SPI | JanusGraph · Neptune · Memgraph · ArcadeDB · Gremlin |
+| `requested` | no roadmap; SPI is open, prioritised by demand | the remaining 9 |
+
+Never promote an integration to `supported` without having run it. The vocabulary
+lives in `lib/integration-status.ts`, deliberately separate from
+`lib/integrations.ts` — that module is `server-only` and the browser is a Client
+Component.
+
+**Not listed but in the plan:** OpenRouter (base-URL config on the OpenAI
+adapter). Add a page once it is verified.
 
 **Dead pre-D9 components**, kept but unused and marked with a header note:
 `components/marketing/how-it-works.tsx` and `model-build-deploy.tsx`. Both carry

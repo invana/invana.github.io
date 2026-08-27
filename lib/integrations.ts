@@ -2,6 +2,16 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import * as simpleIcons from "simple-icons";
+import type { IntegrationStatus } from "./integration-status";
+
+export type {
+  IntegrationStatus,
+} from "./integration-status";
+export {
+  integrationStatusOrder,
+  integrationStatusLabels,
+  integrationStatusMeanings,
+} from "./integration-status";
 
 /**
  * Integrations directory. The JSON files under content/integrations/ are an
@@ -24,6 +34,7 @@ export interface Integration {
   slug: string;
   name: string;
   category: string;
+  status: IntegrationStatus;
   tagline: string;
   description: string;
   logo: string;

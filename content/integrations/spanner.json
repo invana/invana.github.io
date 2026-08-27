@@ -2,13 +2,26 @@
   "slug": "spanner",
   "name": "Google Spanner Graph",
   "category": "Databases",
+  "status": "requested",
   "tagline": "Graph on Google Cloud Spanner.",
   "description": "Connect Invana to Spanner Graph, which supports GQL and openCypher-style queries.",
   "logo": "/integrations/spanner.svg",
   "website": "https://cloud.google.com/spanner",
   "docsUrl": "/docs/invana/latest/getting-started",
-  "tags": ["opencypher", "gql", "managed"],
-  "links": [{ "label": "Website", "url": "https://cloud.google.com/spanner" }],
-  "setup": { "language": "python", "code": "app = Invana(connector=\"spanner\", url=\"projects/p/instances/i/databases/d\")" },
+  "tags": [
+    "opencypher",
+    "gql",
+    "managed"
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://cloud.google.com/spanner"
+    }
+  ],
+  "setup": {
+    "language": "python",
+    "code": "app = Invana(connector=\"spanner\", url=\"projects/p/instances/i/databases/d\")"
+  },
   "featured": false
 }

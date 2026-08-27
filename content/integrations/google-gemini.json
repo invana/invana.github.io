@@ -2,13 +2,26 @@
   "slug": "google-gemini",
   "name": "Google Gemini",
   "category": "LLM Providers",
+  "status": "requested",
   "tagline": "Gemini models for natural-language graph queries.",
   "description": "Use Google's Gemini models for natural-language querying and reasoning over your graph.",
   "logo": "/integrations/google-gemini.svg",
   "website": "https://ai.google.dev",
   "docsUrl": "/docs/invana/latest/getting-started",
-  "tags": ["gemini", "nl-query", "cloud"],
-  "links": [{ "label": "Website", "url": "https://ai.google.dev" }],
-  "setup": { "language": "python", "code": "app = Invana(llm=\"google\", model=\"gemini-2.0-flash\", api_key=\"...\")" },
+  "tags": [
+    "gemini",
+    "nl-query",
+    "cloud"
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://ai.google.dev"
+    }
+  ],
+  "setup": {
+    "language": "python",
+    "code": "app = Invana(llm=\"google\", model=\"gemini-2.0-flash\", api_key=\"...\")"
+  },
   "featured": false
 }
