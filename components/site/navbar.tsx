@@ -295,6 +295,8 @@ function WhyInvanaDropdown({ brands }: { brands: NavBrand[] }) {
           <div className="flex w-64 flex-col p-4">
             <p className="mb-3 text-sm font-semibold">Why Invana?</p>
             {[
+              { href: "/why-invana", title: "How we compare" },
+              { href: "/platform", title: "Platform & feature map" },
               { href: "/products", title: "All products" },
               { href: "/integrations", title: "Integrations" },
               { href: "/opensource", title: "Open source" },

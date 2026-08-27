@@ -4,7 +4,38 @@ Next.js 16 (App Router, RSC) + Fumadocs 16 (docs only) + Tailwind v4, built on
 the **Invana Design Kit** (`@invana/ui` + `@invana/styling`). Package manager: pnpm.
 Run `pnpm dev` (port 3000). Docs live under `/docs/{product}/{version}/...`.
 
-## Content source of truth — `.knowledge/`
+## Content source of truth — the company plan of record
+
+**Marketing copy comes from the company repo's current plan version**, today
+`../company/mvp/08-2026.1/` — `mvp.md` (the plan and build status), `landscape.md`
+(the capability universe), `market-players.md` (the competitive read) and
+`elevator-pitches.md` (**canonical pitch copy — never re-improvise a pitch, copy it**).
+Decisions live in `../company/decisions/`.
+
+`lib/platform.ts` is the site's mirror of that plan: the four layers, the full
+capability map with build status, the landscape read, personas, use cases and the
+journey. **Add to the plan first, then mirror here** — never invent entries in
+`lib/platform.ts`.
+
+Positioning guardrails that copy must hold (decisions D9 / D14 / D15):
+
+- **Palantir is a comparison and a search term, never our identity.** It appears
+  once, as a row in the landscape table. "Open-source Palantir" is not a product claim.
+- **Gatehouse framing is mechanism-first** — "a self-hosted flight recorder for your
+  AI agents." Never lead with "firewall", "HITL" or "audit trail".
+- **No competitor in the open ontology-and-agents lane is named** until the
+  comparison page ships with launch (D15). The landscape row stays category-level.
+- **Nothing unbuilt is claimed as built.** Every capability carries a `Status`
+  (`shipping` / `building` / `planned` / `never`), and the homepage publishes the
+  honest built-vs-missing table.
+
+**Known drift — not yet resolved:** `lib/marketing-products.ts` and `/products/*`
+still carry the pre-D9 product set (Modeller, Graph Engine, **Simulation**, Agents,
+Studio). Under D9, Simulation is a v2 capability of the Decisions layer, not a
+product. The header mega-menu therefore contradicts the homepage. Restructuring the
+product IA is a founder decision — do not silently rewrite it.
+
+## Legacy content source — `.knowledge/`
 
 **All website content must be implemented from the docs in `.knowledge/`.**
 They set the context, vision, and mission for the site; when writing or

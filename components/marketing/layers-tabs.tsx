@@ -1,74 +1,41 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Boxes,
-  GitBranch,
-  Brain,
-  ScrollText,
-  Undo2,
-  type LucideIcon,
-} from "lucide-react";
+import { Database, Boxes, Bot, ScrollText, type LucideIcon } from "lucide-react";
+import { layers } from "@/lib/platform";
 
-/** The five layers — same content as before, presented as the
- * os.cloudflare.app-style tab strip + panel well. */
-interface Layer {
-  icon: LucideIcon;
-  name: string;
-  short: string;
-  body: string;
-}
-
-const layers: Layer[] = [
-  {
-    icon: Boxes,
-    name: "Context",
-    short: "Ontology-driven systems model",
-    body: "An ontology-driven systems model — entities, relationships, rules — that grounds every decision in your real system. No black boxes.",
-  },
-  {
-    icon: GitBranch,
-    name: "Simulation",
-    short: "Weigh a change before you commit",
-    body: "Model a change, compare strategies, and calculate the performance and impact of each — before any decision touches the real world.",
-  },
-  {
-    icon: Brain,
-    name: "Learning",
-    short: "Reinforced learnings from every outcome",
-    body: "Systems learn from experience. Reinforced learnings turn every outcome — success or mistake — into a better next decision.",
-  },
-  {
-    icon: ScrollText,
-    name: "Audit",
-    short: "Every decision leaves a trail",
-    body: "Every automated decision is recorded — what was decided, on what evidence, and why — as a first-class, queryable trail.",
-  },
-  {
-    icon: Undo2,
-    name: "Reversibility",
-    short: "Undo any automated action",
-    body: "Snapshot state and undo any automated action. A decision made is always a decision you can take back.",
-  },
-];
+/**
+ * The four layers (L1–L4), as the tab strip + panel well.
+ *
+ * Replaces the pre-D9 five-layer strip (Context · Simulation · Learning ·
+ * Audit · Reversibility) — Simulation, Learning and Reversibility are roadmap
+ * capabilities of the Decisions layer, not peer layers. See lib/platform.ts.
+ */
+const icons: Record<string, LucideIcon> = {
+  l1: Database,
+  l2: Boxes,
+  l3: Bot,
+  l4: ScrollText,
+};
 
 export function LayersTabs() {
   const [active, setActive] = useState(0);
   const layer = layers[active];
+  const Icon = icons[layer.id];
 
   return (
     <div>
       {/* Tab strip */}
       <div
         role="tablist"
-        aria-label="The layers"
-        className="grid grid-cols-2 border-y border-border sm:grid-cols-3 md:grid-cols-5"
+        aria-label="The four layers"
+        className="grid grid-cols-2 border-y border-border md:grid-cols-4"
       >
         {layers.map((l, i) => {
           const isActive = i === active;
           return (
             <button
-              key={l.name}
+              key={l.id}
               role="tab"
               aria-selected={isActive}
               onClick={() => setActive(i)}
@@ -82,7 +49,7 @@ export function LayersTabs() {
                     isActive ? "text-primary" : "text-muted-foreground"
                   }`}
                 >
-                  0{i + 1}
+                  {l.code}
                 </span>
                 <span className="font-medium">{l.name}</span>
               </span>
@@ -99,14 +66,27 @@ export function LayersTabs() {
 
       {/* Panel well */}
       <div className="border-b border-border">
-        <div className="mx-auto max-w-3xl px-6 py-16 text-center">
-          <span className="mx-auto flex size-12 items-center justify-center border border-border bg-secondary text-primary">
-            <layer.icon className="size-6" />
-          </span>
-          <h3 className="mt-5 font-semibold">{layer.name} layer</h3>
-          <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-            {layer.body}
-          </p>
+        <div className="mx-auto grid max-w-5xl gap-px bg-border md:grid-cols-5">
+          <div className="bg-background px-6 py-12 md:col-span-3">
+            <span className="flex size-12 items-center justify-center border border-border bg-secondary text-primary">
+              <Icon className="size-6" />
+            </span>
+            <h3 className="mt-5 text-xl font-semibold">
+              {layer.name}{" "}
+              <span className="font-mono text-sm font-normal text-muted-foreground">
+                {layer.code}
+              </span>
+            </h3>
+            <p className="mt-3 max-w-xl text-muted-foreground">{layer.body}</p>
+          </div>
+          <div className="bg-background px-6 py-12 md:col-span-2">
+            <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              Where others stop
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              {layer.othersStop}
+            </p>
+          </div>
         </div>
       </div>
     </div>

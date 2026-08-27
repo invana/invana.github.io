@@ -1,251 +1,188 @@
 # Invana — Homepage content export
 
 > Exported from `app/(marketing)/page.tsx` and its section components, in page order.
+> Content source of truth: the company plan of record `mvp/08-2026.1` (positioning **D9**,
+> spearhead **D14**, competitive response **D15**) via `lib/platform.ts`.
+> Supersedes the pre-D9 five-layer homepage (Context · Simulation · Learning · Audit ·
+> Reversibility) — Simulation, Learning and Reversibility are roadmap capabilities of the
+> Decisions layer (L4), not peer layers.
 
 ---
 
 ## Hero
 
-**Invana**
+*Kickers:* Open source · Self-hosted · MCP-native · Bring your own graph DB · No SaaS
 
-# Build operating systems that learn and evolve.
+# Agents you can audit. Knowledge they can **trust.**
 
-Invana helps scientists and engineers build operating systems that audit every decision, **learn from experience,** and weigh performance, impact, and strategy before they act.
+Invana is the open-source, self-hosted layer between your data and everyone's agents. It turns the graph databases you already run into **governed knowledge domains agents can reason over** — and turns agent behaviour into decisions you can audit, gate, and reverse.
 
-- 🟢 Under active development
-- [View on GitHub](https://github.com/invana)
+**CTAs:** [Become a design partner](/contact) · [See the full feature map](/platform) · [GitHub](https://github.com/invana)
 
-**CTAs:**
+> Building in the open. Nothing here is a promise dressed as a product — every capability is marked shipping, in build, or planned.
 
-- [Get Started](/docs/invana/latest)
-- [View Solutions](/solutions)
+### Decision ledger panel
 
 ```
-▲ ~ pip install invana
+LEDGER · atlas: kyc-aml                                              LIVE
+09:41:02  agent:risk-analyst asks "exposure to sanctioned UBOs?"  ALLOWED
+          ├ translate · schema-grounded → Cypher                VALIDATED
+          ├ guard · mutation check before execution             READ-ONLY
+          ├ execute · neo4j://prod · 112 records · 240 ms              OK
+          └ answer · 112 node ids attached as provenance        TRACE 7F3A
+09:44:51  agent:sanctions-watch asks "what changed since Friday?"
+                                                          CANNOT ANSWER
+09:52:18  agent:ops-bot proposes write · merge 3 Party nodes
+                                                      AWAITING APPROVAL
 ```
 
-Built for the people solving humanity's hardest problems. [Why we exist →](/about)
+Every answer carries its query · Refusal is an outcome · Writes wait for a human
+
+*The product in one screen: bounded context in, receipts out. Nothing leaves your infrastructure — not the graph, not the trace, not the ledger.*
 
 ---
 
-## The Layers
+## § The wall
 
-*(tab strip + panel well)*
+# Everyone is piloting agents. Almost nobody gets them to production.
 
-### 01 · Context — Ontology-driven systems model
+The blocker is not model capability. It is that nobody can explain, audit or control what an agent actually did — and no compliance function signs off on a system that cannot show its work.
 
-An ontology-driven systems model — entities, relationships, rules — that grounds every decision in your real system. No black boxes.
+| Figure | Meaning | Source |
+|---|---|---|
+| **62%** | of organisations are piloting AI agents | Camunda · Gravitee, 2026 |
+| **23%** | reach production — explainability and observability are the stated gates | Camunda · Gravitee, 2026 |
+| **Aug 2026** | EU AI Act logging obligations became enforceable — decision records are now a legal artefact | EU AI Act |
+| **~$368M** | total venture capital in the entire agent memory and context category — the least-funded lane on the map | Market sweep, Aug 2026 |
 
-### 02 · Simulation — Weigh a change before you commit
+### The trust wall — Agents cannot show their work
 
-Model a change, compare strategies, and calculate the performance and impact of each — before any decision touches the real world.
+Frameworks log tokens and latency. None of that answers "on what evidence, and who approved it". Whoever makes agent answers inspectable sells the missing production ingredient.
 
-### 03 · Learning — Reinforced learnings from every outcome
+### Graph grounding — GraphRAG went mainstream
 
-Systems learn from experience. Reinforced learnings turn every outcome — success or mistake — into a better next decision.
+Microsoft, Neo4j, AWS and Google are committed, and regulation makes knowledge graphs a compliance need. Enterprises already own graph databases — and under-use them.
 
-### 04 · Audit — Every decision leaves a trail
+### The pipe — MCP won, ungoverned
 
-Every automated decision is recorded — what was decided, on what evidence, and why — as a first-class, queryable trail.
+MCP is the standard agent-to-data pipe, with documented gaps: fragmented auth, thin audit. A bounded, token-scoped, provenance-stamped MCP surface is the piece nobody shipped.
 
-### 05 · Reversibility — Undo any automated action
-
-Snapshot state and undo any automated action. A decision made is always a decision you can take back.
-
----
-
-## The challenge & our answer
-
-### The Problem
-
-Most systems answer questions. They don't understand impact.
-
-- AI systems operate as black boxes
-- No way to weigh a change before acting
-- Systems repeat the same mistakes
-- Hard to trace why a decision was made
-
-### Invana's Answer
-
-Turn your data into a living, explainable system.
-
-- Ground every decision in an ontology-driven context layer
-- Compare strategies — performance and impact — before you commit
-- Reinforce learnings from every outcome — successes and mistakes alike
-- Audit and reverse any automated decision
+> Retrieval tools give an agent recall. Observability tools give you a log. Neither gives you a **decision** — a record of what was asked, on what evidence, under which policy, approved by whom.
 
 ---
 
-## The flow
+## § The stack — Four layers. Yours stays yours.
 
-# Model, build, deploy.
+Model your knowledge as graphs. Bind it into bounded context. Build and deploy agents on it. Govern every decision they make. The database stays where it is — Invana never hosts your data.
 
-Model your systems once. Build agents against them. Deploy with gates, audit trails, and feedback loops.
+**L1 · Knowledge Graph** — Your data, in the databases you already run.
+Bring your own graph database — Neo4j first-class, the Gremlin family next. Connect, test, introspect. No migration, no copy, no hosting: Invana never holds your data.
+*Where others stop:* Graph vendors store and query. They market trustworthy AI and stop at retrieval — a database cannot act, and it cannot explain a decision.
 
-### 01 · Model *your systems*
+**L2 · Context** — A bounded domain agents are allowed to reason over.
+The Atlas: an ontology, instructions, skills and provenance — versioned, packageable, served over MCP. Questions are translated against your model, grounded, and refused when they cannot be answered.
+*Where others stop:* Memory tools give agents recall. Catalogs list data. Neither models meaning, and neither bounds what an agent is permitted to know.
 
-Define the ontology — entities, relationships, rules — that grounds every decision in your real system.
+**L3 · Agents** — Agents as modelled entities, not scripts.
+Persona, skills, policies and model binding stored as data — versioned, reviewable, diffable. Each agent deployable as its own MCP endpoint behind a scoped token any client can call.
+*Where others stop:* Orchestration frameworks define agents in code. We do not compete with them — their agents become clients of our context over MCP.
 
-- An ontology-driven systems model. No black boxes.
-- The format all data enters Invana through.
-- Schema-grounded queries and generation — agents speak your ontology.
+**L4 · Decisions** — The record, and the control.
+Every ask and answer recorded with its rationale, generated query, records and timings. Read-only enforced in code. Approval gates on anything that writes. Later: simulation, learning, reversibility.
+*Where others stop:* Observability platforms log traces for developers. Governance startups record events. Recording is not gating — we account, and we hold the action until a human says yes.
 
-**With:** [Modeller](/products/modeller) · [Graph Engine](/products/graph-engine)
+> **One rule holds the stack together:** every capability ships with both a human surface (Studio) and a machine surface (API, MCP, CLI). If a person can do it in the browser, an agent can do it over MCP — under the same policy, into the same ledger.
 
-### 02 · Build *your agents*
-
-Compose agents against the model — they plan, use tools, remember, and learn from feedback.
-
-- Dynamic plan-and-execute with multi-agent collaboration.
-- Short- and long-term memory, reinforced by outcomes.
-- Compare strategies — performance and impact — before you commit.
-
-**With:** [Agents](/products/agents) · [Simulation](/products/simulation)
-
-### 03 · Deploy *into production*
-
-Run agents live with gated autonomy — and a window into every decision they make.
-
-- Effect-gated autonomy: reads run free, writes wait for approval.
-- Human-in-the-loop gates and threshold-based straight-through routing.
-- Audit and reverse any automated decision.
-
-**With:** [Agents](/products/agents) · [Studio](/products/studio)
+→ [The full capability map, status by status](/platform)
 
 ---
 
-## And the plumbing
+## § Build status — Building in the open means telling you what isn't built
 
-*The capabilities the layers are built on.*
+Verified against the source tree, not from memory. If you are evaluating Invana today, evaluate the left column.
 
-### Graph integration
+**Real today — you can run it**
 
-Connect your own graph database (Neo4j, JanusGraph, ArcadeDB) using Gremlin, Cypher, or SQL.
+- The synchronous asking path end to end: English, schema-grounded translation, read-only validation guard, execution, persisted rationale and query and timings, audit event
+- Clarifying questions, with options drawn from the graph itself
+- The modeller: drafts, publish, introspection-seeded models, generative sessions
+- Explorer: canvas, sessions, node expansion, canvas history
+- Auth, encrypted model-provider bindings, skills, 62 audited action types with a live tail
+- The Neo4j connector, tested against a live database, on a full connector SPI
 
-### Unified query engine
+**Not there yet — in the plan, not in the tree**
 
-Query your graph through one abstraction, independent of the underlying query language.
-
-### Interactive graph UI
-
-Explore, visualize, and manipulate your graph and simulations in real time.
-
----
-
-## Built on your stack, not ours
-
-*Invana connects to what you already run.*
-
-**Powered By**
-
-### [Graph Databases](/integrations)
-
-Bring your own — Neo4j, JanusGraph, or ArcadeDB. No migration required.
-
-### [Open Query Languages](/integrations)
-
-Gremlin, Cypher, and SQL, unified behind one backend-independent query layer.
-
-### [Any LLM](/integrations)
-
-Anthropic, OpenAI, Ollama, and more power natural-language querying over your graph.
+- Agent entities and policies
+- Durable orchestration — designed, not yet written
+- The MCP server and scoped tokens
+- Schedules, and datasets and the stitcher wired to background jobs
+- The Gremlin-family connector packages
+- Studio test coverage — the harness starts with this plan
 
 ---
 
-## How It Works
+## § Ships first — A self-hosted flight recorder for your AI agents
 
-*Six steps from connection to explainable insight.*
+You do not have to adopt a platform to get the governance. Point any MCP client at it and it mounts the servers you already use — every tool call recorded, and the ones that matter held for your approval.
 
-### 01 · 🔌 Connect Your Graph Database
+1. **Zero rewrite** — A forward proxy that imports your existing client config and passes through everything it does not need to understand. stdio and HTTP transports.
+2. **Every call, kept** — Each tool call and its result written to a ledger. SQLite by default, Postgres when you outgrow it.
+3. **Allow, deny, or ask** — Simple matchers per server, per tool, per pattern. No policy language to learn on day one.
+4. **Tap to approve** — A push to your phone, the call and its arguments in front of you, approve or reject. Either way it lands in the ledger.
 
-**What you do**
+**What you see the next morning** — A timeline and a daily digest: what your agents did, what they touched, and what they were stopped from doing. The thing you actually open every day — not a dashboard you configure once and forget.
 
-- Provide connection details (URL, credentials)
-- Select a query interface: Gremlin (JanusGraph, Neptune), Cypher (Neo4j, Memgraph), or SQL (ArcadeDB)
+**Why it is a separate product** — Governance should not require a knowledge-graph project first. This is the smallest useful piece of the Decisions layer, shipped standalone — and when you outgrow it, the same ledger and the same approval machinery are what the platform is built on.
 
-**What Invana does**
+*Launches ahead of the platform · Name under final review*
 
-- Establishes connection via connector
-- Introspects schema (labels, edges, properties)
-- Builds an internal metadata model
-- Prepares query translation (IR → native query)
+---
 
-### 02 · 🧩 Define Your Ontology
+## § Why Invana — Four coordinates nobody else holds together
 
-**What you do**
+The AI landscape has good products in every band. Invana is not a better version of any of them — it occupies the seam between two of them that nobody else holds: the governed handoff from data to agents.
 
-- Create entity types (e.g. Country, Organization)
-- Define relationships (ALLY_OF, OWNS, DEPENDS_ON)
-- Add properties (GDP, risk_score) and constraints
+1. **Bring your own graph database** — We connect to the database you already run. We never host it, never copy it, never lock it. Your data does not move in order to use us.
+2. **Self-hosted open source** — The whole stack runs on your infrastructure, including the model if you want it local. No SaaS is planned at any horizon — a founding constraint, not a stage.
+3. **MCP-native, but bounded** — Not raw tool access with a token stapled on. A modelled domain, scoped per agent, with provenance in every single response.
+4. **Decisions as a product surface** — The ledger and the gates are the thing you adopt, not a log file you inherit. Recording is table stakes; holding the action is the product.
 
-**What Invana does**
+→ [How we compare to every neighbouring category](/why-invana)
 
-- Maps ontology → graph schema
-- Validates incoming/query data against the ontology
-- Enables semantic, meaning-aware queries
+---
 
-**Why it matters**
+## § Who this is for — Four people, four different first sentences
 
-- Standardizes your data model
-- Enables consistent simulations
-- Makes queries more expressive and explainable
+If none of these is you, Invana probably is not yet.
 
-### 03 · 🔎 Query Your Graph
+- **P1 · Data engineer** — "We built the graph. It is under-used." → Bind it, model it, publish it, share it in Studio — then export the whole domain as a package your other teams install.
+- **P2 · AI platform engineer** — "Compliance is blocking our agent launch." → An MCP endpoint per agent, provenance in every response, a scoped token you can revoke, and an audit trail your reviewers can actually read.
+- **P3 · Domain analyst** — "Every real question needs an engineer." → Ask in English, watch the query being built, see the subgraph, open the trace — and schedule the question so tomorrow's answer finds you.
+- **P4 · Homelab & OSS builder** — "I want a private brain for my agents." → The whole stack on one machine with a local model. Install community domain packs. No account, nothing phoning home.
 
-**What you do**
+### Where it earns its place first
 
-- Query via UI / API (filters, patterns, relationships)
+| Use case | Who buys | The question |
+|---|---|---|
+| Grounded context for production agents *(the horizontal story)* | AI platform and engineering leadership | Add an MCP endpoint, keep your stack, get receipts — the launch blocker removed without a re-platform. |
+| The open ontology-and-agents stack *(the alternative story)* | Mid-market and regulated organisations priced out or locked out | Everything the closed stack does, on your own hardware, under a licence you can read. |
+| KYC / AML and entity risk *(first vertical packaging)* | Financial crime, compliance and investigations | Which of our counterparties are within four ownership hops of a sanctioned entity — and show me the path. |
+| Incident & dependency intelligence | Platform and SRE teams | If this service degrades, which customer-facing journeys break, and who owns each one? |
+| Supply-chain risk mapping | Operations and procurement risk | Where are we exposed at tier three, through suppliers we never contracted with directly? |
+| Claims & fraud *(once gated write-back matures)* | Insurance operations | Which open claims share an address, a device and a repairer — with the write held for a human? |
 
-**What Invana does**
+---
 
-- Converts the query → Query IR (internal representation)
-- Translates IR → Gremlin / Cypher / SQL
-- Executes on your graph database
+## § Built on your stack, not ours — Invana connects to what you already run
 
-**Why it matters**
+*(PoweredBy: graph databases · open query languages · any LLM)*
 
-- Backend-independent querying
-- A clean abstraction over graph complexity
+---
 
-### 04 · ⚙️ Run Simulations
+## § Design partners
 
-**What you do**
+# If you run a graph database that is under-used, or you have agents stuck in pilot because nobody can explain what they did — that is the conversation we want.
 
-- Modify entities or relationships (e.g. remove an alliance, add a dependency)
-- Create a scenario (branch)
+A small number of design partners get preview access, direct influence over roadmap sequencing, and help modelling their first domain. In exchange we want honest feedback and a reference.
 
-**What Invana does**
-
-- Creates a GraphDelta (change set)
-- Applies changes on a virtual graph state (not your data)
-- Runs impact propagation across relationships
-
-**Examples**
-
-- Remove alliance → see geopolitical impact
-- Add supplier → see supply-chain changes
-
-*Safe experimentation before real-world action.*
-
-### 05 · 📊 Analyze Impact
-
-**What Invana does**
-
-- Traverses affected nodes and edges
-- Calculates influence / dependency spread
-- Generates tables, ranked entities, and affected subgraphs
-
-**In the UI**
-
-- Click a row → see graph context
-- Filter → results update instantly
-- Compare scenarios side-by-side
-
-### 06 · 🔍 Explain Results
-
-**What Invana does**
-
-- Tracks execution steps: traversal paths, rules applied, simulation changes
-- "Why this result?" → path-based explanation
-- "What changed?" → before vs after diff
-- Decision trace (step-by-step reasoning)
+**CTAs:** [Talk to us about a pilot](/contact) · [Read the code](/opensource)

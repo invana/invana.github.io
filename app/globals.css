@@ -16,6 +16,19 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ---------------------------------------------------------------------------
+ * Design-kit gap: @invana/styling ships `primary` (good) and `destructive`
+ * (bad) but no *pending* colour, and the decision ledger needs one — an action
+ * held at an approval gate is neither. Declared here as a token so nothing
+ * hardcodes a hex; UPSTREAM THIS into @invana/styling when @design ratifies.
+ * ------------------------------------------------------------------------- */
+@theme {
+  --color-warning: hsl(35 85% 38%);
+  --color-warning-foreground: hsl(0 0% 100%);
+}
+
+
+
+/* ---------------------------------------------------------------------------
  * Dark theme = design-kit "default-dark" token values, applied on the `.dark`
  * class that next-themes / Fumadocs toggle. Light values already ship as the
  * @invana/styling defaults, so we only override for dark here.
@@ -49,6 +62,8 @@
   --color-border: hsl(210 6% 22%);
   --color-input: hsl(210 6% 22%);
   --color-ring: hsl(142 70% 60%);
+  --color-warning: hsl(38 95% 64%);
+  --color-warning-foreground: hsl(210 4% 13%);
 }
 
 /* ---------------------------------------------------------------------------
@@ -180,4 +195,42 @@ html {
   padding: 1rem 1.15rem;
   overflow-x: auto;
   margin: 1.15rem 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Decision ledger (homepage hero) — rows reveal once on load. Kept here rather
+ * than as inline styles so the whole animation respects reduced-motion in one
+ * place and the component stays a Server Component.
+ * ------------------------------------------------------------------------- */
+@keyframes ledger-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ledger-row {
+  animation: ledger-row-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--row) * 130ms);
+}
+.ledger-pulse {
+  animation: ledger-pulse 1.8s ease-in-out infinite;
+}
+@keyframes ledger-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ledger-row,
+  .ledger-pulse {
+    animation: none;
+  }
 }
