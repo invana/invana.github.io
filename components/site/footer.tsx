@@ -18,10 +18,17 @@ export function SiteFooter() {
             </FooterLink>
           ))}
         </FooterCol>
-        <FooterCol title="Explore">
-          <FooterLink href="/blog">Blog</FooterLink>
+        <FooterCol title="Platform">
+          <FooterLink href="/platform">The four layers</FooterLink>
+          <FooterLink href="/why-invana">How we compare</FooterLink>
           <FooterLink href="/integrations">Integrations</FooterLink>
-          <FooterLink href="/use-cases">Use cases</FooterLink>
+          <FooterLink href="/products">Products</FooterLink>
+        </FooterCol>
+        <FooterCol title="Explore">
+          <FooterLink href="/docs">Docs</FooterLink>
+          <FooterLink href="/blog">Blog</FooterLink>
+          <FooterLink href="/changelog">Changelog</FooterLink>
+          <FooterLink href="/contributing">Contributing</FooterLink>
         </FooterCol>
         <FooterCol title="Company">
           <FooterLink href="/about">About</FooterLink>

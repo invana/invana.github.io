@@ -12,16 +12,18 @@ const BASE = "https://invana.io";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "/",
-    "/why-invana",
     "/platform",
-    "/blog",
+    "/why-invana",
+    "/products",
     "/integrations",
-    "/use-cases",
-    "/contact",
-    "/about",
-    "/pricing",
-    "/opensource",
+    "/docs",
+    "/blog",
+    "/changelog",
     "/contributing",
+    "/opensource",
+    "/pricing",
+    "/about",
+    "/contact",
   ].map(
     (path) => ({ url: `${BASE}${path}`, changeFrequency: "weekly" as const }),
   );

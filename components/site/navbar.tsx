@@ -20,8 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { listProducts } from "@/lib/products";
-import { listMarketingProducts } from "@/lib/marketing-products";
-import { verticals, horizontals, listSolutions } from "@/lib/solutions";
+import { layers } from "@/lib/platform";
 
 export interface NavEntry {
   href: string;
@@ -43,55 +42,6 @@ interface NavGroup {
   label?: string;
   entries: NavEntry[];
 }
-
-/** Featured subsets for the Solutions dropdown; the full lists live at /solutions. */
-const featuredVerticals = [
-  "banking-financial-services",
-  "insurance",
-  "healthcare-life-sciences",
-  "manufacturing-industrial",
-  "telecom",
-  "energy-utilities",
-];
-const featuredHorizontals = [
-  "customer-support",
-  "software-engineering-it",
-  "finance-accounting",
-  "data-analytics",
-  "compliance-risk-audit",
-  "back-office-document-ops",
-];
-
-const solutionGroups: NavGroup[] = [
-  {
-    label: "By industry",
-    entries: verticals
-      .filter((v) => featuredVerticals.includes(v.slug))
-      .map((v) => ({
-        href: `/solutions#${v.slug}`,
-        title: v.name,
-        desc: v.domains,
-      })),
-  },
-  {
-    label: "By function",
-    entries: horizontals
-      .filter((h) => featuredHorizontals.includes(h.slug))
-      .map((h) => ({
-        href: `/solutions#${h.slug}`,
-        title: h.name,
-        desc: h.domains,
-      })),
-  },
-  {
-    label: "Use cases",
-    entries: listSolutions().map((s) => ({
-      href: `/solutions/${s.slug}`,
-      title: s.name,
-      icon: s.icon,
-    })),
-  },
-];
 
 const resourceGroups: NavGroup[] = [
   {
@@ -145,14 +95,14 @@ const developerGroups: NavGroup[] = [
         desc: "Guides and documentation for every product.",
       },
       {
-        href: "/api-reference",
-        title: "API Reference",
-        desc: "Endpoints, requests, and responses.",
+        href: "/products",
+        title: "Products",
+        desc: "The repos you clone — Modeller, Graph Engine, Agents, Studio.",
       },
       {
-        href: "/cookbooks",
-        title: "Cookbooks",
-        desc: "Practical recipes and examples.",
+        href: "/contributing",
+        title: "Contributing",
+        desc: "How to contribute to Invana.",
       },
     ],
   },
@@ -236,32 +186,43 @@ function NavDropdown({
   );
 }
 
-/** "Why Invana" mega menu — the platform view: product tiles, integration
- * logos, and quick links (SqlDBM-style layout). */
-function WhyInvanaDropdown({ brands }: { brands: NavBrand[] }) {
-  const products = listMarketingProducts();
+/** Platform mega menu — the four layers, integration logos, and quick links.
+ *
+ * Leads with L1-L4, not with product tiles: layers are what Invana *does*
+ * (buyer-facing), products are the repos you clone (developer-facing, now under
+ * Developers). Leading with products here re-created the duality D9 removed. */
+function PlatformDropdown({ brands }: { brands: NavBrand[] }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="sm" className="gap-1">
-          Why Invana <ChevronDown className="size-3.5 opacity-60" />
+          Platform <ChevronDown className="size-3.5 opacity-60" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-auto p-0">
         <div className="flex divide-x divide-border">
           {/* Platform + integrations */}
           <div className="w-lg p-4">
-            <p className="mb-3 text-sm font-semibold">Platform</p>
+            <p className="mb-3 text-sm font-semibold">The four layers</p>
             <div className="grid grid-cols-2 gap-2">
-              {products.map((p) => (
+              {layers.map((l) => (
                 <DropdownMenuItem
-                  key={p.id}
+                  key={l.id}
                   asChild
                   className="rounded-lg border border-border p-3"
                 >
-                  <Link href={`/products/${p.id}`} className="flex items-center gap-3">
-                    <p.icon className="size-4 shrink-0 text-primary" />
-                    <span className="truncate font-medium">{p.name}</span>
+                  <Link href="/platform" className="flex items-start gap-3">
+                    <span className="shrink-0 font-mono text-xs text-primary">
+                      {l.code}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate font-medium">
+                        {l.name}
+                      </span>
+                      <span className="block truncate text-xs text-muted-foreground">
+                        {l.short}
+                      </span>
+                    </span>
                   </Link>
                 </DropdownMenuItem>
               ))}
@@ -295,9 +256,8 @@ function WhyInvanaDropdown({ brands }: { brands: NavBrand[] }) {
           <div className="flex w-64 flex-col p-4">
             <p className="mb-3 text-sm font-semibold">Why Invana?</p>
             {[
+              { href: "/platform", title: "The four layers" },
               { href: "/why-invana", title: "How we compare" },
-              { href: "/platform", title: "Platform & feature map" },
-              { href: "/products", title: "All products" },
               { href: "/integrations", title: "Integrations" },
               { href: "/opensource", title: "Open source" },
               { href: "/changelog", title: "Changelog" },
@@ -366,12 +326,7 @@ export function SiteNavbar({
           </Link>
 
           <div className="hidden items-center gap-1 md:flex">
-            <WhyInvanaDropdown brands={integrationBrands} />
-            <NavDropdown
-              label="Solutions"
-              groups={solutionGroups}
-              footer={{ href: "/solutions", label: "All solutions" }}
-            />
+            <PlatformDropdown brands={integrationBrands} />
             <NavDropdown label="Developers" groups={developerGroups} />
             <NavDropdown label="Resources" groups={resourceGroups} />
             <NavDropdown label="Company" groups={companyGroups} />

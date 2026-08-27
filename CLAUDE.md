@@ -39,6 +39,25 @@ the two separate in copy — do not re-merge them under one word.
 
 Marketing products are therefore: Modeller · Graph Engine · Agents · Studio.
 
+**Layers vs products — say it this way:** *the four layers are what Invana does;
+products are what you clone.* Layers are buyer-facing and lead the Platform menu;
+products are developer-facing and live under Developers. Never present products
+as the buying unit — that was the pre-D9 duality.
+
+**Pre-launch trim (28-08-2026).** Removed: `/solutions` (+9), `/use-cases` (+3),
+`/api-reference`, `/cookbooks`. The first two claimed outcomes with no
+deployments behind them; the last two were stubs. Cookbooks return when they are
+recipes actually run end to end — a cookbook written before anyone has used the
+product is a solutions page with a code block. All recoverable from git.
+
+**Known overclaim, still open:** `content/integrations/` ships 23 pages, but only
+Neo4j is tested against a live database. Seven of them (Aerospike, Cosmos,
+Spanner, TigerGraph, NebulaGraph, DataStax, PuppyGraph) are on no roadmap at all.
+The fix is a `status` field per integration rendered as the same chips as
+`/platform` — Supported / Compatible / Planned / Requested — not deletion: the
+pages are legitimate long-tail SEO and the proof surface for "bring your own
+graph database". Blocked on confirming which LLM providers genuinely work today.
+
 **Dead pre-D9 components**, kept but unused and marked with a header note:
 `components/marketing/how-it-works.tsx` and `model-build-deploy.tsx`. Both carry
 pre-D9 copy; rewrite before reviving either.
@@ -55,11 +74,13 @@ editing source; `system-design.md` referenced by them lives there too.)
 - `.knowledge/usecases.md` — nine agentic use cases + the agentic-pattern
   coverage map (plan-and-execute, human gates, effect-gated autonomy, memory,
   reinforcement, audit trails, …).
-- `.knowledge/solutions.md` — authored here (not copied): the buyer's-view
-  synthesis — solution catalog, product mapping, common anatomy, the merged
-  industries/horizontals map (absorbed from task-orchestration's
-  industries.md), and how the site's Solutions section should be structured.
-  `lib/solutions.ts` is derived from it — keep the two in sync.
+- `.knowledge/solutions.md` — the buyer's-view synthesis. **Not built into the
+  site.** The Solutions and Use-cases sections it drove were removed pre-launch
+  (28-08-2026): with no deployments, an industries/functions taxonomy claimed
+  real-world outcomes we cannot point at. The honest version is the six use
+  cases on the homepage, framed as *questions a vector database cannot answer* —
+  a capability claim, not a customer claim. Revive Solutions when there are
+  named references to put on it.
 
 ## Content authoring rules
 
@@ -83,8 +104,8 @@ editing source; `system-design.md` referenced by them lives there too.)
 
 ## Conventions
 
-- Central registries / content loaders: `lib/products.ts`, `lib/source.ts`,
-  `lib/blog.ts`, `lib/integrations.ts`, `lib/use-cases.ts`, `lib/projects.ts`.
+- Central registries / content loaders: `lib/platform.ts`, `lib/products.ts`,
+  `lib/source.ts`, `lib/blog.ts`, `lib/integrations.ts`, `lib/projects.ts`.
   Content lives behind these modules so the source (JSON/MDX) can be swapped.
 - Docs versions: real folders under `content/docs/<product>/<version>/`; `latest`
   is a runtime redirect. Each version needs an `index.mdx` + `meta.json`.

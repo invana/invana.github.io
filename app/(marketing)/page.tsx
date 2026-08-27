@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Github, ArrowRight, Radio, ShieldCheck, ListChecks, BellRing } from "lucide-react";
 import { Button } from "@/components/dk";
@@ -44,6 +45,11 @@ const gatehouse = [
     body: "A push to your phone, the call and its arguments in front of you, approve or reject. Either way it lands in the ledger.",
   },
 ];
+
+export const metadata: Metadata = {
+  description:
+    "Open-source, self-hosted governance for AI agents: bring your own graph database, serve bounded context over MCP, and keep every decision auditable, gated and reversible.",
+};
 
 const kickers = [
   "Open source",

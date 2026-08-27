@@ -9,7 +9,8 @@ import { listMarketingProducts } from "@/lib/marketing-products";
 
 export const metadata = {
   title: "Products",
-  description: "The products that make up the Invana platform.",
+  description:
+    "The repos that make up Invana — Modeller, Graph Engine, Agents and Studio. Developer-facing; the four layers are what they add up to.",
 };
 
 export default function ProductsPage() {
@@ -18,8 +19,16 @@ export default function ProductsPage() {
       <h1 className="text-4xl font-light tracking-tight sm:text-5xl">
         Products
       </h1>
-      <p className="mt-4 max-w-2xl text-muted-foreground">
-        The products that make up the Invana platform.
+      <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+        <span className="text-foreground">
+          The four layers are what Invana does. These are what you clone.
+        </span>{" "}
+        Each product is a repository with its own docs and release line; together
+        they add up to the platform. If you are evaluating rather than building,{" "}
+        <Link href="/platform" className="text-primary underline underline-offset-4">
+          start with the layers
+        </Link>
+        .
       </p>
 
       <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
