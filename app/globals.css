@@ -234,3 +234,31 @@ html {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Ontology colours — the "colour device" from the How-Invana-Works storyboard
+ * (company repo, 30-08-2026): each ontology type keeps ONE colour everywhere —
+ * in a document, in a question, in the query, on the canvas, in the record.
+ * Content semantics, not UI chrome; defined once here, referenced only via
+ * var(--ont-*). Chip backgrounds derive via color-mix so both themes work.
+ * ------------------------------------------------------------------------- */
+:root {
+  --ont-customer: #3f6fd8;
+  --ont-account: #1f9d6b;
+  --ont-payment: #c07c1f;
+  --ont-flagged: #d24d44;
+}
+.dark {
+  --ont-customer: #7ba0f0;
+  --ont-account: #4cc79a;
+  --ont-payment: #e0a45a;
+  --ont-flagged: #ef8b83;
+}
+.ont-chip {
+  border-radius: 6px;
+  padding: 0 0.4em;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ont);
+  background: color-mix(in srgb, var(--ont) 13%, transparent);
+}

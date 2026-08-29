@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/dk";
 import { Band, SectionHead } from "@/components/marketing/section";
-import { FeatureMap, StatusLegend } from "@/components/marketing/feature-map";
+import { StatusLegend } from "@/components/marketing/feature-map";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
-import { layers, journey, ecosystem, capabilities } from "@/lib/platform";
+import { tiers, products6, featureGroups, openPaid } from "@/lib/platform";
 
 export const metadata: Metadata = {
   title: "Platform",
   description:
-    "The whole capability surface — four layers, every feature marked shipping, in build, planned or deliberately out of scope.",
+    "The whole platform, honestly — five tiers of architecture, six products, every feature marked shipping, in build or planned, and exactly what is open source versus paid.",
 };
 
-const shipping = capabilities.filter((c) => c.status === "shipping").length;
+const shipping = featureGroups
+  .flatMap((g) => g.features)
+  .filter((f) => f.status === "shipping").length;
 
 export default function PlatformPage() {
   return (
@@ -31,14 +32,15 @@ export default function PlatformPage() {
             The platform
           </p>
           <h1 className="mt-4 max-w-3xl text-balance text-4xl font-bold leading-none tracking-tight sm:text-5xl">
-            The whole surface, not a curated shortlist.
+            The whole surface, honestly marked.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            Every capability Invana has or intends to have, with an honest
-            marker on each. Read the status as a promise about honesty, not
-            about scope:{" "}
-            <span className="text-foreground">nothing here is cut, only sequenced</span>{" "}
-            — except the four things we will never build, which are marked too.
+            Everything Invana has or intends to have, with an honest marker on
+            each capability.{" "}
+            <span className="text-foreground">
+              Nothing here is cut, only sequenced
+            </span>{" "}
+            — except the things we will never build, which are stated too.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <span className="border border-primary/40 bg-primary/10 px-3 py-1.5 font-mono text-sm text-primary">
@@ -55,136 +57,133 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      {/* The four layers, in full */}
-      <Band id="layers">
-        <SectionHead eyebrow="The stack" title="Four layers, and where the rest of the market stops">
-          Your data stays in the database you already run. Everything above it
-          is the part nobody has open-sourced together.
-        </SectionHead>
-        <div className="mt-10 border border-border">
-          {layers.map((l) => (
-            <article
-              key={l.id}
-              className="grid gap-x-8 gap-y-4 border-b border-border p-5 last:border-b-0 lg:grid-cols-[7rem_1fr_1fr] lg:p-6"
-            >
-              <header>
-                <p className="font-mono text-sm text-primary">{l.code}</p>
-                <p className="mt-1 font-medium">{l.name}</p>
-              </header>
-              <div>
-                <p className="font-medium">{l.short}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{l.body}</p>
-              </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                  Where others stop
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {l.othersStop}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </Band>
-
-      {/* The full map */}
-      <Band id="features">
-        <SectionHead eyebrow="Capability map" title="Every feature, status by status">
-          Grouped by layer, then by surface and platform. The status key:
-        </SectionHead>
-        <div className="mt-8">
-          <StatusLegend />
-        </div>
-        <div className="mt-10">
-          <FeatureMap />
-        </div>
-        <p className="mt-6 max-w-3xl text-muted-foreground">
-          <span className="text-foreground">
-            Nothing on the &ldquo;not planned&rdquo; list is a gap.
-          </span>{" "}
-          Orchestration, ETL, dashboards and database hosting are done well by
-          others, and every hour spent there is an hour not spent on the four
-          things nobody else is doing: modelling a domain, bounding the context,
-          accounting for the decision, and packaging the whole thing so someone
-          else can install it.
-        </p>
-      </Band>
-
-      {/* The journey */}
-      <Band id="journey">
-        <SectionHead eyebrow="How it works" title="From clone to governed answer">
-          A real sequence, in the order you would actually do it. Each step is a
-          gate we hold ourselves to — including the clock.
-        </SectionHead>
-        <div className="mt-10 border border-border">
-          {journey.map((s) => (
-            <div
-              key={s.step}
-              className="grid gap-x-8 gap-y-2 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[4rem_14rem_1fr_9rem] lg:items-baseline"
-            >
-              <p className="font-mono text-sm text-muted-foreground">{s.step}</p>
-              <p className="font-medium">{s.title}</p>
-              <p className="text-sm text-muted-foreground">{s.body}</p>
-              <p className="lg:text-right">
-                <StatusChip status={s.status} />
-              </p>
-            </div>
-          ))}
-        </div>
-      </Band>
-
-      {/* Ecosystem */}
-      <Band id="ecosystem">
+      {/* The five tiers */}
+      <Band id="tiers">
         <SectionHead
-          eyebrow="Ecosystem"
-          title="We consume what is below us, and are consumed by what is above"
+          eyebrow="The architecture"
+          title="Five tiers, each real before the next is announced"
         >
-          Invana is a seam, not a suite. It plugs into your infrastructure
-          downward, and into everyone&apos;s agents upward.
+          Tiers are how Invana is built and in what order. The rule the plan
+          enforces: no tier is announced before the tier under it is
+          demonstrably solid.
+        </SectionHead>
+        <div className="mt-10 border border-border">
+          {tiers.map((t) => (
+            <div
+              key={t.code}
+              className="grid gap-x-8 gap-y-1 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[4rem_14rem_1fr_8rem] lg:items-baseline"
+            >
+              <p className="font-mono text-sm text-primary">{t.code}</p>
+              <p className="font-medium">{t.name}</p>
+              <p className="text-sm text-muted-foreground">{t.plain}</p>
+              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground lg:justify-self-end">
+                {t.state}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Band>
+
+      {/* The six products */}
+      <Band id="products">
+        <SectionHead
+          eyebrow="The products"
+          title="Six products, defined by the job each one does"
+        >
+          Tiers are architecture; products are what someone opens. Knowing what
+          a product is <em>not</em> responsible for is what keeps every feature
+          in the right place — so each carries its boundary too. Studio, the
+          workspace they all live in, is deliberately not a seventh product.
         </SectionHead>
         <div className="mt-10">
-          <FlushGrid columns="grid-cols-1 lg:grid-cols-2">
-            <div className="relative bg-background p-6 lg:p-8">
-              <CellCorners />
-              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                What Invana plugs into
-              </p>
-              <ul className="mt-5 space-y-4">
-                {ecosystem.consumes.map((e) => (
-                  <li key={e.title}>
-                    <p className="font-medium">{e.title}</p>
-                    <p className="text-sm text-muted-foreground">{e.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="relative bg-background p-6 lg:p-8">
-              <CellCorners />
-              <p className="font-mono text-xs uppercase tracking-wider text-primary">
-                What plugs into Invana
-              </p>
-              <ul className="mt-5 space-y-4">
-                {ecosystem.consumed.map((e) => (
-                  <li key={e.title}>
-                    <p className="font-medium">{e.title}</p>
-                    <p className="text-sm text-muted-foreground">{e.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <FlushGrid columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            {products6.map((p) => (
+              <div key={p.id} className="relative flex flex-col bg-background p-6">
+                <CellCorners />
+                <div className="flex items-baseline justify-between">
+                  <p className="font-semibold">{p.name}</p>
+                  <span className="font-mono text-xs text-muted-foreground">{p.tier}</span>
+                </div>
+                <p className="pt-2 flex-1 text-sm text-muted-foreground">{p.job}</p>
+                <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
+                  <span className="font-mono uppercase tracking-wider">Not its job:</span>{" "}
+                  {p.notItsJob}
+                </p>
+              </div>
+            ))}
           </FlushGrid>
         </div>
       </Band>
 
-      <Band>
-        <div className="flex flex-wrap items-center gap-4">
-          <Button asChild size="lg" className="rounded-full">
-            <Link href="/contact">Become a design partner</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="rounded-full">
-            <Link href="/docs">Read the docs</Link>
-          </Button>
+      {/* The full feature map */}
+      <Band id="features">
+        <SectionHead eyebrow="The feature map" title="Every feature, status by status">
+          The roadmap decides these markers, not the marketing. If you are
+          evaluating Invana today, filter for what is shipping.
+        </SectionHead>
+        <div className="mt-8">
+          <StatusLegend />
+        </div>
+        <div className="mt-8 space-y-px">
+          {featureGroups.map((g) => (
+            <div key={g.id} id={g.id} className="border border-border bg-background">
+              <div className="border-b border-border bg-card px-5 py-4 sm:flex sm:items-baseline sm:gap-4">
+                <p className="font-semibold">{g.name}</p>
+                <p className="text-sm text-muted-foreground">{g.pointer}</p>
+              </div>
+              <div className="divide-y divide-border">
+                {g.features.map((f) => (
+                  <div
+                    key={f.name}
+                    className="grid gap-x-8 gap-y-1 px-5 py-3.5 lg:grid-cols-[16rem_1fr_auto] lg:items-baseline"
+                  >
+                    <p className="font-medium">{f.name}</p>
+                    <p className="text-sm text-muted-foreground">{f.line}</p>
+                    <div className="lg:justify-self-end">
+                      <StatusChip status={f.status} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Band>
+
+      {/* Open source and paid */}
+      <Band id="open-paid">
+        <SectionHead eyebrow="Open source, and what is paid" title="Safety is free, scale is paid">
+          {openPaid.licence}
+        </SectionHead>
+        <div className="mt-10 border border-border">
+          {openPaid.rows.map((r) => (
+            <div
+              key={r.label}
+              className="grid gap-x-8 gap-y-1 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[10rem_1fr]"
+            >
+              <p className="font-medium">{r.label}</p>
+              <p className="text-sm text-muted-foreground">{r.body}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 max-w-3xl text-muted-foreground">{openPaid.principle}</p>
+      </Band>
+
+      {/* CTA */}
+      <Band id="cta">
+        <div className="border-l-2 border-primary bg-card px-6 py-8 lg:px-10">
+          <h2 className="max-w-3xl text-balance text-2xl font-medium tracking-tight sm:text-3xl">
+            The honest way to evaluate this page is to run what it claims.
+          </h2>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/opensource"
+              className="inline-flex items-center gap-2 text-sm font-medium text-primary"
+            >
+              Read the code on GitHub
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </div>
       </Band>
     </div>

@@ -477,3 +477,244 @@ export const ecosystem = {
     { title: "The community", body: "Domain packages, published and installed." },
   ],
 };
+
+/* ========================================================================== */
+/* 08-2026.2 — the current plan of record (30-08-2026)                        */
+/*                                                                            */
+/* Everything below mirrors `company/mvp/08-2026.2/platform.md` (§1 hero,     */
+/* How it works, the website feature grid) and `roadmap.md` (statuses).       */
+/* The exports above predate the 08-2026.2 inversion and survive only        */
+/* because /platform and /why-invana still render them — rewrite those pages  */
+/* against this block, then delete the legacy exports.                        */
+/* ========================================================================== */
+
+/** The ratified hero (platform.md §1 — one home; do not re-word here). */
+export const hero = {
+  tagline: "Model knowledge graphs that humans and AI agents can use.",
+  description:
+    "One governed ontology — the source of truth and facts your people explore and your agents use as context.",
+  kickers: ["Open source", "Self-hosted", "Every answer shows its work"],
+  /** SEO/meta role only — never the visible lead (demoted 29-08-2026). */
+  categoryLine:
+    "Invana is the open-source platform for knowledge graphs — model your domain, see it, and ask it questions in plain English. Self-hosted.",
+};
+
+/** How it works — five steps, written for a reader who runs a team, not a
+ * terminal. Each step carries a plain-language example. */
+export const howItWorks: {
+  n: string;
+  title: string;
+  body: string;
+  example: string;
+  status: Status;
+}[] = [
+  {
+    n: "01",
+    title: "Connect",
+    body: "Point Invana at the graph databases you already run. Your data stays exactly where it is — nothing is copied, nothing is hosted by us.",
+    example: "Neo4j, Memgraph, JanusGraph, Neptune, ArcadeDB — one connection layer for all of them.",
+    status: "shipping",
+  },
+  {
+    n: "02",
+    title: "Model",
+    body: "Describe your world once — what a customer is, what an account is, how they relate. Invana reads your database and drafts this map for you; you correct it and publish.",
+    example: "An afternoon of naming things your team already knows, instead of a quarter of workshops.",
+    status: "shipping",
+  },
+  {
+    n: "03",
+    title: "Explore & ask",
+    body: "Anyone can ask a question in plain English and watch the answer land on a visual canvas — with the exact query shown before it runs and the records behind every answer attached.",
+    example: "“Which suppliers are within two steps of the flagged company?” — no query language required.",
+    status: "shipping",
+  },
+  {
+    n: "04",
+    title: "Serve your AI",
+    body: "The same map becomes safe context for the AI tools your team already uses. An AI assistant sees only the slice it is permitted to see — and can never know more than the person asking.",
+    example: "Your assistant answers from your governed data, and cites where every fact came from.",
+    status: "building",
+  },
+  {
+    n: "05",
+    title: "Govern",
+    body: "Every question and every action — by a person or an AI — lands in one record: who asked, what ran, what came back. Changes wait for a human yes.",
+    example: "“Show me what your AI did last quarter” becomes a report, not a scramble.",
+    status: "building",
+  },
+];
+
+/** The website feature grid — seven capability groups (platform.md §1).
+ * The pointer is the group's lead-in line; statuses come from roadmap.md. */
+export interface FeatureGroupEntry {
+  name: string;
+  line: string;
+  status: Status;
+}
+export interface FeatureGroup {
+  id: string;
+  name: string;
+  pointer: string;
+  features: FeatureGroupEntry[];
+}
+export const featureGroups: FeatureGroup[] = [
+  {
+    id: "modelling",
+    name: "Ontology Modelling",
+    pointer: "Write your domain down once; everything else inherits it.",
+    features: [
+      { name: "Ontology Modeller", line: "Define your domain — the things, the relationships, the rules — on a visual canvas. One definition, inherited everywhere.", status: "shipping" },
+      { name: "Introspection", line: "Point it at your existing database and get a draft model in minutes. Edit and publish — never start from an empty page.", status: "shipping" },
+      { name: "Generative modelling", line: "Describe your domain in plain prose and have a model proposed from it.", status: "shipping" },
+      { name: "Industry standards, aligned", line: "Import ISO 27001, FIBO, SNOMED or schema.org and map your concepts to theirs — align, don't replace.", status: "building" },
+      { name: "Model versioning", line: "Pin a model version and the same question gets the same answer — decisions stay reproducible when the model moves on.", status: "shipping" },
+    ],
+  },
+  {
+    id: "connecting",
+    name: "Connecting Data",
+    pointer: "The graph databases you already run, behind one layer.",
+    features: [
+      { name: "One query layer, every graph DB", line: "Neo4j, Memgraph, JanusGraph, Neptune, ArcadeDB — both query dialects behind one client. Nothing you build is tied to a vendor.", status: "shipping" },
+      { name: "Your data stays put", line: "Invana connects to the databases you already run. No copies, no hosting, no data leaving your network.", status: "shipping" },
+    ],
+  },
+  {
+    id: "exploring",
+    name: "Exploring & Asking",
+    pointer: "See the graph, question it in plain English, check its working.",
+    features: [
+      { name: "Ask in plain English", line: "Questions grounded in your model — the generated query is shown before it runs, and read-only is enforced in code.", status: "shipping" },
+      { name: "Honest refusal", line: "Outside the model, Invana says “I can't answer that” instead of inventing something plausible.", status: "shipping" },
+      { name: "The graph canvas", line: "Explore at real scale — expand from any node, style your domain, save a canvas and come back tomorrow.", status: "shipping" },
+      { name: "Answers with receipts", line: "Every answer carries its query, its records and its timings — evidence that survives being pasted into a ticket.", status: "shipping" },
+      { name: "Graph analytics as a question", line: "“Who is most connected here?” — centrality, paths and communities, reachable from plain English.", status: "building" },
+      { name: "Fact sheets", line: "Open any entity — a customer, a supplier, a project — as a fact sheet: what the domain knows, each fact with its source and its time.", status: "planned" },
+    ],
+  },
+  {
+    id: "agents",
+    name: "Grounding Agents",
+    pointer: "The same ontology, served to your AI as bounded context.",
+    features: [
+      { name: "Bounded context over MCP", line: "The AI tools you already run get a scoped, governed slice of the model — a stated boundary with evidence, not a pile of retrieved text.", status: "building" },
+      { name: "Never more than the person", line: "An AI acting for someone can only see and do what that person could — the answer to the question every security reviewer asks.", status: "building" },
+      { name: "Workflows as documents", line: "Procedures as declared steps, not scripts — versioned, reviewable, and recorded step by step by the engine.", status: "building" },
+    ],
+  },
+  {
+    id: "governing",
+    name: "Governing People & Agents",
+    pointer: "One record of who asked, what ran, what changed.",
+    features: [
+      { name: "One record for people and agents", line: "A person's question and an AI's question are the same record with a different name on it — comparable, auditable, exportable.", status: "shipping" },
+      { name: "Approve the change, not the capability", line: "See the exact change on the exact records before it applies — and a stop for everything, in one action.", status: "building" },
+    ],
+  },
+  {
+    id: "sharing",
+    name: "Sharing Knowledge",
+    pointer: "A domain as an artifact you can version, ship, and install.",
+    features: [
+      { name: "Domain packages", line: "Export a domain — the model, the rules, the mappings — as a versioned package another team can install.", status: "planned" },
+      { name: "Install anywhere", line: "An open format: install a package into any fresh deployment and mount your own data through it — no vendor cloud in the loop.", status: "planned" },
+    ],
+  },
+  {
+    id: "selfhosting",
+    name: "Self-Hosting",
+    pointer: "Your infrastructure, your models, nothing leaves.",
+    features: [
+      { name: "Runs anywhere you do", line: "One command to a working install; fully air-gapped if you need it; credentials encrypted at rest.", status: "shipping" },
+      { name: "Local models", line: "Bring your own AI provider — hosted or entirely local, so questions never leave your network.", status: "shipping" },
+    ],
+  },
+];
+
+/** The four commitments (platform.md §1) — plain-voice versions. */
+export const commitments = [
+  {
+    title: "Your data stays yours",
+    body: "Invana connects to your databases. It never hosts your data, never copies it out, and runs entirely on your infrastructure — including with local AI models.",
+  },
+  {
+    title: "Nothing is a black box",
+    body: "You see the query before it runs. Every answer carries the query that produced it and the records it came from.",
+  },
+  {
+    title: "The model is the boundary",
+    body: "What is modelled is what can be asked, shown, and acted on. Outside the model, Invana says so rather than inventing.",
+  },
+  {
+    title: "One model, for people and agents",
+    body: "A person on the canvas and an AI over the API work from the same model, follow the same rules, and land in the same record. An AI can never know more, or do more, than the person it acts for.",
+  },
+];
+
+/** Who uses it (platform.md §3) — four people, four first mornings. */
+export const people = [
+  {
+    name: "Priya",
+    role: "runs the databases",
+    story: "Installs Invana, points it at her Neo4j, and lets it draft the model from what's already there. An afternoon of corrections, then publish. For the first time the graph her team built has a written definition — and the analysts stop queueing at her desk.",
+  },
+  {
+    name: "Sam",
+    role: "has questions, not query skills",
+    story: "Types “which counterparties are within two hops of a sanctioned entity?”, reads the proposed query, runs it, and gets a picture. When he asks something the model doesn't cover, Invana says so — which is why he trusts it when it does answer.",
+  },
+  {
+    name: "Dev",
+    role: "builds internal tools",
+    story: "Calls the API and gets governed answers with the evidence attached, so his users can see where every number came from. He never writes a database driver — and his tool works the same whichever database is behind it.",
+  },
+  {
+    name: "Ravi",
+    role: "shares what his team knows",
+    story: "Exports the KYC domain his team built as a versioned package and hands it to a partner organisation, who install it and mount their own data through it. Neither side sends the other a single record.",
+  },
+];
+
+/** What Invana does not do (platform.md §6) — the honesty section. */
+export const notOurs = [
+  { title: "Hosted SaaS", why: "Invana is self-hosted, by choice. Your data has no reason to visit us." },
+  { title: "Pipelines and ETL", why: "Airbyte, dbt and Fivetran do this well. We take validated data in." },
+  { title: "BI dashboards", why: "Metabase and Superset exist. We export; they visualise." },
+  { title: "An agent framework", why: "LangGraph, CrewAI and the model SDKs own that, free. Their agents are our clients, not our competitors." },
+  { title: "Running your database", why: "The vendors do that. Bring your own." },
+  { title: "Acting without a record", why: "Invana grounds decisions and records them. It does not act on your business without a decision, a gate and a record." },
+];
+
+/** The five tiers (roadmap.md §1) — architecture in plain words. Tiers are how
+ * it is built and in what order; products are what someone opens. */
+export const tiers: { code: string; name: string; plain: string; state: string }[] = [
+  { code: "T1", name: "Graph Platform", plain: "Connect the databases you run, load data, ask in plain English or a query language, run analytics, and see all of it on a canvas.", state: "Mostly built" },
+  { code: "T2", name: "Knowledge", plain: "Turn a modelled graph into a bounded, governed Domain — the agreed source of truth for one part of your business.", state: "Partly built" },
+  { code: "T3", name: "Agents", plain: "Named, scoped actors that work on those domains — and serve them to the AI tools you already use.", state: "In build" },
+  { code: "T4", name: "Governance", plain: "Record, gate, inventory and retire everything agents do. A human yes before anything changes.", state: "In build" },
+  { code: "T5", name: "Decision Intelligence", plain: "Branch a scenario, propagate it through the graph, compare outcomes — before you commit.", state: "Vision" },
+];
+
+/** The six products (platform.md §2) — defined by the job each does.
+ * Studio is the workspace, not a seventh product. */
+export const products6: { id: string; name: string; tier: string; job: string; notItsJob: string }[] = [
+  { id: "ingestion", name: "Ingestion", tier: "T1", job: "Where knowledge comes from and how it stays current — bind your databases, import datasets, keep everything fresh.", notItsJob: "Deciding what the data means, or storing it." },
+  { id: "modeller", name: "Modeller", tier: "T2", job: "Every definition — what things are, how they relate, what the rules are. Written once, inherited everywhere.", notItsJob: "Holding data or executing anything." },
+  { id: "explorer", name: "Explorer", tier: "T1", job: "Asking and seeing — plain-English questions with the query in the open, answers on an interactive canvas with their evidence.", notItsJob: "Dashboards and BI — never ours." },
+  { id: "domains", name: "Domains", tier: "T2", job: "The boundary and the artifact — a bounded body of knowledge you can version, export as a package, and install elsewhere.", notItsJob: "Authoring the content inside it." },
+  { id: "agents", name: "Agents", tier: "T3", job: "Named actors with a scope and a procedure — reviewable like documents, never scripts, revocable in one action.", notItsJob: "Granting itself permission." },
+  { id: "governance", name: "Governance", tier: "T4", job: "Where people and agents choose, and the record of it — approvals, the ledger, the register of every agent, the stop for all of it.", notItsJob: "Doing the work, or deciding what is true." },
+];
+
+/** Open source and what is paid (platform.md §5 · D19 · D20). */
+export const openPaid = {
+  licence: "Apache 2.0 — the whole platform, not a permissive client library wrapped around a commercial core.",
+  rows: [
+    { label: "Open source", body: "All six products — Ingestion · Modeller · Explorer · Domains · Agents · Governance — self-hosted, air-gapped, Apache 2.0." },
+    { label: "Paid", body: "Enterprise: SSO/OIDC · role-based access control · teams and orgs · retention policies · compliance exports · SLA and air-gap support." },
+    { label: "Paid, later", body: "Certified domain packages · training and certification · OEM embedding." },
+    { label: "Never", body: "Hosted SaaS." },
+  ],
+  principle: "Safety is free, scale is paid. Nothing that makes AI safe to run — the read-only guard, the ledger, approval gates, the kill switch, the agent register — is ever behind a paywall. What is paid is what an organisation needs rather than what a deployment needs: who may do what, how long records are kept, what the auditor gets, and who answers the phone.",
+};

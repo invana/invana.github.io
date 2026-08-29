@@ -7,27 +7,56 @@ Run `pnpm dev` (port 3000). Docs live under `/docs/{product}/{version}/...`.
 ## Content source of truth — the company plan of record
 
 **Marketing copy comes from the company repo's current plan version**, today
-`../company/mvp/08-2026.1/` — `mvp.md` (the plan and build status), `landscape.md`
-(the capability universe), `market-players.md` (the competitive read) and
-`elevator-pitches.md` (**canonical pitch copy — never re-improvise a pitch, copy it**).
-Decisions live in `../company/decisions/`.
+`../company/mvp/08-2026.2/` — `platform.md` (**the whole picture: the ratified
+hero, How-it-works, the website feature grid, product definitions, the story
+copy in §4 — canonical pitch copy, never re-improvise, copy it**) and
+`roadmap.md` (build status — the roadmap owns state, platform.md owns wording).
+Decisions live in `../company/decisions/` (through D20). The pre-inversion
+`08-2026.1` docs are superseded: `elevator-pitches.md` there is explicitly
+**not to be quoted** (roadmap §5 #6b).
 
-`lib/platform.ts` is the site's mirror of that plan: the four layers, the full
-capability map with build status, the landscape read, personas, use cases and the
-journey. **Add to the plan first, then mirror here** — never invent entries in
-`lib/platform.ts`.
+`lib/platform.ts` mirrors that plan. The **"08-2026.2" block at the bottom of
+the file is current** (hero, howItWorks, featureGroups, commitments, people,
+notOurs); the exports above it (layers, capabilities, coordinates, rivals,
+evidence, currents, useCases, journey) are pre-inversion and survive only
+because `/platform` and `/why-invana` still render them — rewrite those pages
+against the new block, then delete the legacy exports. **Add to the plan first,
+then mirror here** — never invent entries in `lib/platform.ts`.
 
-Positioning guardrails that copy must hold (decisions D9 / D14 / D15):
+Positioning guardrails that copy must hold (08-2026.2 platform.md §4, D19, D20):
 
-- **Palantir is a comparison and a search term, never our identity.** It appears
-  once, as a row in the landscape table. "Open-source Palantir" is not a product claim.
-- **Gatehouse framing is mechanism-first** — "a self-hosted flight recorder for your
-  AI agents." Never lead with "firewall", "HITL" or "audit trail".
-- **No competitor in the open ontology-and-agents lane is named** until the
-  comparison page ships with launch (D15). The landscape row stays category-level.
+- **The hero is ratified, one home, verbatim** — tagline "Model knowledge graphs
+  that humans and AI agents can use.", description "One governed ontology — the
+  source of truth your people explore and your agents use as context.", kickers
+  "Open source · Self-hosted · Every answer shows its work". Never re-word it;
+  changes happen in the company repo first. The old category line ("the
+  open-source platform for knowledge graphs…") is meta-description/SEO only.
+- **Lead with the platform, agents second.** The 08-2026.2 inversion: the graph
+  platform (model · explore · ask) is the story; agents and governance are what
+  it grows into. Gatehouse framing is withdrawn — no flight-recorder hero, no
+  standalone governance product on the site.
+- **Vocabulary:** hero says "humans and AI agents"; body copy says "people and
+  agents". Never "build AI agents with Invana" — always *ground / scope /
+  govern / serve*; framework agents are clients, not competitors. Never
+  "profiling" (GDPR-loaded) — the entity-page feature is **Fact sheets**. Never
+  Zep/Graphiti memory language ("gathers and remembers facts", temporal facts) —
+  facts are statements with receipts; memory, when it comes, is governed recall
+  from the record. Never Palantir's sentences ("ontology-powered operating
+  system"); Palantir is a comparison-page search term only. Watch the Graphiti
+  gap: never drift toward "build … for AI agents".
+- **Non-technical first.** The homepage reader may be a C-suite or PM visitor
+  who knows what a knowledge graph is but not Cypher: plain-language examples
+  before jargon; "MCP" appears with a gloss ("the AI tools your team already
+  uses"), query-language names live in developer contexts.
+- **No accuracy claim ships unmeasured** (mechanism claims only) until the P0
+  benchmark publishes. **No competitor named** until comparison pages ship (P5).
 - **Nothing unbuilt is claimed as built.** Every capability carries a `Status`
-  (`shipping` / `building` / `planned` / `never`), and the homepage publishes the
-  honest built-vs-missing table.
+  (`shipping` / `building` / `planned` / `never`); the homepage keeps the honest
+  built-vs-missing table. The domain MCP endpoint is `building` (ships P1);
+  per-agent MCP, approvals, packages are later phases.
+- **Ontology colours** (the storyboard device) are the `--ont-*` custom
+  properties in `app/globals.css` — content semantics, defined once there;
+  reference only via `var(--ont-*)` / the `.ont-chip` class.
 
 **Simulation is not a product** (founder call, 28-08-2026). Scenario branching —
 model a change, compare strategies — is the long-term ambition, not something a
@@ -37,12 +66,12 @@ in `lib/platform.ts` and appears in no product registry. The near-term half,
 question is a multi-hop traversal the grounded asking path already answers. Keep
 the two separate in copy — do not re-merge them under one word.
 
-Marketing products are therefore: Modeller · Graph Engine · Agents · Studio.
-
-**Layers vs products — say it this way:** *the four layers are what Invana does;
-products are what you clone.* Layers are buyer-facing and lead the Platform menu;
-products are developer-facing and live under Developers. Never present products
-as the buying unit — that was the pre-D9 duality.
+**The six products (08-2026.2, founder decision 29-08-2026):** Ingestion ·
+Modeller · Explorer · Domains · Agents · Governance — defined by the job each
+does; **Studio is the workspace, not a seventh product**. Tiers (T1–T5) are
+architecture, not navigation. `lib/marketing-products.ts` still carries the
+pre-inversion four (Modeller · Graph Engine · Agents · Studio) — rewrite it and
+`/products/*` against platform.md §2, then retire the old registry.
 
 **Pre-launch trim (28-08-2026).** Removed: `/solutions` (+9), `/use-cases` (+3),
 `/api-reference`, `/cookbooks`. The first two claimed outcomes with no
