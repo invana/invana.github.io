@@ -20,7 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { listProducts } from "@/lib/products";
-import { layers } from "@/lib/platform";
+import { products6 } from "@/lib/platform";
 
 export interface NavEntry {
   href: string;
@@ -95,9 +95,9 @@ const developerGroups: NavGroup[] = [
         desc: "Guides and documentation for every product.",
       },
       {
-        href: "/products",
+        href: "/platform#products",
         title: "Products",
-        desc: "The repos you clone — Modeller, Graph Engine, Agents, Studio.",
+        desc: "The six products — what each does, and what it deliberately isn't.",
       },
       {
         href: "/contributing",
@@ -186,11 +186,9 @@ function NavDropdown({
   );
 }
 
-/** Platform mega menu — the four layers, integration logos, and quick links.
- *
- * Leads with L1-L4, not with product tiles: layers are what Invana *does*
- * (buyer-facing), products are the repos you clone (developer-facing, now under
- * Developers). Leading with products here re-created the duality D9 removed. */
+/** Platform mega menu — the six products (08-2026.2), integration logos, and
+ * quick links. Products are what someone opens; tiers are architecture and
+ * appear only as the small code beside each name. */
 function PlatformDropdown({ brands }: { brands: NavBrand[] }) {
   return (
     <DropdownMenu>
@@ -203,24 +201,24 @@ function PlatformDropdown({ brands }: { brands: NavBrand[] }) {
         <div className="flex divide-x divide-border">
           {/* Platform + integrations */}
           <div className="w-lg p-4">
-            <p className="mb-3 text-sm font-semibold">The four layers</p>
+            <p className="mb-3 text-sm font-semibold">The six products</p>
             <div className="grid grid-cols-2 gap-2">
-              {layers.map((l) => (
+              {products6.map((pr) => (
                 <DropdownMenuItem
-                  key={l.id}
+                  key={pr.id}
                   asChild
                   className="rounded-lg border border-border p-3"
                 >
-                  <Link href="/platform" className="flex items-start gap-3">
+                  <Link href="/platform#products" className="flex items-start gap-3">
                     <span className="shrink-0 font-mono text-xs text-primary">
-                      {l.code}
+                      {pr.tier}
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate font-medium">
-                        {l.name}
+                        {pr.name}
                       </span>
                       <span className="block truncate text-xs text-muted-foreground">
-                        {l.short}
+                        {pr.job}
                       </span>
                     </span>
                   </Link>
@@ -256,7 +254,7 @@ function PlatformDropdown({ brands }: { brands: NavBrand[] }) {
           <div className="flex w-64 flex-col p-4">
             <p className="mb-3 text-sm font-semibold">Why Invana?</p>
             {[
-              { href: "/platform", title: "The four layers" },
+              { href: "/platform", title: "The full feature map" },
               { href: "/why-invana", title: "How we compare" },
               { href: "/integrations", title: "Integrations" },
               { href: "/opensource", title: "Open source" },

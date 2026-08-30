@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s — Invana",
   },
   description:
-    "The open-source, self-hosted layer between your data and everyone's agents. Turn the graph databases you already run into governed knowledge domains agents can reason over — and agent behaviour into decisions you can audit, gate, and reverse.",
+    "Invana is the open-source platform for knowledge graphs — model your domain, see it, and ask it questions in plain English. Self-hosted, Apache 2.0, for your people and your AI agents.",
   metadataBase: new URL("https://invana.io"),
   openGraph: {
     type: "website",

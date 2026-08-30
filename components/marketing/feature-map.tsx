@@ -25,7 +25,7 @@ export function StatusLegend() {
 
 /**
  * The whole capability surface, grouped by layer — not a curated shortlist.
- * `groups` narrows it (the homepage shows the four layers; /platform shows all).
+ * `groups` narrows it. Legacy — only StatusLegend is still rendered (on /platform).
  */
 export function FeatureMap({
   groups,

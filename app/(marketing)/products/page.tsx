@@ -1,54 +1,30 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/dk";
-import { listMarketingProducts } from "@/lib/marketing-products";
 
-export const metadata = {
+/**
+ * /products has moved: the six products (08-2026.2) live on /platform#products.
+ * Kept as a self-contained redirect page (meta refresh + visible link) so it
+ * works on any hosting, static export included. Real per-product pages return
+ * at P1 with platform.md §2 substance and screenshots.
+ */
+export const metadata: Metadata = {
   title: "Products",
-  description:
-    "The repos that make up Invana — Modeller, Graph Engine, Agents and Studio. Developer-facing; the four layers are what they add up to.",
+  description: "The six Invana products — moved to the platform page.",
+  robots: { index: false },
 };
 
-export default function ProductsPage() {
+export default function ProductsMoved() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-20">
-      <h1 className="text-4xl font-light tracking-tight sm:text-5xl">
-        Products
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-        <span className="text-foreground">
-          The four layers are what Invana does. These are what you clone.
-        </span>{" "}
-        Each product is a repository with its own docs and release line; together
-        they add up to the platform. If you are evaluating rather than building,{" "}
-        <Link href="/platform" className="text-primary underline underline-offset-4">
-          start with the layers
-        </Link>
-        .
-      </p>
-
-      <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {listMarketingProducts().map((p) => (
-          <Link key={p.id} href={`/products/${p.id}`} className="group">
-            <Card className="relative h-full overflow-hidden p-2 transition-colors group-hover:border-primary/50">
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-              <CardHeader>
-                <div className="mb-2 flex size-11 items-center justify-center rounded-lg bg-secondary text-primary">
-                  <p.icon className="size-5" />
-                </div>
-                <CardTitle className="text-lg">{p.name}</CardTitle>
-                <CardDescription className="text-base leading-relaxed">
-                  {p.tagline}
-                </CardDescription>
-              </CardHeader>
-            </Card>
+    <>
+      <meta httpEquiv="refresh" content="0;url=/platform#products" />
+      <div className="mx-auto max-w-6xl px-6 py-24">
+        <p className="text-lg text-muted-foreground">
+          The products now live on the platform page.{" "}
+          <Link href="/platform#products" className="font-medium text-primary">
+            Continue to the six products →
           </Link>
-        ))}
+        </p>
       </div>
-    </div>
+    </>
   );
 }
