@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/lib/products";
+import { solutions } from "@/lib/solutions";
 import { source } from "@/lib/source";
 
 const BASE = "https://invana.io";
@@ -12,9 +13,9 @@ const BASE = "https://invana.io";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "/",
-    "/platform",
-    "/why-invana",
     "/products",
+    "/solutions",
+    "/why-invana",
     "/integrations",
     "/docs",
     "/blog",
@@ -28,6 +29,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (path) => ({ url: `${BASE}${path}`, changeFrequency: "weekly" as const }),
   );
 
+  const solutionPages = solutions.map((s) => ({
+    url: `${BASE}/solutions/${s.id}`,
+    changeFrequency: "weekly" as const,
+  }));
+
   const productLatest = products.map((p) => ({
     url: `${BASE}/docs/${p.id}/latest`,
     changeFrequency: "weekly" as const,
@@ -38,5 +44,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" as const,
   }));
 
-  return [...staticRoutes, ...productLatest, ...docPages];
+  return [...staticRoutes, ...solutionPages, ...productLatest, ...docPages];
 }

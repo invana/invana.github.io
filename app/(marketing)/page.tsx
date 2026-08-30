@@ -57,7 +57,7 @@ export default function Home() {
                   <Link href="#get-started">Get started</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-full">
-                  <Link href="/platform">Explore the platform</Link>
+                  <Link href="/products">Explore the products</Link>
                 </Button>
                 <a
                   href="https://github.com/invana"
@@ -159,7 +159,7 @@ export default function Home() {
         </div>
 
         <Link
-          href="/platform"
+          href="/products"
           className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary"
         >
           All seven capabilities, with visuals and honest statuses

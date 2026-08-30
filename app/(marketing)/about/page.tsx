@@ -156,7 +156,7 @@ export default function AboutPage() {
           </ol>
           <div className="mt-8">
             <Button asChild variant="outline">
-              <Link href="/platform#products">The products, in full →</Link>
+              <Link href="/products#products">The products, in full →</Link>
             </Button>
           </div>
         </div>

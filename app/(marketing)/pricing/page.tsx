@@ -106,7 +106,7 @@ export default function PricingPage() {
 
       <p className="mt-6 text-sm text-muted-foreground">
         The full open-vs-paid line, feature by feature, is on the{" "}
-        <Link href="/platform#open-paid" className="font-medium text-primary">
+        <Link href="/products#open-paid" className="font-medium text-primary">
           platform page
         </Link>
         . {openPaid.licence}

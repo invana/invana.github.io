@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { listProducts } from "@/lib/products";
 import { products6 } from "@/lib/platform";
+import { solutions } from "@/lib/solutions";
 
 export interface NavEntry {
   href: string;
@@ -95,9 +96,14 @@ const developerGroups: NavGroup[] = [
         desc: "Guides and documentation for every product.",
       },
       {
-        href: "/platform#products",
+        href: "/products#products",
         title: "Products",
         desc: "The six products — what each does, and what it deliberately isn't.",
+      },
+      {
+        href: "/solutions",
+        title: "Solutions",
+        desc: "The nine things you can do with one governed model.",
       },
       {
         href: "/contributing",
@@ -186,20 +192,21 @@ function NavDropdown({
   );
 }
 
-/** Platform mega menu — the six products (08-2026.2), integration logos, and
+/** Products mega menu — the six products (08-2026.2), integration logos, and
  * quick links. Products are what someone opens; tiers are architecture and
- * appear only as the small code beside each name. */
-function PlatformDropdown({ brands }: { brands: NavBrand[] }) {
+ * appear only as the small code beside each name. "Platform" is retired as a
+ * navigation label (31-08-2026) — the two menus are Products and Solutions. */
+function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="sm" className="gap-1">
-          Platform <ChevronDown className="size-3.5 opacity-60" />
+          Products <ChevronDown className="size-3.5 opacity-60" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-auto p-0">
         <div className="flex divide-x divide-border">
-          {/* Platform + integrations */}
+          {/* Products + integrations */}
           <div className="w-lg p-4">
             <p className="mb-3 text-sm font-semibold">The six products</p>
             <div className="grid grid-cols-2 gap-2">
@@ -209,7 +216,7 @@ function PlatformDropdown({ brands }: { brands: NavBrand[] }) {
                   asChild
                   className="rounded-lg border border-border p-3"
                 >
-                  <Link href="/platform#products" className="flex items-start gap-3">
+                  <Link href="/products#products" className="flex items-start gap-3">
                     <span className="shrink-0 font-mono text-xs text-primary">
                       {pr.tier}
                     </span>
@@ -255,10 +262,85 @@ function PlatformDropdown({ brands }: { brands: NavBrand[] }) {
             <p className="mb-3 text-sm font-semibold">Explore</p>
             {[
               { href: "/why-invana", title: "Why Invana — how we compare" },
-              { href: "/platform", title: "The full feature map" },
+              { href: "/products", title: "The full feature map" },
+              { href: "/solutions", title: "Solutions — what you can do" },
               { href: "/integrations", title: "Integrations" },
               { href: "/opensource", title: "Open source" },
               { href: "/changelog", title: "Changelog" },
+            ].map((e) => (
+              <DropdownMenuItem key={e.href} asChild>
+                <Link href={e.href}>{e.title}</Link>
+              </DropdownMenuItem>
+            ))}
+            <div className="mt-4 rounded-lg bg-secondary p-4 text-center">
+              <p className="text-sm font-semibold">Have questions?</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Get in touch with us.
+              </p>
+              <Button size="sm" className="mt-3 w-full" asChild>
+                <Link href="/contact">Contact us</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/** Solutions mega menu — the nine outcomes (solutions.md §2), in the same card
+ * grid as the products menu. Outcome name leads; the technical role sits
+ * underneath, because that is what an engineer searches for.
+ *
+ * NOTE: the plan's universal / needs-a-domain split is internal go-to-market
+ * vocabulary and must never appear on a public surface. It stays in
+ * `solutions.md` and in `lib/solutions.ts`; it is not rendered here. */
+function SolutionsDropdown() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="sm" className="gap-1">
+          Solutions <ChevronDown className="size-3.5 opacity-60" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-auto p-0">
+        <div className="flex divide-x divide-border">
+          <div className="w-lg p-4">
+            <p className="mb-3 text-sm font-semibold">
+              What you can do with one model
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              {solutions.map((s) => (
+                <DropdownMenuItem
+                  key={s.id}
+                  asChild
+                  className="rounded-lg border border-border p-3"
+                >
+                  <Link
+                    href={`/solutions/${s.id}`}
+                    className="flex items-start gap-3"
+                  >
+                    <span className="min-w-0">
+                      <span className="block truncate font-medium">
+                        {s.name}
+                      </span>
+                      <span className="block truncate text-xs text-muted-foreground">
+                        {s.role}
+                      </span>
+                    </span>
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex w-64 flex-col p-4">
+            <p className="mb-3 text-sm font-semibold">Explore</p>
+            {[
+              { href: "/solutions", title: "All nine solutions" },
+              { href: "/products", title: "The products behind them" },
+              { href: "/why-invana", title: "Why Invana — how we compare" },
+              { href: "/pricing", title: "Pricing" },
             ].map((e) => (
               <DropdownMenuItem key={e.href} asChild>
                 <Link href={e.href}>{e.title}</Link>
@@ -324,7 +406,8 @@ export function SiteNavbar({
           </Link>
 
           <div className="hidden items-center gap-1 md:flex">
-            <PlatformDropdown brands={integrationBrands} />
+            <ProductsDropdown brands={integrationBrands} />
+            <SolutionsDropdown />
             <NavDropdown label="Developers" groups={developerGroups} />
             <NavDropdown label="Resources" groups={resourceGroups} />
             <NavDropdown label="Company" groups={companyGroups} />

@@ -7,21 +7,50 @@ Run `pnpm dev` (port 3000). Docs live under `/docs/{product}/{version}/...`.
 ## Content source of truth — the company plan of record
 
 **Marketing copy comes from the company repo's current plan version**, today
-`../company/mvp/08-2026.2/` — `platform.md` (**the whole picture: the ratified
-hero, How-it-works, the website feature grid, product definitions, the story
-copy in §4 — canonical pitch copy, never re-improvise, copy it**) and
-`roadmap.md` (build status — the roadmap owns state, platform.md owns wording).
+`../company/mvp/08-2026.2/`:
+
+- **`products.md`** (renamed from `platform.md`, 31-08-2026) — **what exists**:
+  the six products, the complete feature matrix with licence and build columns,
+  the licence and paid line, permanent exclusions, the standing agenda (§5) and
+  the code-verified build evidence (§6). It also holds the ratified hero (§1).
+- **`solutions.md`** (new, 31-08-2026) — **what we sell**: the nine verb-first
+  solutions, the universal vs industry-triggered split, and the sixteen-industry
+  sweep they were derived from.
+- **`website-content.md`** — **what we say**: the story, every pitch, the
+  personas, claims discipline. Canonical pitch copy, never re-improvise, copy it.
+- `roadmap.md` **no longer exists** (removed 31-08-2026, sequencing deliberately
+  deferred). Build status now lives in `products.md` §2 status columns and §6.
+
 Decisions live in `../company/decisions/` (through D20). The pre-inversion
 `08-2026.1` docs are superseded: `elevator-pitches.md` there is explicitly
-**not to be quoted** (roadmap §5 #6b).
+**not to be quoted**.
 
-`lib/platform.ts` mirrors that plan. The **"08-2026.2" block at the bottom of
-the file is current** (hero, howItWorks, featureGroups, commitments, people,
-notOurs); the exports above it (layers, capabilities, coordinates, rivals,
-evidence, currents, useCases, journey) are pre-inversion and survive only
-because `/platform` and `/why-invana` still render them — rewrite those pages
-against the new block, then delete the legacy exports. **Add to the plan first,
-then mirror here** — never invent entries in `lib/platform.ts`.
+`lib/platform.ts` mirrors `products.md`; `lib/solutions.ts` mirrors
+`solutions.md`. The **"08-2026.2" block at the bottom of `lib/platform.ts` is
+current** (hero, howItWorks, featureGroups, commitments, people, notOurs); the
+exports above it (layers, capabilities, coordinates, rivals, evidence, currents,
+useCases, journey) are pre-inversion and survive only because `/products` and
+`/why-invana` still render them — rewrite those pages against the new block,
+then delete the legacy exports. **Add to the plan first, then mirror here** —
+never invent entries in either lib file.
+
+**Navigation vocabulary (founder directive, 31-08-2026):** "platform" is retired
+as a navigation label, a page name and a document title. It survives only as an
+ordinary noun inside a sentence. **The two header menus are `/products` and
+`/solutions`**; `/platform` is a redirect. Solution names are verb-first and in
+the customer's voice ("Model your domain"); the technical role ("Ontology
+editor") is the subhead and the SEO title, never the heading. No solution is
+called a "layer".
+
+- **Internal vocabulary never ships.** Go-to-market and planning language — how
+  something sells, who the buyer is, reach or segment labels ("sells
+  everywhere", "needs a domain"), effort and sequencing, competitor reasoning,
+  "the wedge", and derivation notes about how a list was produced — belongs in
+  the company repo, never on a page. **When a plan document and a page share a
+  table, the page gets the customer-facing half only.** Fields that carry such
+  vocabulary are marked INTERNAL in the lib files (`Solution.reach`) and must
+  never be rendered. (Founder directive, 31-08-2026, after "Sells everywhere" /
+  "Needs a domain" shipped as public menu headings.)
 
 Positioning guardrails that copy must hold (08-2026.2 platform.md §4, D19, D20):
 
@@ -30,8 +59,9 @@ Positioning guardrails that copy must hold (08-2026.2 platform.md §4, D19, D20)
   source of truth your people explore and your agents use as context.", kickers
   "Open source · Self-hosted · Every answer shows its work". Never re-word it;
   changes happen in the company repo first. The old category line ("the
-  open-source platform for knowledge graphs…") is meta-description/SEO only.
-- **Lead with the platform, agents second.** The 08-2026.2 inversion: the graph
+  open-source platform for knowledge graphs…") is meta-description/SEO only —
+  ⚑ it is the one surviving public use of "platform" and is a founder call.
+- **Lead with the products, agents second.** The 08-2026.2 inversion: the graph
   platform (model · explore · ask) is the story; agents and governance are what
   it grows into. Gatehouse framing is withdrawn — no flight-recorder hero, no
   standalone governance product on the site.

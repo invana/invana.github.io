@@ -18,8 +18,9 @@ export function SiteFooter() {
             </FooterLink>
           ))}
         </FooterCol>
-        <FooterCol title="Platform">
-          <FooterLink href="/platform">The platform</FooterLink>
+        <FooterCol title="Product">
+          <FooterLink href="/products">Products</FooterLink>
+          <FooterLink href="/solutions">Solutions</FooterLink>
           <FooterLink href="/why-invana">How we compare</FooterLink>
           <FooterLink href="/integrations">Integrations</FooterLink>
           <FooterLink href="/products">Products</FooterLink>

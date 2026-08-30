@@ -250,7 +250,7 @@ export default function WhyInvanaPage() {
               <Link href="/contact">Start a pilot with us</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full">
-              <Link href="/platform">The full feature map</Link>
+              <Link href="/products">The full feature map</Link>
             </Button>
           </div>
           <Link
