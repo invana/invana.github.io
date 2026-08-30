@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Github } from "lucide-react";
 import { Badge, Button } from "@/components/dk";
-import { commitments, products6, hero } from "@/lib/platform";
+import { commitments, products6, hero, people } from "@/lib/platform";
 
 export const metadata: Metadata = {
   title: "About",
@@ -162,6 +162,29 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Who uses it */}
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+            Who uses it
+          </p>
+          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+            Four people, four first mornings — the jobs the product does today,
+            told as the people doing them.
+          </p>
+          <div className="mt-10 grid gap-3 sm:grid-cols-2">
+            {people.map((p) => (
+              <div key={p.name} className="rounded-xl border border-border p-6">
+                <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                  <span className="text-primary">{p.name}</span> · {p.role}
+                </p>
+                <p className="mt-3 text-sm text-muted-foreground">{p.story}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="border-t border-border">
         <div className="mx-auto max-w-4xl px-6 py-24 text-center">
@@ -170,7 +193,7 @@ export default function AboutPage() {
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
-              <Link href="/contact">Become a design partner</Link>
+              <Link href="/contact">Start a pilot with us</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
               <a href="https://github.com/invana" target="_blank" rel="noreferrer">

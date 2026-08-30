@@ -5,7 +5,8 @@ import { Band, SectionHead } from "@/components/marketing/section";
 import { StatusLegend } from "@/components/marketing/feature-map";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
-import { tiers, products6, featureGroups, openPaid } from "@/lib/platform";
+import { tiers, products6, featureGroups, openPaid, notOurs } from "@/lib/platform";
+import { FeatureShowcase } from "@/components/marketing/feature-showcase";
 
 export const metadata: Metadata = {
   title: "Platform",
@@ -115,6 +116,20 @@ export default function PlatformPage() {
         </div>
       </Band>
 
+      {/* The showcase */}
+      <Band id="showcase">
+        <SectionHead
+          eyebrow="The capabilities"
+          title="Seven capabilities, one platform"
+        >
+          Each with its pointer and a picture of the moment it exists for. The
+          dense, status-by-status reference follows below.
+        </SectionHead>
+        <div className="mt-14">
+          <FeatureShowcase />
+        </div>
+      </Band>
+
       {/* The full feature map */}
       <Band id="features">
         <SectionHead eyebrow="The feature map" title="Every feature, status by status">
@@ -167,6 +182,25 @@ export default function PlatformPage() {
           ))}
         </div>
         <p className="mt-8 max-w-3xl text-muted-foreground">{openPaid.principle}</p>
+      </Band>
+
+      {/* What Invana does not do */}
+      <Band id="not-ours">
+        <SectionHead eyebrow="An honest boundary" title="What Invana does not do">
+          Stated plainly, because an honest boundary is worth more than a long
+          feature list.
+        </SectionHead>
+        <div className="mt-10 border border-border">
+          {notOurs.map((n) => (
+            <div
+              key={n.title}
+              className="grid gap-x-8 gap-y-1 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[16rem_1fr]"
+            >
+              <p className="font-medium">{n.title}</p>
+              <p className="text-sm text-muted-foreground">{n.why}</p>
+            </div>
+          ))}
+        </div>
       </Band>
 
       {/* CTA */}

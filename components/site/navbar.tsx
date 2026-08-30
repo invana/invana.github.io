@@ -252,10 +252,10 @@ function PlatformDropdown({ brands }: { brands: NavBrand[] }) {
 
           {/* Why Invana? sidebar */}
           <div className="flex w-64 flex-col p-4">
-            <p className="mb-3 text-sm font-semibold">Why Invana?</p>
+            <p className="mb-3 text-sm font-semibold">Explore</p>
             {[
+              { href: "/why-invana", title: "Why Invana — how we compare" },
               { href: "/platform", title: "The full feature map" },
-              { href: "/why-invana", title: "How we compare" },
               { href: "/integrations", title: "Integrations" },
               { href: "/opensource", title: "Open source" },
               { href: "/changelog", title: "Changelog" },

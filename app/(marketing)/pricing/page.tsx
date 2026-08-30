@@ -78,7 +78,7 @@ export default function PricingPage() {
             </ul>
             <p className="mt-6 text-sm text-muted-foreground">
               Pricing isn&rsquo;t public yet — we&rsquo;re working with a small
-              number of design partners first.
+              number of pilot partners first.
             </p>
             <Button asChild variant="outline" className="mt-4">
               <Link href="/contact">Talk to us</Link>

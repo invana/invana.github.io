@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Github, ArrowRight } from "lucide-react";
+import { Github, ArrowRight, BookOpen, GitFork, MessageSquare } from "lucide-react";
 import { Button } from "@/components/dk";
 import { PoweredBy } from "@/components/marketing/powered-by";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { GroundedAsk } from "@/components/marketing/grounded-ask";
-import { FeatureShowcase } from "@/components/marketing/feature-showcase";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { Band, SectionHead } from "@/components/marketing/section";
-import {
-  hero,
-  howItWorks,
-  commitments,
-  people,
-  notOurs,
-  startingLine,
-} from "@/lib/platform";
+import { hero, howItWorks } from "@/lib/platform";
 
 export const metadata: Metadata = {
   // The category line's decided role is SEO/meta — never the visible lead.
@@ -62,10 +54,10 @@ export default function Home() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg" className="rounded-full">
-                  <Link href="/contact">Become a design partner</Link>
+                  <Link href="#get-started">Get started</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-full">
-                  <Link href="/platform">See what&rsquo;s built, honestly</Link>
+                  <Link href="/platform">Explore the platform</Link>
                 </Button>
                 <a
                   href="https://github.com/invana"
@@ -104,7 +96,7 @@ export default function Home() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Why model at all — the education beat for the non-technical      */}
+      {/* Why model anything — the education beat                          */}
       {/* ---------------------------------------------------------------- */}
       <Band id="why-model">
         <SectionHead
@@ -165,199 +157,115 @@ export default function Home() {
             ))}
           </FlushGrid>
         </div>
-      </Band>
 
-      {/* ---------------------------------------------------------------- */}
-      {/* Features — seven groups                                          */}
-      {/* ---------------------------------------------------------------- */}
-      <Band id="features">
-        <SectionHead
-          eyebrow="What's in the box"
-          title="Seven capabilities, one platform"
+        <Link
+          href="/platform"
+          className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary"
         >
-          Everything below is open source and self-hosted. Statuses are honest —
-          the roadmap decides them, not the marketing.
-        </SectionHead>
-
-        <div className="mt-14">
-          <FeatureShowcase />
-        </div>
-        <p className="mt-10 text-sm text-muted-foreground">
-          The dense, status-by-status version of this list lives on{" "}
-          <a href="/platform" className="font-medium text-primary">the platform page</a>.
-        </p>
+          All seven capabilities, with visuals and honest statuses
+          <ArrowRight className="size-4" />
+        </Link>
       </Band>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Governance — the second beat                                     */}
+      {/* Get started — as a user, as a contributor                        */}
       {/* ---------------------------------------------------------------- */}
-      <Band id="govern">
+      <Band id="get-started">
         <SectionHead
-          eyebrow="And when AI acts"
-          title="Agents you can audit"
+          eyebrow="Get started"
+          title="Run it on your machine, or build it with us"
         >
-          Most organisations already run AI they can&rsquo;t fully account for.
-          Invana&rsquo;s answer is structural: an AI works from the same
-          governed model as your people, is scoped by it, and answers to the
-          same record.
-        </SectionHead>
-        <div className="mt-10">
-          <FlushGrid columns="grid-cols-1 sm:grid-cols-3">
-            <div className="relative flex flex-col bg-background p-6">
-              <CellCorners />
-              <p className="font-semibold">Never more than the person</p>
-              <p className="pt-2 text-sm text-muted-foreground">
-                An AI acting for someone can only see and do what that person
-                could. That single rule answers most of a security review.
-              </p>
-            </div>
-            <div className="relative flex flex-col bg-background p-6">
-              <CellCorners />
-              <p className="font-semibold">Approve the change, not the capability</p>
-              <p className="pt-2 text-sm text-muted-foreground">
-                Before anything is written, a person sees the exact change on
-                the exact records — and there is a stop for everything, in one
-                action.
-              </p>
-            </div>
-            <div className="relative flex flex-col bg-background p-6">
-              <CellCorners />
-              <p className="font-semibold">One record for everyone</p>
-              <p className="pt-2 text-sm text-muted-foreground">
-                &ldquo;Show me what your AI did&rdquo; is now an auditor&rsquo;s
-                question. Here it is a query — every question and action, by
-                person or AI, in one exportable ledger.
-              </p>
-            </div>
-          </FlushGrid>
-        </div>
-        <p className="mt-6 font-mono text-xs uppercase tracking-wider text-muted-foreground">
-          Nothing that makes AI safe to run is ever behind a paywall — safety is
-          free, scale is paid.
-        </p>
-      </Band>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* Commitments                                                      */}
-      {/* ---------------------------------------------------------------- */}
-      <Band id="commitments">
-        <SectionHead
-          eyebrow="Four commitments"
-          title="The rules Invana holds itself to"
-        />
-        <div className="mt-10">
-          <FlushGrid columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {commitments.map((c, i) => (
-              <div key={c.title} className="relative flex flex-col bg-background p-6">
-                <CellCorners />
-                <p className="font-mono text-xs uppercase tracking-wider text-primary">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <p className="pt-3 font-semibold">{c.title}</p>
-                <p className="pt-2 text-sm text-muted-foreground">{c.body}</p>
-              </div>
-            ))}
-          </FlushGrid>
-        </div>
-      </Band>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* Who uses it                                                      */}
-      {/* ---------------------------------------------------------------- */}
-      <Band id="who">
-        <SectionHead
-          eyebrow="Who uses it"
-          title="Four people, four first mornings"
-        >
-          No personas invented for a slide — these are the four jobs the
-          product does today, told as the people doing them.
-        </SectionHead>
-        <div className="mt-10">
-          <FlushGrid columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {people.map((p) => (
-              <div key={p.name} className="relative flex flex-col bg-background p-6">
-                <CellCorners />
-                <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                  <span className="text-primary">{p.name}</span> · {p.role}
-                </p>
-                <p className="pt-3 text-sm text-muted-foreground">{p.story}</p>
-              </div>
-            ))}
-          </FlushGrid>
-        </div>
-      </Band>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* Honest build status                                              */}
-      {/* ---------------------------------------------------------------- */}
-      <Band id="status">
-        <SectionHead
-          eyebrow="Build status"
-          title="Building in the open means telling you what isn't built"
-        >
-          Verified against the source tree, not from memory. If you are
-          evaluating Invana today, evaluate the left column.
+          Everything is Apache 2.0 and self-hosted — the same two links serve
+          the person evaluating and the person contributing.
         </SectionHead>
 
         <div className="mt-10">
           <FlushGrid columns="grid-cols-1 lg:grid-cols-2">
+            {/* As a user */}
             <div className="relative flex flex-col bg-background p-6 lg:p-8">
               <CellCorners />
-              <div className="flex items-center gap-3">
-                <StatusChip status="shipping" />
-                <p className="font-semibold">Real today — you can run it</p>
+              <p className="font-mono text-xs uppercase tracking-wider text-primary">
+                Use it
+              </p>
+              <p className="pt-3 text-xl font-semibold">
+                Connect your graph, model it, ask it
+              </p>
+              <div className="mt-5 border border-border bg-card px-4 py-3 font-mono text-sm text-muted-foreground">
+                $ git clone https://github.com/invana/invana
               </div>
-              <ul className="mt-5 space-y-3">
-                {startingLine.real.map((item) => (
-                  <li key={item} className="flex gap-3 text-muted-foreground">
-                    <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" />
-                    {item}
-                  </li>
-                ))}
+              <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+                <li className="flex gap-3">
+                  <BookOpen className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span>
+                    Follow the{" "}
+                    <Link href="/docs/invana/latest/getting-started" className="font-medium text-primary">
+                      getting-started guide
+                    </Link>{" "}
+                    — bind a database, draft your first model, ask your first
+                    question.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <MessageSquare className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span>
+                    Stuck or curious? Open a discussion on GitHub — questions
+                    are contributions too.
+                  </span>
+                </li>
               </ul>
+              <p className="mt-5 border-t border-border pt-4 font-mono text-xs text-muted-foreground">
+                Our public bar for launch: a stranger installs, connects a
+                database, and gets a grounded answer in under ten minutes.
+              </p>
             </div>
+
+            {/* As a contributor */}
             <div className="relative flex flex-col bg-background p-6 lg:p-8">
               <CellCorners />
-              <div className="flex items-center gap-3">
-                <StatusChip status="building" />
-                <p className="font-semibold">
-                  Not there yet — in the plan, not in the tree
-                </p>
-              </div>
-              <ul className="mt-5 space-y-3">
-                {startingLine.missing.map((item) => (
-                  <li key={item} className="flex gap-3 text-muted-foreground">
-                    <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-warning" />
-                    {item}
-                  </li>
-                ))}
+              <p className="font-mono text-xs uppercase tracking-wider text-primary">
+                Build it with us
+              </p>
+              <p className="pt-3 text-xl font-semibold">
+                Open source is the front door, not a mirror
+              </p>
+              <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+                <li className="flex gap-3">
+                  <Github className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span>
+                    <a href="https://github.com/invana/invana" target="_blank" rel="noreferrer" className="font-medium text-primary">
+                      Star and read the code
+                    </a>{" "}
+                    — the engine, Studio and connectors live in one monorepo;
+                    the canvas and design system are libraries you can use in
+                    your own projects.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <GitFork className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span>
+                    Contribute under a simple{" "}
+                    <span className="text-foreground">DCO sign-off — no CLA</span>,
+                    and nothing you contribute ever moves behind a paywall.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <ArrowRight className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span>
+                    Start with a connector: the graph-database adapters are the
+                    best-scoped first contribution —{" "}
+                    <Link href="/opensource" className="font-medium text-primary">
+                      see the repos
+                    </Link>
+                    .
+                  </span>
+                </li>
               </ul>
+              <p className="mt-5 border-t border-border pt-4 font-mono text-xs text-muted-foreground">
+                Every capability is marked shipping, in build, or planned — you
+                always know what you are picking up.
+              </p>
             </div>
           </FlushGrid>
-        </div>
-      </Band>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* What Invana does not do                                          */}
-      {/* ---------------------------------------------------------------- */}
-      <Band id="not-ours">
-        <SectionHead
-          eyebrow="An honest boundary"
-          title="What Invana does not do"
-        >
-          Stated plainly, because an honest boundary is worth more than a long
-          feature list.
-        </SectionHead>
-        <div className="mt-10 border border-border">
-          {notOurs.map((n) => (
-            <div
-              key={n.title}
-              className="grid gap-x-8 gap-y-1 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[16rem_1fr]"
-            >
-              <p className="font-medium">{n.title}</p>
-              <p className="text-sm text-muted-foreground">{n.why}</p>
-            </div>
-          ))}
         </div>
       </Band>
 
@@ -386,25 +294,18 @@ export default function Home() {
             conversation we want.
           </h2>
           <p className="mt-4 max-w-2xl text-muted-foreground">
-            A small number of design partners get preview access, direct
+            A small number of pilot partners get preview access, direct
             influence over roadmap sequencing, and help modelling their first
             domain. In exchange we want honest feedback and a reference.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full">
-              <Link href="/contact">Talk to us about a pilot</Link>
+              <Link href="/contact">Start a pilot with us</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full">
-              <Link href="/opensource">Read the code</Link>
+              <Link href="/why-invana">Why Invana, honestly</Link>
             </Button>
           </div>
-          <Link
-            href="/why-invana"
-            className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary"
-          >
-            How Invana differs from every neighbouring category
-            <ArrowRight className="size-4" />
-          </Link>
         </div>
       </Band>
     </div>

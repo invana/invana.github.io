@@ -247,7 +247,7 @@ export default function WhyInvanaPage() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full">
-              <Link href="/contact">Talk to us about a pilot</Link>
+              <Link href="/contact">Start a pilot with us</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full">
               <Link href="/platform">The full feature map</Link>
