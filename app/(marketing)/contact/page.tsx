@@ -25,19 +25,20 @@ const points = [
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-20">
-      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-        Start a pilot with us
-      </h1>
-      <p className="mt-4 max-w-2xl text-muted-foreground">
-        A small number of pilot partners get preview access, direct influence
-        over roadmap sequencing, and help modelling their first domain. In
-        exchange we ask for honest feedback and a reference. Just have a
-        question instead? The same form works — or email us.
-      </p>
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* Left: heading + supporting copy */}
+        <div>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Start a pilot with us
+          </h1>
+          <p className="mt-4 max-w-2xl text-muted-foreground">
+            A small number of pilot partners get preview access, direct
+            influence over roadmap sequencing, and help modelling their first
+            domain. In exchange we ask for honest feedback and a reference.
+            Just have a question instead? The same form works — or email us.
+          </p>
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-2">
-        {/* Supporting copy */}
-        <div className="space-y-8">
+          <div className="mt-12 space-y-8">
           {points.map((p) => (
             <div key={p.title} className="flex gap-4">
               <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
@@ -64,9 +65,10 @@ export default function ContactPage() {
               </a>
             </div>
           </div>
+          </div>
         </div>
 
-        {/* Form */}
+        {/* Right: the form, visible from the top */}
         <ContactForm />
       </div>
     </div>

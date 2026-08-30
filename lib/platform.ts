@@ -518,14 +518,14 @@ export const howItWorks: {
   {
     n: "02",
     title: "Model",
-    body: "Describe your world once — what a customer is, what an account is, how they relate. Invana reads your database and drafts this map for you; you correct it and publish.",
+    body: "Describe your world once — what a customer is, what an account is, how they relate. Invana reads your database and drafts this map for you; you correct it and publish. You never start from a blank page.",
     example: "An afternoon of naming things your team already knows, instead of a quarter of workshops.",
     status: "shipping",
   },
   {
     n: "03",
     title: "Explore & ask",
-    body: "Anyone can ask a question in plain English and watch the answer land on a visual canvas — with the exact query shown before it runs and the records behind every answer attached.",
+    body: "Anyone can ask a question in plain English and watch the answer land on a visual canvas — with the exact query shown before it runs and the records behind every answer attached. When your data can't answer, Invana says so instead of inventing.",
     example: "“Which suppliers are within two steps of the flagged company?” — no query language required.",
     status: "shipping",
   },
@@ -564,7 +564,7 @@ export const featureGroups: FeatureGroup[] = [
     name: "Ontology Modelling",
     pointer: "Write your domain down once; everything else inherits it.",
     features: [
-      { name: "Ontology Modeller", line: "Define your domain — the things, the relationships, the rules — on a visual canvas. One definition, inherited everywhere.", status: "shipping" },
+      { name: "Ontology Modeller", line: "A visual ontology editor — define your domain's things, relationships and rules on a canvas. One definition, inherited everywhere.", status: "shipping" },
       { name: "Introspection", line: "Point it at your existing database and get a draft model in minutes. Edit and publish — never start from an empty page.", status: "shipping" },
       { name: "Generative modelling", line: "Describe your domain in plain prose and have a model proposed from it.", status: "shipping" },
       { name: "Industry standards, aligned", line: "Import ISO 27001, FIBO, SNOMED or schema.org and map your concepts to theirs — align, don't replace.", status: "building" },
@@ -700,7 +700,7 @@ export const tiers: { code: string; name: string; plain: string; state: string }
  * Studio is the workspace, not a seventh product. */
 export const products6: { id: string; name: string; tier: string; job: string; notItsJob: string }[] = [
   { id: "ingestion", name: "Ingestion", tier: "T1", job: "Where knowledge comes from and how it stays current — bind your databases, import datasets, keep everything fresh.", notItsJob: "Deciding what the data means, or storing it." },
-  { id: "modeller", name: "Modeller", tier: "T2", job: "Every definition — what things are, how they relate, what the rules are. Written once, inherited everywhere.", notItsJob: "Holding data or executing anything." },
+  { id: "modeller", name: "Modeller", tier: "T2", job: "The visual ontology editor — every definition: what things are, how they relate, what the rules are. Written once, inherited everywhere.", notItsJob: "Holding data or executing anything." },
   { id: "explorer", name: "Explorer", tier: "T1", job: "Asking and seeing — plain-English questions with the query in the open, answers on an interactive canvas with their evidence.", notItsJob: "Dashboards and BI — never ours." },
   { id: "domains", name: "Domains", tier: "T2", job: "The boundary and the artifact — a bounded body of knowledge you can version, export as a package, and install elsewhere.", notItsJob: "Authoring the content inside it." },
   { id: "agents", name: "Agents", tier: "T3", job: "Named actors with a scope and a procedure — reviewable like documents, never scripts, revocable in one action.", notItsJob: "Granting itself permission." },
