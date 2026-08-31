@@ -543,12 +543,13 @@ function MobileNav() {
             </MobileSection>
           </Accordion>
 
+          {/* Mirrors the desktop top-level links. Changelog and Docs left this
+              list with their desktop buttons (31-08-2026) — both still sit in
+              the Products and Developers sections above. */}
           <div className="mt-2 flex flex-col border-t border-border pt-2">
             {[
               { href: "/pricing", title: "Pricing" },
               { href: "/blog", title: "Blog" },
-              { href: CHANGELOG_URL, title: "Changelog ↗" },
-              { href: DOCS_URL, title: "Docs ↗" },
             ].map((e) => (
               <MobileLink
                 key={e.href}
@@ -560,8 +561,13 @@ function MobileNav() {
           </div>
         </div>
 
-        <div className="shrink-0 border-t border-border p-4">
+        <div className="shrink-0 space-y-2 border-t border-border p-4">
           <Button size="sm" className="w-full" asChild>
+            <Link href="/get-started" onClick={close}>
+              Get started
+            </Link>
+          </Button>
+          <Button size="sm" variant="outline" className="w-full" asChild>
             <Link href="/contact" onClick={close}>
               Contact us
             </Link>
@@ -600,14 +606,15 @@ export function SiteNavbar({
           </div>
         </div>
 
+        {/* Right cluster — one CTA, then the two utilities. The Changelog and
+            Docs buttons were removed from here on 31-08-2026 (founder
+            directive): both are off-site links and both are still reachable —
+            Docs in the Developers menu and the Products Explore rail,
+            Changelog in that same rail and the footer. The header's right edge
+            is for the action, not for outbound reading. */}
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
-            <a href={CHANGELOG_URL} target="_blank" rel="noreferrer">
-              Changelog
-            </a>
-          </Button>
-          <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
-            <a href={DOCS_URL}>Docs</a>
+          <Button size="sm" asChild className="hidden md:inline-flex">
+            <Link href="/get-started">Get started</Link>
           </Button>
           <Button variant="ghost" size="icon" asChild aria-label="GitHub">
             <a href="https://github.com/invana" target="_blank" rel="noreferrer">

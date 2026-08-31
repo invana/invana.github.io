@@ -54,7 +54,10 @@ export default function Home() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg" className="rounded-full">
-                  <Link href="#get-started">Get started</Link>
+                  {/* /get-started became a page on 31-08-2026 (founder
+                      directive) — the hero CTA and the header CTA go to the
+                      same place, not to a band further down this page. */}
+                  <Link href="/get-started">Get started</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-full">
                   <Link href="/products">Explore the products</Link>
@@ -168,11 +171,13 @@ export default function Home() {
       </Band>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Get started — as a user, as a contributor                        */}
+      {/* Open source — as a user, as a contributor                        */}
+      {/* The "Get started" name moved to /get-started (31-08-2026); this   */}
+      {/* band is the open-source half — using it and contributing to it.   */}
       {/* ---------------------------------------------------------------- */}
-      <Band id="get-started">
+      <Band id="open-source">
         <SectionHead
-          eyebrow="Get started"
+          eyebrow="Open source"
           title="Run it on your machine, or build it with us"
         >
           Everything is Apache 2.0 and self-hosted — the same two links serve

@@ -48,8 +48,13 @@ editor") is the subhead and the SEO title, never the heading. No solution is
 called a "layer".
 
 **Header structure (founder directive, 31-08-2026):** four menus — **Products ·
-Solutions · Developers · Company** — plus Pricing, Blog, `Changelog ↗`, `Docs ↗`,
-the GitHub icon and the theme toggle. **"Resources" was removed**; **Integrations
+Solutions · Developers · Company** — plus Pricing and Blog on the left, and on
+the right edge a single **Get started** CTA (→ `/get-started`), the GitHub icon
+and the theme toggle. **The `Changelog ↗` and `Docs ↗` buttons were removed from
+the right edge** (founder, 31-08-2026): that slot is for the action, not for
+outbound reading, and neither destination was lost — Docs stays in the
+Developers menu and the Products Explore rail, Changelog in that rail and the
+footer. **"Resources" was removed**; **Integrations
 hangs off Products (logo strip + Explore rail) and Developers**. There is no
 search box. The mobile sheet mirrors the same destinations in the same order —
 they share `developerGroups` / `companyGroups` / the Explore rails so the two
@@ -62,6 +67,14 @@ Products and Solutions were removed: they are their own header menus, and a
 developer opening "Developers" is not looking for the marketing shelf. The
 GitHub entry is named for what a visitor is looking for — our open source
 projects — not for the site it happens to be hosted on.
+
+**`/get-started` is a page (founder directive, 31-08-2026):** it carries the two
+ways in, side by side — **install it yourself** (clone → connect your graph
+database → model → ask → serve your agents) and **run a pilot with us** (we
+model your first domain and wire your agents; the form itself is `/contact`).
+The header CTA and the homepage hero CTA both point at it. The homepage band
+that used to own the `#get-started` anchor is now `#open-source` — its content
+is "use it / contribute to it", not "start here".
 
 **The changelog is not a page (founder directive, 31-08-2026):** it is written
 where the changes are made — `CHANGELOG.md` in `invana/invana` — and every
