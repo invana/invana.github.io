@@ -210,13 +210,15 @@ export default function ProductsPage() {
             The honest way to evaluate this page is to run what it claims.
           </h2>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/opensource"
+            <a
+              href="https://github.com/invana"
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-2 text-sm font-medium text-primary"
             >
               Read the code on GitHub
               <ArrowRight className="size-4" />
-            </Link>
+            </a>
           </div>
         </div>
       </Band>

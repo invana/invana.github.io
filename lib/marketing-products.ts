@@ -3,9 +3,9 @@ import { Database, Bot, Boxes, PanelsTopLeft } from "lucide-react";
 
 /**
  * Marketing product registry — the products shown in the site header and at
- * /products/<id>. Distinct from lib/products.ts, which tracks *docs* products
- * and their version histories; the two may converge once each marketing
- * product has its own docs tree.
+ * /products/<id>. The docs-product registry that used to sit beside this file
+ * (lib/products.ts) is gone: documentation left this site on 31-08-2026 and
+ * lives at docs.invana.io.
  *
  * Simulation is deliberately NOT a product here (founder call, 28-08-2026):
  * scenario-branching is the v2 ambition, not something buyers can name, install
@@ -24,7 +24,7 @@ export interface MarketingProduct {
   icon: LucideIcon;
   status: "Open source" | "In development";
   repo?: string;
-  /** Docs entry point, if a docs tree exists for it today. */
+  /** Docs entry point on docs.invana.io — an absolute, off-site URL. */
   docs?: string;
   capabilities: { title: string; body: string }[];
 }
@@ -51,7 +51,7 @@ export const marketingProducts: MarketingProduct[] = [
     icon: Database,
     status: "Open source",
     repo: "https://github.com/invana/invana-engine",
-    docs: "/docs/invana/latest",
+    docs: "https://docs.invana.io",
     capabilities: [
       {
         title: "Graph integration",
@@ -93,7 +93,7 @@ export const marketingProducts: MarketingProduct[] = [
     icon: PanelsTopLeft,
     status: "Open source",
     repo: "https://github.com/invana/invana-studio",
-    docs: "/docs/canvas/latest",
+    docs: "https://docs.invana.io",
     capabilities: [
       {
         title: "Interactive graph UI",

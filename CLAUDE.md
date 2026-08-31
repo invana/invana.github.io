@@ -1,8 +1,13 @@
 # Invana website — working notes
 
-Next.js 16 (App Router, RSC) + Fumadocs 16 (docs only) + Tailwind v4, built on
+Next.js 16 (App Router, RSC) + Fumadocs 16 (**blog MDX only**) + Tailwind v4, built on
 the **Invana Design Kit** (`@invana/ui` + `@invana/styling`). Package manager: pnpm.
-Run `pnpm dev` (port 3000). Docs live under `/docs/{product}/{version}/...`.
+Run `pnpm dev` (port 3000).
+
+**This is the marketing site — it carries no documentation.** Docs moved to
+**docs.invana.io** on 31-08-2026 (founder directive); `/docs/*`, `/opensource`
+and `/contributing` were removed and now redirect off-site. Fumadocs stays only
+because the blog's MDX pipeline and content components use it.
 
 ## Content source of truth — the company plan of record
 
@@ -41,6 +46,15 @@ ordinary noun inside a sentence. **The two header menus are `/products` and
 the customer's voice ("Model your domain"); the technical role ("Ontology
 editor") is the subhead and the SEO title, never the heading. No solution is
 called a "layer".
+
+**Header structure (founder directive, 31-08-2026):** four menus — **Products ·
+Solutions · Developers · Company** — plus Pricing, Blog, Changelog, `Docs ↗`, the
+GitHub icon and the theme toggle. **"Resources" was removed**; **Integrations
+hangs off Products (logo strip + Explore rail) and Developers**. There is no
+search box. The mobile sheet mirrors the same destinations in the same order —
+they share `developerGroups` / `companyGroups` / the Explore rails so the two
+surfaces cannot drift. The company-repo home for this is
+`../company/mvp/08-2026.2/sitemap.md` → "Header navigation".
 
 - **Internal vocabulary never ships.** Go-to-market and planning language — how
   something sells, who the buyer is, reach or segment labels ("sells
@@ -154,11 +168,11 @@ editing source; `system-design.md` referenced by them lives there too.)
 
 ## Content authoring rules
 
-- **Do NOT write documentation content unless explicitly asked.** New docs pages
-  (e.g. developer guides under `content/docs/**`) should be created as **blank
-  stubs** — frontmatter (`title`, `description`) plus a single
-  `<Callout>…coming soon.</Callout>` placeholder. Same for new marketing pages
-  that stand in for future content (a short "coming soon" line, no invented copy).
+- **Documentation is not written here at all.** Docs live at **docs.invana.io**
+  (founder directive, 31-08-2026) — this repo is the marketing site. Never add a
+  `/docs` route or a `content/docs` tree back; link out instead.
+- New marketing pages that stand in for future content get a short "coming soon"
+  line, never invented copy.
 - Marketing copy should come from the user / the existing site, not be invented.
 
 ## Design system (non-negotiable)
@@ -174,9 +188,12 @@ editing source; `system-design.md` referenced by them lives there too.)
 
 ## Conventions
 
-- Central registries / content loaders: `lib/platform.ts`, `lib/products.ts`,
-  `lib/source.ts`, `lib/blog.ts`, `lib/integrations.ts`, `lib/projects.ts`.
-  Content lives behind these modules so the source (JSON/MDX) can be swapped.
-- Docs versions: real folders under `content/docs/<product>/<version>/`; `latest`
-  is a runtime redirect. Each version needs an `index.mdx` + `meta.json`.
+- Central registries / content loaders: `lib/platform.ts`, `lib/solutions.ts`,
+  `lib/marketing-products.ts`, `lib/blog.ts`, `lib/integrations.ts`. Content
+  lives behind these modules so the source (JSON/MDX) can be swapped.
+  (`lib/products.ts`, `lib/source.ts`, `lib/projects.ts` and `lib/layout.shared.tsx`
+  were deleted with the docs / `/opensource` cut on 31-08-2026.)
+- **Off-site destinations:** `https://docs.invana.io` (docs) and
+  `https://github.com/invana` (code). `/docs/*`, `/opensource` and
+  `/contributing` are redirects in `next.config.mjs`, not pages.
 - **Never commit unless the user explicitly asks.**

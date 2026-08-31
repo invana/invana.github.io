@@ -2,7 +2,6 @@ import "./globals.css";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { RootProvider } from "fumadocs-ui/provider/next";
-import ScopedSearchDialog from "@/components/docs/search-dialog";
 
 // Site-wide defaults. Copy is the decided positioning (D9) — the previous
 // default was the pre-D9 five-layer pitch and led with "simulate", which is a
@@ -35,12 +34,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        {/* RootProvider supplies theme (.dark class via next-themes) and search
-            context app-wide. It renders no visible chrome, so marketing routes
-            stay free of Fumadocs' theme components. */}
-        <RootProvider search={{ SearchDialog: ScopedSearchDialog }}>
-          {children}
-        </RootProvider>
+        {/* RootProvider supplies theme (.dark class via next-themes) app-wide.
+            It renders no visible chrome, so marketing routes stay free of
+            Fumadocs' theme components. Search is disabled: it indexed the docs,
+            and docs now live at docs.invana.io (31-08-2026). */}
+        <RootProvider search={{ enabled: false }}>{children}</RootProvider>
       </body>
     </html>
   );

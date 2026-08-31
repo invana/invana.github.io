@@ -198,9 +198,14 @@ export default function Home() {
                   <BookOpen className="mt-0.5 size-4 shrink-0 text-primary" />
                   <span>
                     Follow the{" "}
-                    <Link href="/docs/invana/latest/getting-started" className="font-medium text-primary">
+                    <a
+                      href="https://docs.invana.io"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-primary"
+                    >
                       getting-started guide
-                    </Link>{" "}
+                    </a>{" "}
                     — bind a database, draft your first model, ask your first
                     question.
                   </span>
@@ -253,9 +258,14 @@ export default function Home() {
                   <span>
                     Start with a connector: the graph-database adapters are the
                     best-scoped first contribution —{" "}
-                    <Link href="/opensource" className="font-medium text-primary">
+                    <a
+                      href="https://github.com/invana"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-primary"
+                    >
                       see the repos
-                    </Link>
+                    </a>
                     .
                   </span>
                 </li>

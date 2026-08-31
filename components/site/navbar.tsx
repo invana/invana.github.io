@@ -3,7 +3,6 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { useSearchContext } from "fumadocs-ui/contexts/search";
 import {
   Button,
   DropdownMenu,
@@ -26,11 +25,9 @@ import {
   Sun,
   ChevronDown,
   Github,
-  Search,
   Menu,
   type LucideIcon,
 } from "lucide-react";
-import { listProducts } from "@/lib/products";
 import { products6 } from "@/lib/platform";
 import { solutions } from "@/lib/solutions";
 
@@ -55,56 +52,29 @@ interface NavGroup {
   entries: NavEntry[];
 }
 
-const resourceGroups: NavGroup[] = [
-  {
-    label: "Documentation",
-    entries: [
-      ...listProducts().map((p) => ({
-        href: `/docs/${p.id}/latest`,
-        title: `${p.name} docs`,
-        desc: p.description,
-      })),
-      {
-        href: "/docs/invana/latest/extending",
-        title: "Extending Invana",
-        desc: "Add database connectors and new capabilities.",
-      },
-      {
-        href: "/docs/canvas/latest/extending",
-        title: "Extending Canvas",
-        desc: "Custom layouts, layers, and behaviours.",
-      },
-    ],
-  },
-  {
-    label: "Build",
-    entries: [
-      {
-        href: "/integrations",
-        title: "Integrations",
-        desc: "Invana connects to what you already run.",
-      },
-      {
-        href: "/opensource",
-        title: "Open source",
-        desc: "Explore our open-source repositories.",
-      },
-      {
-        href: "/contributing",
-        title: "Contributing",
-        desc: "How to contribute to Invana.",
-      },
-    ],
-  },
-];
+/** Off-site destinations. Documentation left this site on 31-08-2026 (founder
+ * directive): invana.github.io is the marketing site, docs.invana.io is the
+ * documentation site, GitHub is the code. Nothing here is a route — these are
+ * outbound links, and `next/link` renders absolute hrefs as plain anchors. */
+const DOCS_URL = "https://docs.invana.io";
+const GITHUB_URL = "https://github.com/invana";
+
+/* The "Resources" menu was removed on 31-08-2026 (founder directive). Its three
+   entries did not need a menu of their own: Integrations belongs with the
+   Products and Developers menus, and Blog + Changelog are already top-level. */
 
 const developerGroups: NavGroup[] = [
   {
     entries: [
       {
-        href: "/docs",
-        title: "Docs",
-        desc: "Guides and documentation for every product.",
+        href: DOCS_URL,
+        title: "Docs ↗",
+        desc: "Install, model, query — the documentation site.",
+      },
+      {
+        href: "/integrations",
+        title: "Integrations",
+        desc: "Invana connects to what you already run.",
       },
       {
         href: "/products#products",
@@ -117,9 +87,9 @@ const developerGroups: NavGroup[] = [
         desc: "The nine things you can do with one governed model.",
       },
       {
-        href: "/contributing",
-        title: "Contributing",
-        desc: "How to contribute to Invana.",
+        href: GITHUB_URL,
+        title: "GitHub ↗",
+        desc: "Read the code, open an issue, send a patch.",
       },
     ],
   },
@@ -149,7 +119,8 @@ const productsExplore: NavEntry[] = [
   { href: "/products", title: "The full feature map" },
   { href: "/solutions", title: "Solutions — what you can do" },
   { href: "/integrations", title: "Integrations" },
-  { href: "/opensource", title: "Open source" },
+  { href: DOCS_URL, title: "Docs ↗" },
+  { href: GITHUB_URL, title: "Read the code on GitHub ↗" },
   { href: "/changelog", title: "Changelog" },
 ];
 
@@ -379,20 +350,9 @@ function SolutionsDropdown() {
   );
 }
 
-function SearchButton() {
-  const { enabled, setOpenSearch } = useSearchContext();
-  if (!enabled) return null;
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label="Search"
-      onClick={() => setOpenSearch(true)}
-    >
-      <Search className="size-4" />
-    </Button>
-  );
-}
+/* The search button lived here until 31-08-2026. It opened Orama search over
+   the docs index; docs now live at docs.invana.io, so the marketing site has
+   nothing to search and the button is gone rather than empty. */
 
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -584,10 +544,6 @@ function MobileNav() {
               <MobileGroups groups={developerGroups} onNavigate={close} />
             </MobileSection>
 
-            <MobileSection value="resources" label="Resources">
-              <MobileGroups groups={resourceGroups} onNavigate={close} />
-            </MobileSection>
-
             <MobileSection value="company" label="Company">
               <MobileGroups groups={companyGroups} onNavigate={close} />
             </MobileSection>
@@ -598,6 +554,7 @@ function MobileNav() {
               { href: "/pricing", title: "Pricing" },
               { href: "/blog", title: "Blog" },
               { href: "/changelog", title: "Changelog" },
+              { href: DOCS_URL, title: "Docs ↗" },
             ].map((e) => (
               <MobileLink
                 key={e.href}
@@ -639,7 +596,6 @@ export function SiteNavbar({
             <ProductsDropdown brands={integrationBrands} />
             <SolutionsDropdown />
             <NavDropdown label="Developers" groups={developerGroups} />
-            <NavDropdown label="Resources" groups={resourceGroups} />
             <NavDropdown label="Company" groups={companyGroups} />
             <Button variant="ghost" size="sm" asChild>
               <Link href="/pricing">Pricing</Link>
@@ -654,7 +610,9 @@ export function SiteNavbar({
           <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
             <Link href="/changelog">Changelog</Link>
           </Button>
-          <SearchButton />
+          <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
+            <a href={DOCS_URL}>Docs</a>
+          </Button>
           <Button variant="ghost" size="icon" asChild aria-label="GitHub">
             <a href="https://github.com/invana" target="_blank" rel="noreferrer">
               <Github className="size-4" />

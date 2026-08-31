@@ -53,7 +53,9 @@ export default function PricingPage() {
             ))}
           </ul>
           <Button asChild size="lg" className="mt-8">
-            <Link href="/opensource">Get the code →</Link>
+            <a href="https://github.com/invana" target="_blank" rel="noreferrer">
+              Get the code →
+            </a>
           </Button>
         </div>
 

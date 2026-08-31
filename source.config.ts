@@ -5,11 +5,9 @@ import {
 } from "fumadocs-mdx/config";
 import { z } from "zod";
 
-// Docs live at content/docs/<product>/<version>/... — product/version scoping is
-// handled in lib/source.ts + the docs routes.
-export const docs = defineDocs({
-  dir: "content/docs",
-});
+// Documentation is NOT part of this site (founder directive, 31-08-2026): it
+// lives at docs.invana.io. invana.github.io is the marketing site, and the blog
+// is the only MDX collection left here.
 
 // Blog — MDX with extended frontmatter. Rendered with plain Next + design-kit
 // (no Fumadocs chrome); see lib/blog.ts and app/(marketing)/blog.

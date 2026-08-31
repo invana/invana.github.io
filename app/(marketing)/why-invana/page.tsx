@@ -253,13 +253,15 @@ export default function WhyInvanaPage() {
               <Link href="/products">The full feature map</Link>
             </Button>
           </div>
-          <Link
-            href="/opensource"
+          <a
+            href="https://github.com/invana"
+            target="_blank"
+            rel="noreferrer"
             className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary"
           >
             Read the code
             <ArrowRight className="size-4" />
-          </Link>
+          </a>
         </div>
       </Band>
     </div>

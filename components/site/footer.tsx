@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { listProducts } from "@/lib/products";
+
+/** Off-site: documentation moved to docs.invana.io on 31-08-2026 and the code
+ * has always lived on GitHub. Neither is a route on this site. */
+const DOCS_URL = "https://docs.invana.io";
+const GITHUB_URL = "https://github.com/invana";
 
 export function SiteFooter() {
   return (
@@ -11,32 +15,22 @@ export function SiteFooter() {
             Build systems that learn.
           </p>
         </div>
-        <FooterCol title="Docs">
-          {listProducts().map((p) => (
-            <FooterLink key={p.id} href={`/docs/${p.id}/latest`}>
-              {p.name}
-            </FooterLink>
-          ))}
-        </FooterCol>
         <FooterCol title="Product">
           <FooterLink href="/products">Products</FooterLink>
           <FooterLink href="/solutions">Solutions</FooterLink>
           <FooterLink href="/why-invana">How we compare</FooterLink>
           <FooterLink href="/integrations">Integrations</FooterLink>
-          <FooterLink href="/products">Products</FooterLink>
         </FooterCol>
         <FooterCol title="Explore">
-          <FooterLink href="/docs">Docs</FooterLink>
+          <FooterLink href={DOCS_URL}>Docs ↗</FooterLink>
+          <FooterLink href={GITHUB_URL}>GitHub ↗</FooterLink>
           <FooterLink href="/blog">Blog</FooterLink>
           <FooterLink href="/changelog">Changelog</FooterLink>
-          <FooterLink href="/contributing">Contributing</FooterLink>
         </FooterCol>
         <FooterCol title="Company">
           <FooterLink href="/about">About</FooterLink>
           <FooterLink href="/pricing">Pricing</FooterLink>
-          <FooterLink href="/opensource">Open source</FooterLink>
           <FooterLink href="/contact">Contact</FooterLink>
-          <FooterLink href="https://github.com/invana">GitHub</FooterLink>
         </FooterCol>
       </div>
       <div className="border-t border-border py-4 text-center text-xs text-muted-foreground">
