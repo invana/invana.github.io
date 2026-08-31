@@ -105,11 +105,11 @@ export default function Home() {
       <Band id="why-model">
         <SectionHead
           eyebrow="Why model anything"
-          title="Your most valuable data is relationships nobody can query"
+          title="Connect your data. Name the things in it and how they relate."
         >
-          Who owns what. What depends on what. What moved where. It sits in a
-          database almost nobody can query, and in people&rsquo;s heads — so
-          every analyst, dashboard and AI tool has to rediscover it.
+          Who owns what. What depends on what. What moved where. That knowledge
+          sits in a database almost nobody can query, and in people&rsquo;s
+          heads — so every analyst, dashboard and AI tool has to rediscover it.
         </SectionHead>
 
         {/* The picture the section argues for: sources in, one board, consumers
