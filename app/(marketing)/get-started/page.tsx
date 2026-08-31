@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight,
   BookOpen,
   Bot,
   Database,
@@ -15,7 +14,6 @@ import { Button } from "@/components/dk";
 import { Band, SectionHead } from "@/components/marketing/section";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { StatusChip } from "@/components/marketing/status-chip";
-import { howItWorks } from "@/lib/platform";
 
 export const metadata: Metadata = {
   title: "Get started",
@@ -31,13 +29,12 @@ const installSteps = [
     icon: Database,
     body: (
       <>
-        Point Invana at the graph database you already run — Neo4j and Cypher
-        today, the rest of the engines on the{" "}
+        Point it at the graph database you already run — Neo4j today, the rest
+        of the engines on the{" "}
         <Link href="/integrations" className="font-medium text-primary">
           connector SPI
         </Link>
-        . Your data stays where it is; nothing is copied and nothing is hosted
-        by us.
+        . Your data never moves.
       </>
     ),
   },
@@ -45,9 +42,8 @@ const installSteps = [
     icon: PenLine,
     body: (
       <>
-        Invana reads that database and drafts the model for you — what a
-        customer is, what an account is, how they relate. You correct it and
-        publish. You never start from a blank page.
+        Invana drafts the model from that database. You correct it and publish
+        — never a blank page.
       </>
     ),
   },
@@ -55,22 +51,14 @@ const installSteps = [
     icon: Search,
     body: (
       <>
-        Ask in plain English and watch the answer land on the canvas — the query
-        is shown before it runs, the records travel with the answer, and a
-        question your model can&apos;t answer comes back unanswered rather than
-        invented.
+        Ask in plain English. The query is shown before it runs, and what your
+        model can&apos;t answer comes back unanswered.
       </>
     ),
   },
   {
     icon: Bot,
-    body: (
-      <>
-        Serve the same model to the AI agents you already run, as bounded
-        context over MCP — scoped, revocable, and never able to know more than
-        the person the agent acts for.
-      </>
-    ),
+    body: <>Serve the same model to your agents over MCP — scoped, revocable.</>,
     status: "building" as const,
   },
 ];
@@ -83,8 +71,8 @@ const pilotPoints = [
     icon: Handshake,
     body: (
       <>
-        Preview access to what is in build, and direct influence over roadmap
-        sequencing — what you need next moves up.
+        Preview access to what is in build, and a say in what moves up the
+        roadmap.
       </>
     ),
   },
@@ -92,28 +80,18 @@ const pilotPoints = [
     icon: PenLine,
     body: (
       <>
-        We model your first domain with you. The hard part of a knowledge graph
-        is deciding what things mean; you don&apos;t do that alone.
+        We model your first domain with you. Deciding what things mean is the
+        hard part; you don&apos;t do it alone.
       </>
     ),
   },
   {
     icon: Bot,
-    body: (
-      <>
-        We wire your agents to it — grounded on the governed model, with every
-        answer citing its records and every action landing in one log.
-      </>
-    ),
+    body: <>We wire your agents to it, grounded on the governed model.</>,
   },
   {
     icon: MessageSquare,
-    body: (
-      <>
-        In exchange we ask for honest feedback and a reference. That is the
-        whole deal.
-      </>
-    ),
+    body: <>In exchange: honest feedback and a reference. That is the deal.</>,
   },
 ];
 
@@ -139,9 +117,7 @@ export default function GetStartedPage() {
             <span className="text-primary">with us.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            Everything is Apache 2.0 and self-hosted, on the graph database you
-            already run. Clone it and model your world this afternoon — or run a
-            pilot with us and we&apos;ll do the modelling together.
+            Apache 2.0, self-hosted, on the graph database you already run.
           </p>
         </div>
       </section>
@@ -151,9 +127,8 @@ export default function GetStartedPage() {
       {/* ---------------------------------------------------------------- */}
       <Band id="paths">
         <SectionHead eyebrow="Two ways in" title="Pick the one that fits today">
-          Both end in the same place: one governed model your people explore and
-          your agents use as context. Neither is hosted by us — there is no
-          hosted version, and there never will be.
+          Both end in the same place: one governed model your people explore
+          and your agents use as context.
         </SectionHead>
 
         <div className="mt-10">
@@ -209,8 +184,7 @@ export default function GetStartedPage() {
               </div>
 
               <p className="mt-auto border-t border-border pt-4 font-mono text-xs text-muted-foreground">
-                Our public bar for launch: a stranger installs, connects a
-                database, and gets a grounded answer in under ten minutes.
+                Install to a grounded answer in under ten minutes.
               </p>
             </div>
 
@@ -246,42 +220,10 @@ export default function GetStartedPage() {
               </div>
 
               <p className="mt-auto border-t border-border pt-4 font-mono text-xs text-muted-foreground">
-                A pilot still runs on your infrastructure. Self-hosted is the
-                product decision, not a deployment option.
+                A pilot still runs on your infrastructure. There is no hosted
+                version.
               </p>
             </div>
-          </FlushGrid>
-        </div>
-      </Band>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* The path itself — same five steps either way                     */}
-      {/* ---------------------------------------------------------------- */}
-      <Band id="steps">
-        <SectionHead
-          eyebrow="What you are walking into"
-          title="The same five steps, whichever way you start"
-        >
-          Each one carries where it actually stands. Nothing on this site is
-          claimed as shipped before it is.
-        </SectionHead>
-
-        <div className="mt-10">
-          <FlushGrid columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
-            {howItWorks.map((s) => (
-              <div
-                key={s.n}
-                className="relative flex flex-col bg-background p-6"
-              >
-                <CellCorners />
-                <p className="font-mono text-xs text-primary">{s.n}</p>
-                <p className="pt-2 font-semibold">{s.title}</p>
-                <p className="pt-2 text-sm text-muted-foreground">
-                  {s.example}
-                </p>
-                <StatusChip status={s.status} className="mt-4 self-start" />
-              </div>
-            ))}
           </FlushGrid>
         </div>
       </Band>
@@ -292,31 +234,24 @@ export default function GetStartedPage() {
       <Band id="cta">
         <div className="border-l-2 border-primary bg-card px-6 py-8 lg:px-10 lg:py-10">
           <h2 className="max-w-3xl text-balance text-2xl font-medium tracking-tight sm:text-3xl">
-            Still deciding? Clone it first — the code is the honest version of
-            every claim on this site.
+            Still deciding? Clone it — the code is the honest version of every
+            claim on this site.
           </h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">
-            If it does what you need, you owe us nothing. If you want the domain
-            modelled properly and your agents grounded on it, that is the
-            conversation a pilot is for.
-          </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full">
-              <Link href="/contact">Start a pilot with us</Link>
+              <a
+                href="https://github.com/invana/invana"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Github className="size-4" />
+                Read the code ↗
+              </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full">
               <Link href="/products">The full feature map</Link>
             </Button>
           </div>
-          <a
-            href="https://github.com/invana"
-            target="_blank"
-            rel="noreferrer"
-            className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary"
-          >
-            Read the code
-            <ArrowRight className="size-4" />
-          </a>
         </div>
       </Band>
     </div>
