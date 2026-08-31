@@ -612,7 +612,12 @@ export function SiteNavbar({
             Docs in the Developers menu and the Products Explore rail,
             Changelog in that same rail and the footer. The header's right edge
             is for the action, not for outbound reading. */}
-        <div className="flex items-center gap-1">
+        {/* gap-4, not the left rail's gap-1: the left items are ghost buttons
+            carrying px-3 of their own, so their labels read ~30px apart. The
+            icon buttons here have far less internal padding, and at gap-1 the
+            right edge read visibly tighter than the left (founder, 31-08-2026).
+            gap-4 lands icon-to-icon at ~28px — the same rhythm. */}
+        <div className="flex items-center gap-4">
           <Button size="sm" asChild className="hidden md:inline-flex">
             <Link href="/get-started">Get started</Link>
           </Button>
