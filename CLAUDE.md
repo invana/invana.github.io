@@ -48,13 +48,25 @@ editor") is the subhead and the SEO title, never the heading. No solution is
 called a "layer".
 
 **Header structure (founder directive, 31-08-2026):** four menus — **Products ·
-Solutions · Developers · Company** — plus Pricing, Blog, Changelog, `Docs ↗`, the
-GitHub icon and the theme toggle. **"Resources" was removed**; **Integrations
+Solutions · Developers · Company** — plus Pricing, Blog, `Changelog ↗`, `Docs ↗`,
+the GitHub icon and the theme toggle. **"Resources" was removed**; **Integrations
 hangs off Products (logo strip + Explore rail) and Developers**. There is no
 search box. The mobile sheet mirrors the same destinations in the same order —
 they share `developerGroups` / `companyGroups` / the Explore rails so the two
 surfaces cannot drift. The company-repo home for this is
 `../company/mvp/08-2026.2/sitemap.md` → "Header navigation".
+
+**Developers menu (founder directive, 31-08-2026):** three entries only —
+`Docs ↗` · Integrations · **Open source projects ↗** (→ `github.com/invana`).
+Products and Solutions were removed: they are their own header menus, and a
+developer opening "Developers" is not looking for the marketing shelf. The
+GitHub entry is named for what a visitor is looking for — our open source
+projects — not for the site it happens to be hosted on.
+
+**The changelog is not a page (founder directive, 31-08-2026):** it is written
+where the changes are made — `CHANGELOG.md` in `invana/invana` — and every
+surface links out to it (`/changelog` 308-redirects there). A changelog kept in
+marketing HTML goes stale against the code; one kept next to the code cannot.
 
 - **Internal vocabulary never ships.** Go-to-market and planning language — how
   something sells, who the buyer is, reach or segment labels ("sells

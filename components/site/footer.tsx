@@ -1,9 +1,11 @@
 import Link from "next/link";
 
-/** Off-site: documentation moved to docs.invana.io on 31-08-2026 and the code
- * has always lived on GitHub. Neither is a route on this site. */
+/** Off-site: documentation moved to docs.invana.io on 31-08-2026, the changelog
+ * moved into the repo the same day, and the code has always lived on GitHub.
+ * None of these is a route on this site. */
 const DOCS_URL = "https://docs.invana.io";
 const GITHUB_URL = "https://github.com/invana";
+const CHANGELOG_URL = "https://github.com/invana/invana/blob/main/CHANGELOG.md";
 
 export function SiteFooter() {
   return (
@@ -25,7 +27,7 @@ export function SiteFooter() {
           <FooterLink href={DOCS_URL}>Docs ↗</FooterLink>
           <FooterLink href={GITHUB_URL}>GitHub ↗</FooterLink>
           <FooterLink href="/blog">Blog</FooterLink>
-          <FooterLink href="/changelog">Changelog</FooterLink>
+          <FooterLink href={CHANGELOG_URL}>Changelog ↗</FooterLink>
         </FooterCol>
         <FooterCol title="Company">
           <FooterLink href="/about">About</FooterLink>

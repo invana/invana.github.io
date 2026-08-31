@@ -5,8 +5,9 @@ const BASE = "https://invana.io";
 
 /**
  * Data-driven sitemap for the marketing site. Documentation is not part of this
- * site (31-08-2026) — it lives at docs.invana.io and ships its own sitemap. As
- * blog / integrations / use-cases gain content, add their loaders here.
+ * site (31-08-2026) — it lives at docs.invana.io and ships its own sitemap, and
+ * the changelog lives in the repo. As blog / integrations / use-cases gain
+ * content, add their loaders here.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -16,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/why-invana",
     "/integrations",
     "/blog",
-    "/changelog",
     "/pricing",
     "/about",
     "/contact",

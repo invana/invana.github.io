@@ -58,6 +58,10 @@ interface NavGroup {
  * outbound links, and `next/link` renders absolute hrefs as plain anchors. */
 const DOCS_URL = "https://docs.invana.io";
 const GITHUB_URL = "https://github.com/invana";
+/** The changelog left this site on 31-08-2026 (founder directive): it is
+ * written where the changes are made — in the repo — and read from there, so it
+ * cannot go stale relative to the code. */
+const CHANGELOG_URL = "https://github.com/invana/invana/blob/main/CHANGELOG.md";
 
 /* The "Resources" menu was removed on 31-08-2026 (founder directive). Its three
    entries did not need a menu of their own: Integrations belongs with the
@@ -77,19 +81,9 @@ const developerGroups: NavGroup[] = [
         desc: "Invana connects to what you already run.",
       },
       {
-        href: "/products#products",
-        title: "Products",
-        desc: "The six products — what each does, and what it deliberately isn't.",
-      },
-      {
-        href: "/solutions",
-        title: "Solutions",
-        desc: "The nine things you can do with one governed model.",
-      },
-      {
         href: GITHUB_URL,
-        title: "GitHub ↗",
-        desc: "Read the code, open an issue, send a patch.",
+        title: "Open source projects ↗",
+        desc: "Every repo we build in the open — read the code, open an issue, send a patch.",
       },
     ],
   },
@@ -120,8 +114,8 @@ const productsExplore: NavEntry[] = [
   { href: "/solutions", title: "Solutions — what you can do" },
   { href: "/integrations", title: "Integrations" },
   { href: DOCS_URL, title: "Docs ↗" },
-  { href: GITHUB_URL, title: "Read the code on GitHub ↗" },
-  { href: "/changelog", title: "Changelog" },
+  { href: GITHUB_URL, title: "Open source projects ↗" },
+  { href: CHANGELOG_URL, title: "Changelog ↗" },
 ];
 
 const solutionsExplore: NavEntry[] = [
@@ -553,7 +547,7 @@ function MobileNav() {
             {[
               { href: "/pricing", title: "Pricing" },
               { href: "/blog", title: "Blog" },
-              { href: "/changelog", title: "Changelog" },
+              { href: CHANGELOG_URL, title: "Changelog ↗" },
               { href: DOCS_URL, title: "Docs ↗" },
             ].map((e) => (
               <MobileLink
@@ -608,7 +602,9 @@ export function SiteNavbar({
 
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
-            <Link href="/changelog">Changelog</Link>
+            <a href={CHANGELOG_URL} target="_blank" rel="noreferrer">
+              Changelog
+            </a>
           </Button>
           <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
             <a href={DOCS_URL}>Docs</a>
