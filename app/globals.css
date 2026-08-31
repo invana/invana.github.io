@@ -26,6 +26,30 @@
   --color-warning-foreground: hsl(0 0% 100%);
 }
 
+/* ---------------------------------------------------------------------------
+ * Layout scale — pinned in px, deliberately decoupled from the type root.
+ *
+ * Tailwind emits `max-w-6xl` as `var(--container-6xl)` and `p-4`/`gap-6` as
+ * multiples of `--spacing`, both rem by default — so every change to
+ * `html { font-size }` used to drag the page width and the whole spacing
+ * rhythm with it. Pinning them in px means the root now moves TEXT ONLY.
+ * Values are the previous 17px-root renderings, so the layout is unchanged.
+ * Only the eight container sizes the site actually uses are listed.
+ * ------------------------------------------------------------------------- */
+@theme {
+  --spacing: 4px; /* was 0.25rem; 4px keeps the old text-to-spacing ratio
+                     against the smaller type, without moving widths */
+
+  --container-sm: 408px; /* 24rem */
+  --container-md: 476px; /* 28rem */
+  --container-xl: 612px; /* 36rem */
+  --container-2xl: 714px; /* 42rem */
+  --container-3xl: 816px; /* 48rem */
+  --container-4xl: 952px; /* 56rem */
+  --container-5xl: 1088px; /* 64rem */
+  --container-6xl: 1224px; /* 72rem */
+}
+
 
 
 /* ---------------------------------------------------------------------------
@@ -97,10 +121,13 @@
   --color-fd-muted-foreground: var(--color-muted-foreground);
 }
 
-/* The design kit ships a dense 13px base; use a comfortable, roomy base for a
-   marketing + docs site (also scales rem-based spacing up). */
+/* The type root, and nothing else — the layout scale above is pinned in px, so
+   this moves text only. `100%` = the reader's own browser font-size setting
+   (16px unless they changed it); a px value here would silently override an
+   accessibility preference. The design kit's dense 13px base is for app
+   chrome; a marketing site reads at the browser default. */
 html {
-  font-size: 17px;
+  font-size: 100%;
 }
 /* Docs chrome stays a touch denser than the marketing pages. */
 #nd-sidebar,
@@ -119,30 +146,33 @@ html {
  * text-lg / leading per paragraph; the scale does it automatically.
  * ------------------------------------------------------------------------- */
 .marketing {
-  font-size: 1.05rem; /* base for unsized text */
+  font-size: 1.03rem; /* base for unsized text — 16.5px at a 16px root */
   line-height: 1.7;
 
-  --text-xs: 0.8rem;
+  /* Body sits at a reading size (16.5px); chrome — chips, cards, footer — at
+     13.6px. Headings are trimmed harder than body: the previous scale topped
+     out at 54px, which oversized the hero relative to the copy under it. */
+  --text-xs: 0.78rem;
   --text-xs--line-height: 1.5;
-  --text-sm: 0.9rem;
+  --text-sm: 0.85rem;
   --text-sm--line-height: 1.55;
-  --text-base: 1.05rem;
+  --text-base: 1.03rem;
   --text-base--line-height: 1.7;
-  --text-lg: 1.2rem;
+  --text-lg: 1.15rem;
   --text-lg--line-height: 1.6;
-  --text-xl: 1.4rem;
+  --text-xl: 1.3rem;
   --text-xl--line-height: 1.5;
-  --text-2xl: 1.65rem;
+  --text-2xl: 1.55rem;
   --text-2xl--line-height: 1.35;
-  --text-3xl: 2.05rem;
+  --text-3xl: 1.9rem;
   --text-3xl--line-height: 1.25;
-  --text-4xl: 2.55rem;
+  --text-4xl: 2.4rem;
   --text-4xl--line-height: 1.15;
-  --text-5xl: 3.2rem;
+  --text-5xl: 3rem;
   --text-5xl--line-height: 1.08;
-  --text-6xl: 3.9rem;
+  --text-6xl: 3.6rem;
   --text-6xl--line-height: 1.03;
-  --text-7xl: 4.6rem;
+  --text-7xl: 4.3rem;
   --text-7xl--line-height: 1;
 }
 
