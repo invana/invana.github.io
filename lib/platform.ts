@@ -11,12 +11,13 @@
  * Reversibility) that predates D9 — Simulation, Learning and Reversibility are
  * roadmap capabilities of the Decisions layer, not peer layers.
  *
- * Simulation is split in two (founder call, 28-08-2026). Scenario simulation —
- * branch, propagate, compare strategies — is the v2 ambition and is marked as
- * such; it is deliberately NOT a product in lib/marketing-products.ts. Impact
- * analysis — "what breaks if this fails" — is the half that works today, because
- * a blast-radius question is a multi-hop traversal the grounded asking path
- * already answers.
+ * Scenario simulation is OUT (founder directive, 31-08-2026: "remove
+ * simulation, we only want to do impact analysis but not simulation yet").
+ * Branch / propagate / compare is not a capability, not a product and not a
+ * roadmap entry — it does not appear on any surface until it is decided again.
+ * Impact analysis — "what breaks if this fails" — stays and ships, because a
+ * blast-radius question is a multi-hop traversal the grounded asking path
+ * already answers. See company/mvp/08-2026.2/products.md §2.
  */
 
 /* -------------------------------------------------------------------------- */
@@ -86,7 +87,7 @@ export const layers: Layer[] = [
     code: "L4",
     name: "Decisions",
     short: "The record, and the control",
-    body: "Every ask and answer recorded with its rationale, generated query, records and timings. Read-only enforced in code. Approval gates on anything that writes. Later: simulation, learning, reversibility.",
+    body: "Every ask and answer recorded with its rationale, generated query, records and timings. Read-only enforced in code. Approval gates on anything that writes. Later: governed recall, learning, reversibility.",
     othersStop:
       "Observability platforms log traces for developers. Governance startups record events. Recording is not gating — we account, and we hold the action until a human says yes.",
   },
@@ -153,7 +154,6 @@ export const capabilities: Capability[] = [
   { group: "L4", name: "Visual trace replay", body: "The path a decision took, as a diagram you can hand to a reviewer.", status: "planned", when: "v1.1" },
   { group: "L4", name: "Compliance exports", body: "Regulator-shaped extracts of the decision ledger.", status: "planned", when: "v1.2" },
   { group: "L4", name: "Impact analysis", body: "Ask what breaks. Walk the dependency graph from any node, get the blast radius back, and keep the traversal path as the evidence for it.", status: "shipping" },
-  { group: "L4", name: "Scenario simulation", body: "Branch a scenario, propagate impact across the graph, and compare strategies before committing. The long-term ambition, not a near-term product.", status: "planned", when: "v2" },
   { group: "L4", name: "Learning", body: "Reinforced learnings from outcomes — every decision improves the next one.", status: "planned", when: "v2" },
   { group: "L4", name: "Reversibility", body: "Snapshot and undo any automated action. A decision made stays a decision you can take back.", status: "planned", when: "v2" },
 

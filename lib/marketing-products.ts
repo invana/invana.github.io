@@ -97,7 +97,7 @@ export const marketingProducts: MarketingProduct[] = [
     capabilities: [
       {
         title: "Interactive graph UI",
-        body: "Explore, visualize, and manipulate your graph and simulations in real time.",
+        body: "Explore, visualize, and manipulate your graph in real time.",
       },
       {
         title: "Graph analysis",

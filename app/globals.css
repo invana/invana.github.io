@@ -262,3 +262,29 @@ html {
   color: var(--ont);
   background: color-mix(in srgb, var(--ont) 13%, transparent);
 }
+
+/* ---------------------------------------------------------------------------
+ * Sources → board → consumers diagram (`components/marketing/connect-serve`).
+ * One hairline bézier per node, each landing on a single port on the chip.
+ * Only the travelling bead needs CSS; everything else is plain SVG attributes.
+ * ------------------------------------------------------------------------- */
+.dgm-wire {
+  stroke-dasharray: 3 11;
+  animation: dgm-march 1.4s linear infinite;
+}
+.dgm-wire-1 { animation-delay: -0.23s; }
+.dgm-wire-2 { animation-delay: -0.47s; }
+.dgm-wire-3 { animation-delay: -0.7s; }
+.dgm-wire-4 { animation-delay: -0.93s; }
+.dgm-wire-5 { animation-delay: -1.17s; }
+@keyframes dgm-march {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dgm-wire {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}

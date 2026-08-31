@@ -5,6 +5,7 @@ import { Button } from "@/components/dk";
 import { PoweredBy } from "@/components/marketing/powered-by";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { GroundedAsk } from "@/components/marketing/grounded-ask";
+import { ConnectServe } from "@/components/marketing/connect-serve";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { Band, SectionHead } from "@/components/marketing/section";
 import { hero, howItWorks } from "@/lib/platform";
@@ -104,14 +105,20 @@ export default function Home() {
       <Band id="why-model">
         <SectionHead
           eyebrow="Why model anything"
-          title="Your most valuable data is relationships — and it's locked away"
+          title="Your most valuable data is relationships nobody can query"
         >
-          Who owns what. What depends on what. What moved where. That knowledge
-          sits in a database almost nobody can query, described nowhere except
-          in people&rsquo;s heads — so every new analyst, dashboard and AI tool
-          has to rediscover it.
+          Who owns what. What depends on what. What moved where. It sits in a
+          database almost nobody can query, and in people&rsquo;s heads — so
+          every analyst, dashboard and AI tool has to rediscover it.
         </SectionHead>
-        <div className="mt-10 grid gap-8 lg:grid-cols-2">
+
+        {/* The picture the section argues for: sources in, one board, consumers
+            out. Drafted and signed off in the company repo, 31-08-2026. */}
+        <div className="mt-10">
+          <ConnectServe />
+        </div>
+
+        <div className="mt-12 grid gap-8 lg:grid-cols-2">
           <p className="text-muted-foreground">
             An <span className="text-foreground font-medium">ontology</span> is
             just that knowledge written down once: what a customer is, what an

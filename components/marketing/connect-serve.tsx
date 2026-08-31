@@ -1,0 +1,273 @@
+import type { ReactNode } from "react";
+
+/**
+ * Sources → the board → consumers, in one picture (company repo,
+ * `.background/diagram-drafts/invana-in-one-picture.html`, 31-08-2026).
+ *
+ * Three columns: what you connect, Invana drawn as a single board, and who
+ * uses it. Every source and every consumer owns one hairline bézier, and all
+ * of them land on a single port on each side of the chip — the M1-die reading
+ * the founder asked for: one integrated thing, not a suite of tools.
+ *
+ * Honesty rules this component holds (website CLAUDE.md):
+ * - **Simulate is not drawn.** Scenario simulation was removed from the plan
+ *   outright (founder directive, 31-08-2026) — not deferred, absent.
+ * - Build state is carried by the caption in words, not by a marker on each
+ *   block. A per-block dot was tried and removed (founder, 31-08-2026: "why is
+ *   green dots in few nodes?") — an encoding a reader has to ask about is
+ *   worse on a homepage than the sentence it replaced.
+ * - Source rows are categories, not claimed connectors — `products.md` §2
+ *   "Source connectors" (🔜) lists exactly these six.
+ *
+ * Square corners and hairline strokes on purpose: the site's whole visual
+ * language is `border border-border bg-card`, and a rounded diagram inside it
+ * reads as a foreign object.
+ */
+
+type Glyph = "db" | "layers" | "file" | "app" | "seal" | "api";
+
+const SOURCES: { label: string; sub: string; glyph: Glyph }[] = [
+  { label: "Databases", sub: "Neo4j · Postgres · MongoDB", glyph: "db" },
+  { label: "Warehouses & lakes", sub: "Snowflake · BigQuery · S3", glyph: "layers" },
+  { label: "Files & documents", sub: "CSV · PDF · Drive", glyph: "file" },
+  { label: "Business apps", sub: "Gmail · Jira · Slack · Bitbucket", glyph: "app" },
+  { label: "Datasets & standards", sub: "FIBO · SNOMED · ISO 27001", glyph: "seal" },
+  { label: "Anything with an API", sub: "your own systems", glyph: "api" },
+];
+
+const CONSUMERS: { label: string }[] = [
+  { label: "Humans" },
+  { label: "AI agents" },
+  { label: "MCP clients" },
+  { label: "Your own apps" },
+];
+
+/* Geometry — one place, so nothing drifts. */
+const SRC_TOP = 74;
+const SRC_STEP = 62;
+const SRC_H = 52;
+const CON_TOP = 74;
+const CON_STEP = 94;
+const CON_H = 80;
+const PORT_L = { x: 368, y: 261 };
+const PORT_R = { x: 752, y: 261 };
+const TAP_L = 262; // where an edge leaves a source chip
+const TAP_R = 858; // where an edge meets a consumer chip
+
+const srcY = (i: number) => SRC_TOP + i * SRC_STEP + SRC_H / 2;
+const conY = (i: number) => CON_TOP + i * CON_STEP + CON_H / 2;
+
+const BORDER = "var(--color-border)";
+const CARD = "var(--color-card)";
+const MUTED = "var(--color-muted)";
+const SOFT = "var(--color-muted-foreground)";
+const PRIMARY = "var(--color-primary)";
+
+function glyph(kind: Glyph, cy: number): ReactNode {
+  const s = { fill: "none", stroke: SOFT, strokeWidth: 1.4, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+  switch (kind) {
+    case "db":
+      return (
+        <>
+          <ellipse cx={62} cy={cy - 7} rx={7.5} ry={3} {...s} />
+          <path d={`M54.5,${cy - 7} v10 a7.5,3 0 0 0 15,0 v-10`} {...s} />
+        </>
+      );
+    case "layers":
+      return <path d={`M54.5,${cy - 7} h15 M54.5,${cy} h15 M54.5,${cy + 7} h15`} {...s} />;
+    case "file":
+      return <path d={`M55,${cy - 9} h9 l5,5 v13 h-14 z M64,${cy - 9} v5 h5`} {...s} />;
+    case "app":
+      return (
+        <>
+          <rect x={54} y={cy - 8} width={16} height={16} {...s} />
+          <circle cx={62} cy={cy} r={2.2} fill={SOFT} stroke="none" />
+        </>
+      );
+    case "seal":
+      return (
+        <>
+          <circle cx={62} cy={cy - 5} r={6.5} {...s} />
+          <path d={`M58,${cy + 1} l-2,8 l6,-3 l6,3 l-2,-8`} {...s} />
+        </>
+      );
+    case "api":
+      return <path d={`M59,${cy - 7} l-6,7 l6,7 M65,${cy - 7} l6,7 l-6,7`} {...s} />;
+  }
+}
+
+export function ConnectServe() {
+  return (
+    <figure className="m-0">
+      <div className="overflow-x-auto">
+        <svg
+          viewBox="0 0 1120 480"
+          role="img"
+          aria-label="Six kinds of source on the left — databases, warehouses and lakes, files and documents, business apps, datasets and standards, and anything with an API — each sending one curved edge into a single port on the left of Invana. Invana is drawn as one board: an access bus of Studio, REST, MCP and CLI along the top; Modeller and Explorer; a large central Ontology block holding types, relationships, rules and policies; Agents, Governance and Domains; Ingestion; and a graph engine speaking Cypher and Gremlin along the bottom. From a single port on its right, one curved edge runs to each consumer: humans, AI agents, MCP clients and your own apps."
+          className="block h-auto w-full min-w-[820px] text-foreground"
+        >
+          {/* ---------------- left: what you connect ---------------- */}
+          <text x={24} y={42} fontSize={10.5} letterSpacing="0.16em" fontWeight={500} fill={SOFT}>
+            WHAT YOU CONNECT
+          </text>
+          <rect x={24} y={58} width={252} height={406} fill="none" stroke={BORDER} strokeWidth={1.4} />
+
+          {SOURCES.map((s, i) => {
+            const y = SRC_TOP + i * SRC_STEP;
+            const cy = y + SRC_H / 2;
+            return (
+              <g key={s.label}>
+                <rect x={38} y={y} width={224} height={SRC_H} fill={CARD} stroke={BORDER} strokeWidth={1.3} />
+                {glyph(s.glyph, cy)}
+                <text x={82} y={cy - 3} fontSize={12.5} fontWeight={600} fill="currentColor">
+                  {s.label}
+                </text>
+                <text x={82} y={cy + 15} fontSize={11} fill={SOFT}>
+                  {s.sub}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* ---------------- edges in: one per source, one port ---------------- */}
+          {SOURCES.map((s, i) => {
+            const d = `M${TAP_L},${srcY(i)} C315,${srcY(i)} 315,${PORT_L.y} ${PORT_L.x},${PORT_L.y}`;
+            return (
+              <g key={`in-${s.label}`}>
+                <path d={d} fill="none" stroke={BORDER} strokeWidth={1.2} />
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={PRIMARY}
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  className={`dgm-wire dgm-wire-${i}`}
+                />
+                <circle cx={TAP_L} cy={srcY(i)} r={2.6} fill={SOFT} />
+              </g>
+            );
+          })}
+
+          {/* ---------------- centre: the board ---------------- */}
+          <text x={368} y={42} fontSize={10.5} letterSpacing="0.16em" fontWeight={500} fill={PRIMARY}>
+            INVANA
+          </text>
+          <rect x={368} y={58} width={384} height={406} fill={MUTED} stroke={SOFT} strokeWidth={2} />
+
+          {/* access bus */}
+          <rect x={384} y={74} width={352} height={34} fill={MUTED} stroke={BORDER} strokeWidth={1.2} />
+          <text x={560} y={96} textAnchor="middle" fontSize={11} fontWeight={500} fill="currentColor">
+            Studio · REST · MCP · CLI
+          </text>
+
+          {/* modeller / explorer */}
+          <rect x={384} y={116} width={172} height={54} fill={CARD} stroke={BORDER} strokeWidth={1.2} />
+          <text x={470} y={141} textAnchor="middle" fontSize={12.5} fontWeight={600} fill="currentColor">
+            Modeller
+          </text>
+          <text x={470} y={159} textAnchor="middle" fontSize={11} fill={SOFT}>
+            draw the ontology
+          </text>
+
+          <rect x={564} y={116} width={172} height={54} fill={CARD} stroke={BORDER} strokeWidth={1.2} />
+          <text x={650} y={141} textAnchor="middle" fontSize={12.5} fontWeight={600} fill="currentColor">
+            Explorer
+          </text>
+          <text x={650} y={159} textAnchor="middle" fontSize={11} fill={SOFT}>
+            ask it — with receipts
+          </text>
+
+          {/* the ontology, at the centre of the board */}
+          <rect
+            x={384}
+            y={178}
+            width={352}
+            height={104}
+            fill={`color-mix(in srgb, ${PRIMARY} 12%, transparent)`}
+            stroke={PRIMARY}
+            strokeWidth={1.8}
+          />
+          <text x={560} y={224} textAnchor="middle" fontSize={19} fontWeight={700} fill="currentColor">
+            Ontology
+          </text>
+          <text x={560} y={250} textAnchor="middle" fontSize={11} fill={SOFT}>
+            types · relationships · rules · policies
+          </text>
+
+          {/* what builds on it — scenario simulation is out of the plan entirely */}
+          {["Agents", "Governance", "Domains"].map((label, i) => (
+            <g key={label}>
+              <rect x={384 + i * 120} y={290} width={112} height={50} fill={CARD} stroke={BORDER} strokeWidth={1.2} />
+              <text x={440 + i * 120} y={320} textAnchor="middle" fontSize={11} fontWeight={500} fill="currentColor">
+                {label}
+              </text>
+            </g>
+          ))}
+
+          {/* ingestion */}
+          <rect x={384} y={348} width={352} height={46} fill={CARD} stroke={BORDER} strokeWidth={1.2} />
+          <text x={560} y={376} textAnchor="middle" fontSize={12.5} fontWeight={600} fill="currentColor">
+            Ingestion
+          </text>
+
+          {/* the graph engine, directly under the ontology */}
+          <rect x={384} y={402} width={352} height={46} fill={MUTED} stroke={BORDER} strokeWidth={1.2} />
+          <text x={560} y={424} textAnchor="middle" fontSize={12.5} fontWeight={600} fill="currentColor">
+            Graph engine
+          </text>
+          <text x={560} y={440} textAnchor="middle" fontSize={11} fill={SOFT}>
+            Cypher + Gremlin, one client
+          </text>
+
+          {/* the two ports */}
+          <circle cx={PORT_L.x} cy={PORT_L.y} r={5} fill={PRIMARY} />
+          <circle cx={PORT_R.x} cy={PORT_R.y} r={5} fill={PRIMARY} />
+
+          {/* ---------------- edges out: one per consumer ---------------- */}
+          {CONSUMERS.map((c, i) => {
+            const d = `M${PORT_R.x},${PORT_R.y} C805,${PORT_R.y} 805,${conY(i)} ${TAP_R},${conY(i)}`;
+            return (
+              <g key={`out-${c.label}`}>
+                <path d={d} fill="none" stroke={BORDER} strokeWidth={1.2} />
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={PRIMARY}
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  className={`dgm-wire dgm-wire-${i + 1}`}
+                />
+                <circle cx={TAP_R} cy={conY(i)} r={2.6} fill={SOFT} />
+              </g>
+            );
+          })}
+
+          {/* ---------------- right: who uses it ---------------- */}
+          <text x={844} y={42} fontSize={10.5} letterSpacing="0.16em" fontWeight={500} fill={SOFT}>
+            WHO USES IT
+          </text>
+          <rect x={844} y={58} width={252} height={406} fill="none" stroke={BORDER} strokeWidth={1.4} />
+
+          {CONSUMERS.map((c, i) => {
+            const y = CON_TOP + i * CON_STEP;
+            const cy = y + CON_H / 2;
+            return (
+              <g key={c.label}>
+                <rect x={858} y={y} width={224} height={CON_H} fill={CARD} stroke={BORDER} strokeWidth={1.3} />
+                <text x={918} y={cy + 6} fontSize={16} fontWeight={600} fill="currentColor">
+                  {c.label}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <figcaption className="mt-5 font-mono text-xs leading-relaxed text-muted-foreground">
+        Shipping today: Modeller · Explorer · Ingestion · the graph engine.
+        In build: Agents · Governance · Domains. Neo4j is the connector we have
+        run end to end — the rest sit on the same open SPI.
+      </figcaption>
+    </figure>
+  );
+}

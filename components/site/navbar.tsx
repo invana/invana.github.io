@@ -119,7 +119,7 @@ const productsExplore: NavEntry[] = [
 ];
 
 const solutionsExplore: NavEntry[] = [
-  { href: "/solutions", title: "All nine solutions" },
+  { href: "/solutions", title: "All eight solutions" },
   { href: "/products", title: "The products behind them" },
   { href: "/why-invana", title: "Why Invana — how we compare" },
   { href: "/pricing", title: "Pricing" },
@@ -273,7 +273,7 @@ function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
   );
 }
 
-/** Solutions mega menu — the nine outcomes (solutions.md §2), in the same card
+/** Solutions mega menu — the eight outcomes (solutions.md §2), in the same card
  * grid as the products menu. Outcome name leads; the technical role sits
  * underneath, because that is what an engineer searches for.
  *

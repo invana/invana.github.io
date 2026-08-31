@@ -52,9 +52,9 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* The nine */}
+      {/* The eight */}
       <Band id="solutions">
-        <SectionHead eyebrow="The nine" title="What you can now do">
+        <SectionHead eyebrow="The eight" title="What you can now do">
           Every solution carries the technical name underneath it — the outcome
           is what you buy, the role is what your engineers will search for.
         </SectionHead>
@@ -95,7 +95,7 @@ export default function SolutionsPage() {
           eyebrow="Where they get used"
           title="Sixteen industries, one question each"
         >
-          The same nine solutions, in the words the people who need them
+          The same eight solutions, in the words the people who need them
           actually use. Every one of these questions is about how things are
           connected — which is why they all come back to one model.
         </SectionHead>

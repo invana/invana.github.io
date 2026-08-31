@@ -1,7 +1,7 @@
 import type { Status } from "./platform";
 
 /* ========================================================================== */
-/* Mirrors `company/mvp/08-2026.2/solutions.md` — the nine solutions, the     */
+/* Mirrors `company/mvp/08-2026.2/solutions.md` — the eight solutions, the     */
 /* universal vs industry-triggered split (§3), and the sixteen-industry sweep */
 /* (§4). Add to the plan first, then mirror here — never invent entries.      */
 /*                                                                            */
@@ -197,30 +197,10 @@ export const solutions: Solution[] = [
       "Security teams as the buyer, in any industry",
     ],
   },
-  {
-    id: "test-before-you-commit",
-    name: "Test before you commit",
-    role: "Scenario engine",
-    line: "Branch the world, propagate the change, and compare — before anything is real.",
-    body: "A scenario as a copy-on-write view of your domain, never a mutation of the live graph. Change the rule, fail the supplier, raise the limit — then see what moves, side by side with the reasoning that produced each outcome.",
-    deliveredWith: [
-      "Simulate — branch a domain as a copy-on-write view",
-      "Simulate — propagate impact through the graph",
-      "Simulate — compare branches, each with its reasoning",
-    ],
-    reach: "domain",
-    status: "planned",
-    industries: [
-      "Supply chain",
-      "Energy & utilities",
-      "Banking (limits and exposure)",
-      "Manufacturing",
-    ],
-  },
 ];
 
 export const solutionArc =
-  "model → adopt → resolve → ground → trace → remember → coordinate → govern → test";
+  "model → adopt → resolve → ground → trace → remember → coordinate → govern";
 
 /** The sixteen-industry sweep the shelf was derived from (solutions.md §4).
  * A solution earns its place by recurring here, not by being mentioned once. */

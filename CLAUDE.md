@@ -18,7 +18,7 @@ because the blog's MDX pipeline and content components use it.
   the six products, the complete feature matrix with licence and build columns,
   the licence and paid line, permanent exclusions, the standing agenda (§5) and
   the code-verified build evidence (§6). It also holds the ratified hero (§1).
-- **`solutions.md`** (new, 31-08-2026) — **what we sell**: the nine verb-first
+- **`solutions.md`** (new, 31-08-2026) — **what we sell**: the eight verb-first
   solutions, the universal vs industry-triggered split, and the sixteen-industry
   sweep they were derived from.
 - **`website-content.md`** — **what we say**: the story, every pitch, the
@@ -26,7 +26,7 @@ because the blog's MDX pipeline and content components use it.
 - `roadmap.md` **no longer exists** (removed 31-08-2026, sequencing deliberately
   deferred). Build status now lives in `products.md` §2 status columns and §6.
 
-Decisions live in `../company/decisions/` (through D20). The pre-inversion
+Decisions live in `../company/decisions/` (through D24). The pre-inversion
 `08-2026.1` docs are superseded: `elevator-pitches.md` there is explicitly
 **not to be quoted**.
 
@@ -127,13 +127,16 @@ Positioning guardrails that copy must hold (08-2026.2 platform.md §4, D19, D20)
   properties in `app/globals.css` — content semantics, defined once there;
   reference only via `var(--ont-*)` / the `.ont-chip` class.
 
-**Simulation is not a product** (founder call, 28-08-2026). Scenario branching —
-model a change, compare strategies — is the long-term ambition, not something a
-buyer can name, install or pay for in the next few quarters, so it is marked `v2`
-in `lib/platform.ts` and appears in no product registry. The near-term half,
-**impact analysis** ("what breaks if this fails"), *is* shipping: a blast-radius
-question is a multi-hop traversal the grounded asking path already answers. Keep
-the two separate in copy — do not re-merge them under one word.
+**Simulation is out of the plan** (founder directive, 31-08-2026 — D24;
+supersedes the 28-08-2026 split). *"Remove simulation, we only want to do impact
+analysis but not simulation yet."* Scenario branching — branch a domain,
+propagate, compare — is **not a capability, not a product and not a roadmap
+entry**; it appears on no surface, and `v2`/"later" framing for it is gone too.
+**Impact analysis** ("what breaks if this fails") stays and ships: a blast-radius
+question is a multi-hop traversal the grounded asking path already answers, and
+it is Explorer's, not a product of its own. Consequences already applied: four
+tiers not five, **eight solutions not nine** (*Test before you commit* removed),
+and Simulate's non-simulation features moved to Governance.
 
 **The six products (08-2026.2, founder decision 29-08-2026):** Ingestion ·
 Modeller · Explorer · Domains · Agents · Governance — defined by the job each

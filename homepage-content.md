@@ -88,7 +88,7 @@ Persona, skills, policies and model binding stored as data — versioned, review
 *Where others stop:* Orchestration frameworks define agents in code. We do not compete with them — their agents become clients of our context over MCP.
 
 **L4 · Decisions** — The record, and the control.
-Every ask and answer recorded with its rationale, generated query, records and timings. Read-only enforced in code. Approval gates on anything that writes. Later: simulation, learning, reversibility.
+Every ask and answer recorded with its rationale, generated query, records and timings. Read-only enforced in code. Approval gates on anything that writes. Later: governed recall, learning, reversibility.
 *Where others stop:* Observability platforms log traces for developers. Governance startups record events. Recording is not gating — we account, and we hold the action until a human says yes.
 
 > **One rule holds the stack together:** every capability ships with both a human surface (Studio) and a machine surface (API, MCP, CLI). If a person can do it in the browser, an agent can do it over MCP — under the same policy, into the same ledger.

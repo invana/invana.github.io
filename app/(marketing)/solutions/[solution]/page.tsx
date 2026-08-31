@@ -149,7 +149,7 @@ export default async function SolutionPage({
             href="/solutions"
             className="inline-flex items-center gap-2 text-sm font-medium text-primary"
           >
-            All nine solutions <ArrowRight className="size-4" />
+            All eight solutions <ArrowRight className="size-4" />
           </Link>
           <Link
             href="/products"
