@@ -2,7 +2,12 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import * as simpleIcons from "simple-icons";
-import type { IntegrationStatus } from "./integration-status";
+import {
+  integrationStatusRank,
+  type IntegrationStatus,
+} from "./integration-status";
+
+const QUERY_LANGUAGE_CATEGORY = "Graph Query Language";
 
 export type {
   IntegrationStatus,
@@ -11,6 +16,8 @@ export {
   integrationStatusOrder,
   integrationStatusLabels,
   integrationStatusMeanings,
+  integrationStatusShort,
+  integrationStatusRank,
 } from "./integration-status";
 
 /**
@@ -43,6 +50,12 @@ export interface Integration {
   tags: string[];
   links: IntegrationLink[];
   setup?: { language: string; code: string };
+  /**
+   * What this connector actually does, in the integration's own terms. Written
+   * per-integration and deliberately absent where we have not run it — the
+   * section simply does not render, which is the honest outcome.
+   */
+  highlights?: { title: string; body: string }[];
   featured?: boolean;
   /** Resolved brand logo (SVG path + hex), if available. */
   brand?: IntegrationBrand;
@@ -98,4 +111,27 @@ export function getIntegration(slug: string): Integration | undefined {
 
 export function getCategories(): string[] {
   return [...new Set(readAll().map((i) => i.category))].sort();
+}
+
+/**
+ * Query languages an integration speaks, resolved to real directory entries —
+ * a tag only becomes a link when a `Graph Query Language` integration of that
+ * slug exists, so this can never invent a page.
+ */
+export function getQueryLanguages(i: Integration): Integration[] {
+  const langs = readAll().filter((x) => x.category === QUERY_LANGUAGE_CATEGORY);
+  return langs.filter((l) => i.tags.includes(l.slug));
+}
+
+/** Same category, nearest support status first. Never returns the page itself. */
+export function getRelated(i: Integration, limit = 3): Integration[] {
+  return readAll()
+    .filter((x) => x.slug !== i.slug && x.category === i.category)
+    .sort(
+      (a, b) =>
+        Math.abs(integrationStatusRank[a.status] - integrationStatusRank[i.status]) -
+          Math.abs(integrationStatusRank[b.status] - integrationStatusRank[i.status]) ||
+        a.name.localeCompare(b.name)
+    )
+    .slice(0, limit);
 }

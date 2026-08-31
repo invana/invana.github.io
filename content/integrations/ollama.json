@@ -23,5 +23,19 @@
     "language": "python",
     "code": "app = Invana(llm=\"ollama\", model=\"llama3\", url=\"http://localhost:11434\")"
   },
+  "highlights": [
+    {
+      "title": "Runs on your own machine.",
+      "body": "Ollama serves open models locally, so questions and schema never leave the network Invana runs in."
+    },
+    {
+      "title": "No API key, no per-token bill.",
+      "body": "The model is a process you run, not a metered service."
+    },
+    {
+      "title": "Swap models freely.",
+      "body": "Point Invana at whichever model Ollama has pulled."
+    }
+  ],
   "featured": false
 }

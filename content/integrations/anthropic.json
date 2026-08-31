@@ -23,5 +23,19 @@
     "language": "python",
     "code": "app = Invana(llm=\"anthropic\", model=\"claude-sonnet-5\", api_key=\"sk-ant-...\")"
   },
+  "highlights": [
+    {
+      "title": "Claude turns questions into queries.",
+      "body": "Natural language becomes a query against your own ontology."
+    },
+    {
+      "title": "It also helps you model.",
+      "body": "Claude assists with ontology modeling, not only with asking."
+    },
+    {
+      "title": "This one leaves your network.",
+      "body": "Anthropic is a hosted API — prompts and schema go to it. Where that is not acceptable, run Ollama or LM Studio instead."
+    }
+  ],
   "featured": true
 }

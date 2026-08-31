@@ -22,5 +22,19 @@
     "language": "python",
     "code": "from invana import Invana\napp = Invana(connector=\"neo4j\", url=\"bolt://localhost:7687\")"
   },
+  "highlights": [
+    {
+      "title": "Talks Bolt.",
+      "body": "Invana connects to the Neo4j instance you already run, on the protocol it already speaks."
+    },
+    {
+      "title": "Reads the schema that is there.",
+      "body": "Introspection means you point Invana at a live database, not at a blank model."
+    },
+    {
+      "title": "Leaves your data where it is.",
+      "body": "Invana runs on your infrastructure. Nothing is copied out and nothing is hosted by us."
+    }
+  ],
   "featured": true
 }

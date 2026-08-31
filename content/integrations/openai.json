@@ -23,5 +23,19 @@
     "language": "python",
     "code": "app = Invana(llm=\"openai\", model=\"gpt-4o\", api_key=\"sk-...\")"
   },
+  "highlights": [
+    {
+      "title": "GPT turns questions into queries.",
+      "body": "Natural language becomes a query against your own ontology."
+    },
+    {
+      "title": "Uses the models on your own account.",
+      "body": "Your API key, your usage, your billing relationship — Invana never proxies it."
+    },
+    {
+      "title": "This one leaves your network.",
+      "body": "OpenAI is a hosted API — prompts and schema go to it. Where that is not acceptable, run Ollama or LM Studio instead."
+    }
+  ],
   "featured": true
 }
