@@ -5,13 +5,13 @@ import { Band, SectionHead } from "@/components/marketing/section";
 import { StatusLegend } from "@/components/marketing/feature-map";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
-import { tiers, products6, featureGroups, openPaid, notOurs } from "@/lib/platform";
+import { products6, featureGroups, openPaid, notOurs } from "@/lib/platform";
 import { FeatureShowcase } from "@/components/marketing/feature-showcase";
 
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "The six Invana products, honestly marked — five tiers of architecture, every feature marked shipping, in build or planned, and exactly what is open source versus paid.",
+    "The six Invana products, honestly marked — every feature marked shipping, in build or planned, and exactly what is open source versus paid.",
 };
 
 const shipping = featureGroups
@@ -58,53 +58,23 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* The five tiers */}
-      <Band id="tiers">
-        <SectionHead
-          eyebrow="The architecture"
-          title="Five tiers, each real before the next is announced"
-        >
-          Tiers are how Invana is built and in what order. The rule the plan
-          enforces: no tier is announced before the tier under it is
-          demonstrably solid.
-        </SectionHead>
-        <div className="mt-10 border border-border">
-          {tiers.map((t) => (
-            <div
-              key={t.code}
-              className="grid gap-x-8 gap-y-1 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[4rem_14rem_1fr_8rem] lg:items-baseline"
-            >
-              <p className="font-mono text-sm text-primary">{t.code}</p>
-              <p className="font-medium">{t.name}</p>
-              <p className="text-sm text-muted-foreground">{t.plain}</p>
-              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground lg:justify-self-end">
-                {t.state}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Band>
-
       {/* The six products */}
       <Band id="products">
         <SectionHead
           eyebrow="The products"
           title="Six products, defined by the job each one does"
         >
-          Tiers are architecture; products are what someone opens. Knowing what
-          a product is <em>not</em> responsible for is what keeps every feature
-          in the right place — so each carries its boundary too. Studio, the
-          workspace they all live in, is deliberately not a seventh product.
+          Each product is named for the job it does. Knowing what a product is{" "}
+          <em>not</em> responsible for is what keeps every feature in the right
+          place — so each carries its boundary too. Studio, the workspace they
+          all live in, is deliberately not a seventh product.
         </SectionHead>
         <div className="mt-10">
           <FlushGrid columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {products6.map((p) => (
               <div key={p.id} className="relative flex flex-col bg-background p-6">
                 <CellCorners />
-                <div className="flex items-baseline justify-between">
-                  <p className="font-semibold">{p.name}</p>
-                  <span className="font-mono text-xs text-muted-foreground">{p.tier}</span>
-                </div>
+                <p className="font-semibold">{p.name}</p>
                 <p className="pt-2 flex-1 text-sm text-muted-foreground">{p.job}</p>
                 <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
                   <span className="font-mono uppercase tracking-wider">Not its job:</span>{" "}
@@ -133,8 +103,8 @@ export default function ProductsPage() {
       {/* The full feature map */}
       <Band id="features">
         <SectionHead eyebrow="The feature map" title="Every feature, status by status">
-          The roadmap decides these markers, not the marketing. If you are
-          evaluating Invana today, filter for what is shipping.
+          The markers come from the code, not from the marketing. If you are
+          evaluating Invana today, read only what is shipping.
         </SectionHead>
         <div className="mt-8">
           <StatusLegend />

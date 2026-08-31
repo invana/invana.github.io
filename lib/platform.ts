@@ -686,25 +686,21 @@ export const notOurs = [
   { title: "Acting without a record", why: "Invana grounds decisions and records them. It does not act on your business without a decision, a gate and a record." },
 ];
 
-/** The five tiers (roadmap.md §1) — architecture in plain words. Tiers are how
- * it is built and in what order; products are what someone opens. */
-export const tiers: { code: string; name: string; plain: string; state: string }[] = [
-  { code: "T1", name: "Graph Platform", plain: "Connect the databases you run, load data, ask in plain English or a query language, run analytics, and see all of it on a canvas.", state: "Mostly built" },
-  { code: "T2", name: "Knowledge", plain: "Turn a modelled graph into a bounded, governed Domain — the agreed source of truth for one part of your business.", state: "Partly built" },
-  { code: "T3", name: "Agents", plain: "Named, scoped actors that work on those domains — and serve them to the AI tools you already use.", state: "In build" },
-  { code: "T4", name: "Governance", plain: "Record, gate, inventory and retire everything agents do. A human yes before anything changes.", state: "In build" },
-  { code: "T5", name: "Decision Intelligence", plain: "Branch a scenario, propagate it through the graph, compare outcomes — before you commit.", state: "Vision" },
-];
-
 /** The six products (platform.md §2) — defined by the job each does.
- * Studio is the workspace, not a seventh product. */
-export const products6: { id: string; name: string; tier: string; job: string; notItsJob: string }[] = [
-  { id: "ingestion", name: "Ingestion", tier: "T1", job: "Where knowledge comes from and how it stays current — bind your databases, import datasets, keep everything fresh.", notItsJob: "Deciding what the data means, or storing it." },
-  { id: "modeller", name: "Modeller", tier: "T2", job: "The visual ontology editor — every definition: what things are, how they relate, what the rules are. Written once, inherited everywhere.", notItsJob: "Holding data or executing anything." },
-  { id: "explorer", name: "Explorer", tier: "T1", job: "Asking and seeing — plain-English questions with the query in the open, answers on an interactive canvas with their evidence.", notItsJob: "Dashboards and BI — never ours." },
-  { id: "domains", name: "Domains", tier: "T2", job: "The boundary and the artifact — a bounded body of knowledge you can version, export as a package, and install elsewhere.", notItsJob: "Authoring the content inside it." },
-  { id: "agents", name: "Agents", tier: "T3", job: "Named actors with a scope and a procedure — reviewable like documents, never scripts, revocable in one action.", notItsJob: "Granting itself permission." },
-  { id: "governance", name: "Governance", tier: "T4", job: "Where people and agents choose, and the record of it — approvals, the ledger, the register of every agent, the stop for all of it.", notItsJob: "Doing the work, or deciding what is true." },
+ * Studio is the workspace, not a seventh product.
+ *
+ * INTERNAL, NEVER RENDERED: the T1–T5 tier each product sits on. Tiers are
+ * build order and go-to-market sequencing — internal vocabulary that does not
+ * ship (founder directive, 31-08-2026: "I don't want to see any such internal
+ * notes in the entire website"). The mapping lives in
+ * `company/mvp/08-2026.2/products.md` §2 and stays there. */
+export const products6: { id: string; name: string; job: string; notItsJob: string }[] = [
+  { id: "ingestion", name: "Ingestion", job: "Where knowledge comes from and how it stays current — bind your databases, import datasets, keep everything fresh.", notItsJob: "Deciding what the data means, or storing it." },
+  { id: "modeller", name: "Modeller", job: "The visual ontology editor — every definition: what things are, how they relate, what the rules are. Written once, inherited everywhere.", notItsJob: "Holding data or executing anything." },
+  { id: "explorer", name: "Explorer", job: "Asking and seeing — plain-English questions with the query in the open, answers on an interactive canvas with their evidence.", notItsJob: "Dashboards and BI — never ours." },
+  { id: "domains", name: "Domains", job: "The boundary and the artifact — a bounded body of knowledge you can version, export as a package, and install elsewhere.", notItsJob: "Authoring the content inside it." },
+  { id: "agents", name: "Agents", job: "Named actors with a scope and a procedure — reviewable like documents, never scripts, revocable in one action.", notItsJob: "Granting itself permission." },
+  { id: "governance", name: "Governance", job: "Where people and agents choose, and the record of it — approvals, the ledger, the register of every agent, the stop for all of it.", notItsJob: "Doing the work, or deciding what is true." },
 ];
 
 /** Open source and what is paid (platform.md §5 · D19 · D20). */

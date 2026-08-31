@@ -187,8 +187,9 @@ function NavDropdown({
 }
 
 /** Products mega menu — the six products (08-2026.2), integration logos, and
- * quick links. Products are what someone opens; tiers are architecture and
- * appear only as the small code beside each name. "Platform" is retired as a
+ * quick links. Products are what someone opens, so each card carries the name
+ * and the job — no build-order code (the T1–T5 tiers are internal and were
+ * pulled from every surface on 31-08-2026). "Platform" is retired as a
  * navigation label (31-08-2026) — the two menus are Products and Solutions. */
 function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
   return (
@@ -211,9 +212,6 @@ function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
                   className="rounded-lg border border-border p-3"
                 >
                   <Link href="/products#products" className="flex items-start gap-3">
-                    <span className="shrink-0 font-mono text-xs text-primary">
-                      {pr.tier}
-                    </span>
                     <span className="min-w-0">
                       <span className="block truncate font-medium">
                         {pr.name}
@@ -363,19 +361,17 @@ function ThemeToggle() {
   );
 }
 
-/** One row in the mobile sheet. `code` renders the product tier beside the
- * name, the same way the desktop product cards do. */
+/** One row in the mobile sheet — title and optional description, matching the
+ * desktop product cards. */
 function MobileLink({
   href,
   title,
   desc,
-  code,
   onNavigate,
 }: {
   href: string;
   title: string;
   desc?: string;
-  code?: string;
   onNavigate: () => void;
 }) {
   return (
@@ -384,11 +380,6 @@ function MobileLink({
       onClick={onNavigate}
       className="flex items-start gap-3 rounded-lg px-3 py-2 hover:bg-secondary"
     >
-      {code && (
-        <span className="mt-0.5 shrink-0 font-mono text-xs text-primary">
-          {code}
-        </span>
-      )}
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="text-sm font-medium">{title}</span>
         {desc && (
@@ -494,7 +485,6 @@ function MobileNav() {
                   href="/products#products"
                   title={pr.name}
                   desc={pr.job}
-                  code={pr.tier}
                   onNavigate={close}
                 />
               ))}
