@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { useSearchContext } from "fumadocs-ui/contexts/search";
@@ -10,6 +11,15 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
 } from "@invana/ui";
 import {
   Moon,
@@ -17,6 +27,7 @@ import {
   ChevronDown,
   Github,
   Search,
+  Menu,
   type LucideIcon,
 } from "lucide-react";
 import { listProducts } from "@/lib/products";
@@ -129,6 +140,24 @@ const companyGroups: NavGroup[] = [
       },
     ],
   },
+];
+
+/** The "Explore" rails of the two mega menus — shared with the mobile sheet so
+ * the two surfaces can't drift apart. */
+const productsExplore: NavEntry[] = [
+  { href: "/why-invana", title: "Why Invana — how we compare" },
+  { href: "/products", title: "The full feature map" },
+  { href: "/solutions", title: "Solutions — what you can do" },
+  { href: "/integrations", title: "Integrations" },
+  { href: "/opensource", title: "Open source" },
+  { href: "/changelog", title: "Changelog" },
+];
+
+const solutionsExplore: NavEntry[] = [
+  { href: "/solutions", title: "All nine solutions" },
+  { href: "/products", title: "The products behind them" },
+  { href: "/why-invana", title: "Why Invana — how we compare" },
+  { href: "/pricing", title: "Pricing" },
 ];
 
 function NavDropdown({
@@ -260,14 +289,7 @@ function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
           {/* Why Invana? sidebar */}
           <div className="flex w-64 flex-col p-4">
             <p className="mb-3 text-sm font-semibold">Explore</p>
-            {[
-              { href: "/why-invana", title: "Why Invana — how we compare" },
-              { href: "/products", title: "The full feature map" },
-              { href: "/solutions", title: "Solutions — what you can do" },
-              { href: "/integrations", title: "Integrations" },
-              { href: "/opensource", title: "Open source" },
-              { href: "/changelog", title: "Changelog" },
-            ].map((e) => (
+            {productsExplore.map((e) => (
               <DropdownMenuItem key={e.href} asChild>
                 <Link href={e.href}>{e.title}</Link>
               </DropdownMenuItem>
@@ -336,12 +358,7 @@ function SolutionsDropdown() {
 
           <div className="flex w-64 flex-col p-4">
             <p className="mb-3 text-sm font-semibold">Explore</p>
-            {[
-              { href: "/solutions", title: "All nine solutions" },
-              { href: "/products", title: "The products behind them" },
-              { href: "/why-invana", title: "Why Invana — how we compare" },
-              { href: "/pricing", title: "Pricing" },
-            ].map((e) => (
+            {solutionsExplore.map((e) => (
               <DropdownMenuItem key={e.href} asChild>
                 <Link href={e.href}>{e.title}</Link>
               </DropdownMenuItem>
@@ -392,6 +409,218 @@ function ThemeToggle() {
   );
 }
 
+/** One row in the mobile sheet. `code` renders the product tier beside the
+ * name, the same way the desktop product cards do. */
+function MobileLink({
+  href,
+  title,
+  desc,
+  code,
+  onNavigate,
+}: {
+  href: string;
+  title: string;
+  desc?: string;
+  code?: string;
+  onNavigate: () => void;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onNavigate}
+      className="flex items-start gap-3 rounded-lg px-3 py-2 hover:bg-secondary"
+    >
+      {code && (
+        <span className="mt-0.5 shrink-0 font-mono text-xs text-primary">
+          {code}
+        </span>
+      )}
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="text-sm font-medium">{title}</span>
+        {desc && (
+          <span className="line-clamp-2 text-xs text-muted-foreground">
+            {desc}
+          </span>
+        )}
+      </span>
+    </Link>
+  );
+}
+
+function MobileSection({
+  value,
+  label,
+  children,
+}: {
+  value: string;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <AccordionItem value={value}>
+      <AccordionTrigger className="px-3 text-sm font-medium">
+        {label}
+      </AccordionTrigger>
+      <AccordionContent className="pb-2">
+        <div className="flex flex-col">{children}</div>
+      </AccordionContent>
+    </AccordionItem>
+  );
+}
+
+/** A dropdown's groups, flattened into the sheet: labelled groups keep their
+ * heading, unlabelled ones run together. */
+function MobileGroups({
+  groups,
+  onNavigate,
+}: {
+  groups: NavGroup[];
+  onNavigate: () => void;
+}) {
+  return (
+    <>
+      {groups.map((g, i) => (
+        <div key={g.label ?? i} className="flex flex-col">
+          {g.label && (
+            <p className="px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {g.label}
+            </p>
+          )}
+          {g.entries.map((e) => (
+            <MobileLink
+              key={e.href}
+              href={e.href}
+              title={e.title}
+              desc={e.desc}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </div>
+      ))}
+    </>
+  );
+}
+
+/** Mobile navigation — the below-`md` counterpart to the desktop dropdowns.
+ * Same destinations in the same order, as an accordion in a sheet; every link
+ * closes the sheet on navigation. Integration logos are the one thing left out:
+ * a logo strip is a desktop affordance, and /integrations is one tap away. */
+function MobileNav() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Open menu"
+          className="md:hidden"
+        >
+          <Menu className="size-4" />
+        </Button>
+      </SheetTrigger>
+      <SheetContent
+        side="left"
+        className="flex w-full flex-col gap-0 p-0 sm:max-w-sm"
+      >
+        <SheetHeader className="shrink-0 border-b border-border px-4 py-3">
+          <SheetTitle className="text-left text-lg font-bold text-primary">
+            Invana
+          </SheetTitle>
+        </SheetHeader>
+
+        <div className="min-h-0 flex-1 overflow-y-auto p-2">
+          <Accordion type="single" collapsible className="w-full">
+            <MobileSection value="products" label="Products">
+              {products6.map((pr) => (
+                <MobileLink
+                  key={pr.id}
+                  href="/products#products"
+                  title={pr.name}
+                  desc={pr.job}
+                  code={pr.tier}
+                  onNavigate={close}
+                />
+              ))}
+              <p className="px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Explore
+              </p>
+              {productsExplore.map((e) => (
+                <MobileLink
+                  key={e.href}
+                  href={e.href}
+                  title={e.title}
+                  onNavigate={close}
+                />
+              ))}
+            </MobileSection>
+
+            <MobileSection value="solutions" label="Solutions">
+              {solutions.map((sol) => (
+                <MobileLink
+                  key={sol.id}
+                  href={`/solutions/${sol.id}`}
+                  title={sol.name}
+                  desc={sol.role}
+                  onNavigate={close}
+                />
+              ))}
+              <p className="px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Explore
+              </p>
+              {solutionsExplore.map((e) => (
+                <MobileLink
+                  key={e.href}
+                  href={e.href}
+                  title={e.title}
+                  onNavigate={close}
+                />
+              ))}
+            </MobileSection>
+
+            <MobileSection value="developers" label="Developers">
+              <MobileGroups groups={developerGroups} onNavigate={close} />
+            </MobileSection>
+
+            <MobileSection value="resources" label="Resources">
+              <MobileGroups groups={resourceGroups} onNavigate={close} />
+            </MobileSection>
+
+            <MobileSection value="company" label="Company">
+              <MobileGroups groups={companyGroups} onNavigate={close} />
+            </MobileSection>
+          </Accordion>
+
+          <div className="mt-2 flex flex-col border-t border-border pt-2">
+            {[
+              { href: "/pricing", title: "Pricing" },
+              { href: "/blog", title: "Blog" },
+              { href: "/changelog", title: "Changelog" },
+            ].map((e) => (
+              <MobileLink
+                key={e.href}
+                href={e.href}
+                title={e.title}
+                onNavigate={close}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="shrink-0 border-t border-border p-4">
+          <Button size="sm" className="w-full" asChild>
+            <Link href="/contact" onClick={close}>
+              Contact us
+            </Link>
+          </Button>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+}
+
 export function SiteNavbar({
   integrationBrands = [],
 }: {
@@ -400,7 +629,8 @@ export function SiteNavbar({
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
       <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-4">
+          <MobileNav />
           <Link href="/" className="text-lg font-bold text-primary">
             Invana
           </Link>
