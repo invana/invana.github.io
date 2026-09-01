@@ -62,7 +62,7 @@ export const hero = {
   tagline: "Model knowledge graphs that humans and AI agents can use.",
   description:
     "One governed ontology — the source of truth and facts your people explore and your agents use as context.",
-  kickers: ["Open source", "Self-hosted", "Every answer shows its work"],
+  kickers: ["Open source", "Self-hosted", "Governed"],
   /** SEO/meta role only — never the visible lead (demoted 29-08-2026). */
   categoryLine:
     "Invana is the open-source platform for knowledge graphs — model your domain, see it, and ask it questions in plain English. Self-hosted.",

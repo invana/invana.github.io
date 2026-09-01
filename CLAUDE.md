@@ -110,7 +110,9 @@ Positioning guardrails that copy must hold (08-2026.2 platform.md §4, D19, D20)
 - **The hero is ratified, one home, verbatim** — tagline "Model knowledge graphs
   that humans and AI agents can use.", description "One governed ontology — the
   source of truth your people explore and your agents use as context.", kickers
-  "Open source · Self-hosted · Every answer shows its work". Never re-word it;
+  "Open source · Self-hosted · Governed" (third chip revised 02-09-2026;
+  "Governed AI" is barred — it names the AI-governance category we do not ship).
+  Never re-word it;
   changes happen in the company repo first. The old category line ("the
   open-source platform for knowledge graphs…") is meta-description/SEO only —
   ⚑ it is the one surviving public use of "platform" and is a founder call.
