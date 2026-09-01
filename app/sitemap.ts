@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { solutions } from "@/lib/solutions";
 import { getIntegrations } from "@/lib/integrations";
 import { getPosts } from "@/lib/blog";
 import { absoluteUrl } from "@/lib/seo";
@@ -45,12 +44,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   }));
 
-  const solutionPages = solutions.map((s) => ({
-    url: absoluteUrl(`/solutions/${s.id}`),
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
-  }));
-
   const integrationPages = getIntegrations().map((i) => ({
     url: absoluteUrl(`/integrations/${i.slug}`),
     changeFrequency: "monthly" as const,
@@ -66,7 +59,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
-    ...solutionPages,
     ...integrationPages,
     ...blogPages,
   ];

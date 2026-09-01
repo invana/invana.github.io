@@ -124,12 +124,15 @@ export function buildSearchIndex(): SearchEntry[] {
   return [
     ...pages,
     ...solutions.map((s) => ({
-      href: `/solutions/${s.id}`,
+      // No per-solution route exists — /solutions is one page with anchors.
+      href: `/solutions#${s.id}`,
       title: s.name,
       desc: s.line,
       group: "Solutions",
-      // `role` is the public subhead and `industries` is a public field; both
-      // are safe to match on. `reach` is not, and is deliberately absent.
+      // `role` is the public subhead, and `industries` is plain industry names
+      // — both are safe to match on, even though neither the industry list nor
+      // any per-solution page renders them now. `reach` is not safe, and is
+      // deliberately absent.
       keywords: `${s.role} ${s.industries.join(" ")}`,
     })),
     ...products6.map((p) => ({

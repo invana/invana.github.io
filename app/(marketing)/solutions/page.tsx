@@ -1,20 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check, CircleDashed } from "lucide-react";
 import {
   Band,
+  EYEBROW,
   PageHead,
   PageRails,
   SectionHead,
 } from "@/components/marketing/section";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { StatusLegend } from "@/components/marketing/status-legend";
-import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { solutions, industrySweep } from "@/lib/solutions";
 import { pageMetadata } from "@/lib/seo";
 
 /* NOTE: `solution.reach` (universal / needs-a-domain) is internal go-to-market
  * vocabulary and is deliberately not rendered anywhere on this page. */
+
+/* ONE page, band anchors — the same shape as /products.
+ *
+ * There used to be a `/solutions/<id>` route as well: eight generated pages,
+ * each carrying the same lead, a delivered-with list, a "Where it gets used"
+ * industry band and a nav grid back to the other seven. Eight pages of chrome
+ * around four sentences of substance. The substance now sits inline here, one
+ * block per solution with `#<id>` as its address, and the industry section is
+ * gone entirely (founder directive, 02-09-2026). Links that used to point at
+ * `/solutions/<id>` point at `/solutions#<id>`. */
 
 /* The count is derived, never typed. The h1 said "Nine things" and the section
  * under it said "The eight" — D24 removed *Test before you commit* and the
@@ -22,12 +32,13 @@ import { pageMetadata } from "@/lib/seo";
  * apart and the meta description still enumerated the removed ninth. */
 const COUNT = solutions.length;
 const WORD = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][COUNT] ?? String(COUNT);
+const TITLE_WORD = `${WORD[0].toUpperCase()}${WORD.slice(1)}`;
 
 const statusesInUse = [...new Set(solutions.map((s) => s.status))];
 
 export const metadata: Metadata = pageMetadata({
   title: "Solutions",
-  description: `${WORD[0].toUpperCase()}${WORD.slice(1)} things you can do with Invana — ${solutions
+  description: `${TITLE_WORD} things you can do with Invana — ${solutions
     .map((s) => s.name.toLowerCase())
     .join(", ")}.`,
   path: "/solutions",
@@ -40,7 +51,7 @@ export default function SolutionsPage() {
 
       <PageHead
         eyebrow="Solutions"
-        title={`${WORD[0].toUpperCase()}${WORD.slice(1)} things you can do with one model.`}
+        title={`${TITLE_WORD} things you can do with one model.`}
         lead={
           <>
             Products are what you open. These are what you can{" "}
@@ -65,43 +76,73 @@ export default function SolutionsPage() {
       <Band id="solutions">
         <SectionHead
           eyebrow="What you can do"
-          title="Eight outcomes, one governed model behind all of them"
+          title={`${TITLE_WORD} outcomes, one governed model behind all of them`}
         >
           Every solution carries the technical name underneath it — the outcome
           is what you buy, the role is what your engineers will search for.
+          Nothing here is a separate purchase: each one is the same six
+          products, assembled for a different job.
         </SectionHead>
-        <div className="mt-10">
-          <FlushGrid fillers={0}>
-            {solutions.map((s) => (
-              <Link
-                key={s.id}
-                href={`/solutions/${s.id}`}
-                className="group relative flex flex-col bg-background p-6 transition-colors hover:bg-secondary/40"
-              >
-                <CellCorners />
-                <div className="flex items-start justify-between gap-3">
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                    {s.role}
-                  </span>
-                  <StatusChip status={s.status} />
-                </div>
-                <h3 className="mt-3 text-lg font-medium tracking-tight">
-                  {s.name}
-                </h3>
-                <p className="mt-2 flex-1 text-sm text-foreground">{s.line}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                  Read more <ArrowRight className="size-3.5" />
-                </span>
-              </Link>
-            ))}
-          </FlushGrid>
-        </div>
+
         <div className="mt-8">
-          {/* Only the statuses actually on the shelf. The legend used to print a
-              "Not planned" key for a list on which no solution is ever
-              "Not planned". */}
           <StatusLegend only={statusesInUse} />
         </div>
+
+        <div className="mt-12 border-t border-border">
+          {solutions.map((s) => (
+            <article
+              key={s.id}
+              id={s.id}
+              className="grid scroll-mt-20 gap-6 border-b border-border py-10 lg:grid-cols-[20rem_1fr] lg:gap-14"
+            >
+              <div>
+                <p className={EYEBROW}>{s.role}</p>
+                <h3 className="mt-3 text-xl font-medium tracking-tight">
+                  {s.name}
+                </h3>
+                <div className="mt-4">
+                  <StatusChip status={s.status} />
+                </div>
+              </div>
+
+              <div className="max-w-2xl">
+                <p className="text-foreground">{s.body}</p>
+
+                <ul className="mt-6 space-y-2">
+                  {s.deliveredWith.map((d) => (
+                    <li key={d} className="flex items-start gap-3 text-sm">
+                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {s.gaps && s.gaps.length > 0 && (
+                  <div className="mt-6 border-l-2 border-border pl-4">
+                    <p className={EYEBROW}>Not built yet</p>
+                    <ul className="mt-2 space-y-2">
+                      {s.gaps.map((g) => (
+                        <li
+                          key={g}
+                          className="flex items-start gap-3 text-sm text-muted-foreground"
+                        >
+                          <CircleDashed className="mt-0.5 size-4 shrink-0" />
+                          <span>{g}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
+          Where something is not built, we say so rather than implying
+          otherwise. Every capability on this site carries a marker, and nothing
+          planned is presented as shipping.
+        </p>
       </Band>
 
       {/* The industry sweep */}
@@ -110,7 +151,7 @@ export default function SolutionsPage() {
           eyebrow="Where they get used"
           title="Sixteen industries, one question each"
         >
-          The same eight solutions, in the words the people who need them
+          The same {WORD} solutions, in the words the people who need them
           actually use. Every one of these questions is about how things are
           connected — which is why they all come back to one model.
         </SectionHead>

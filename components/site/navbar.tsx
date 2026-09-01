@@ -319,7 +319,7 @@ function SolutionsDropdown() {
                   className="border border-border p-3"
                 >
                   <Link
-                    href={`/solutions/${s.id}`}
+                    href={`/solutions#${s.id}`}
                     className="flex items-start gap-3"
                   >
                     <span className="min-w-0">
@@ -522,7 +522,7 @@ function MobileNav() {
               {solutions.map((sol) => (
                 <MobileLink
                   key={sol.id}
-                  href={`/solutions/${sol.id}`}
+                  href={`/solutions#${sol.id}`}
                   title={sol.name}
                   desc={sol.role}
                   onNavigate={close}

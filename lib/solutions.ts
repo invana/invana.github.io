@@ -19,7 +19,7 @@ import type { Status } from "./platform";
 export type SolutionReach = "universal" | "domain";
 
 export interface Solution {
-  /** URL slug — /solutions/<id> */
+  /** Anchor id — /solutions#<id>. There is no per-solution route. */
   id: string;
   /** The solution name: verb-first, what the customer can now do. */
   name: string;
@@ -39,12 +39,14 @@ export interface Solution {
   /**
    * Industries that pull this one hardest (solutions.md §4).
    *
-   * PUBLIC — this array renders on /solutions/<id> under "Who asks this
-   * question". Write industry names and nothing else. Buyer labels ("security
-   * teams as the buyer"), sequencing ("…first", "the entry point") and any
-   * other go-to-market vocabulary belong in the plan, not here — the founder
-   * directive of 31-08-2026 covers this field even though `reach` was the one
-   * it was written about, and three such phrases shipped through here.
+   * No longer rendered: the per-solution "Where it gets used" section came off
+   * with the per-solution pages (founder directive, 02-09-2026). It survives as
+   * search keywords, so it is still shipped text — write industry names and
+   * nothing else. Buyer labels ("security teams as the buyer"), sequencing
+   * ("…first", "the entry point") and any other go-to-market vocabulary belong
+   * in the plan, not here — the founder directive of 31-08-2026 covers this
+   * field even though `reach` was the one it was written about, and three such
+   * phrases shipped through here.
    */
   industries: string[];
 }
