@@ -5,6 +5,11 @@ import Link from "next/link";
 import type { Integration } from "@/lib/integrations";
 import { categoryFromSlug, categorySlug } from "@/lib/integration-category";
 import {
+  integrationKindLabels,
+  integrationKindOrder,
+  type IntegrationKind,
+} from "@/lib/integration-kind";
+import {
   integrationStatusLabels,
   integrationStatusOrder,
   integrationStatusShort,
@@ -40,16 +45,19 @@ import { CellCorners } from "@/components/marketing/flush-grid";
  *    are things you cannot use and 9 are explicitly "not on the roadmap". Sorted
  *    correctly, but still an undifferentiated wall. The grid is now sectioned
  *    under real <h2>s that say what each group means, so the split is legible
- *    before a single card is read — and all 23 stay in the HTML, which a
+ *    before a single card is read — and every card stays in the HTML, which a
  *    defaulted filter would have cost.
  */
 export function IntegrationsDirectory({
   integrations,
   categories,
+  kinds,
 }: {
   integrations: Integration[];
   categories: string[];
+  kinds: IntegrationKind[];
 }) {
+  const [kind, setKind] = useState<IntegrationKind | null>(null);
   const [category, setCategory] = useState<string | null>(null);
   const [status, setStatus] = useState<IntegrationStatus | null>(null);
   const [draft, setDraft] = useState("");
@@ -60,6 +68,7 @@ export function IntegrationsDirectory({
      static render. */
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
+    setKind(asKind(p.get("kind")));
     setCategory(categoryFromSlug(p.get("category"), categories));
     setStatus(asStatus(p.get("status")));
     setDraft(p.get("q") ?? "");
@@ -67,14 +76,17 @@ export function IntegrationsDirectory({
 
   const search = useCallback(
     (next: {
+      kind?: IntegrationKind | null;
       category?: string | null;
       status?: IntegrationStatus | null;
       q?: string;
     }) => {
+      const k = "kind" in next ? next.kind! : kind;
       const c = "category" in next ? next.category! : category;
       const s = "status" in next ? next.status! : status;
       const q = "q" in next ? next.q! : draft;
       const p = new URLSearchParams();
+      if (k) p.set("kind", k);
       if (c) p.set("category", categorySlug(c));
       if (s) p.set("status", s);
       if (q?.trim()) p.set("q", q.trim());
@@ -85,17 +97,20 @@ export function IntegrationsDirectory({
         qs ? `${window.location.pathname}?${qs}` : window.location.pathname
       );
     },
-    [category, status, draft]
+    [kind, category, status, draft]
   );
 
   /** The href a rail item points at — real, shareable, crawlable. */
   const href = (patch: {
+    kind?: IntegrationKind | null;
     category?: string | null;
     status?: IntegrationStatus | null;
   }) => {
+    const k = "kind" in patch ? patch.kind : kind;
     const c = "category" in patch ? patch.category : category;
     const s = "status" in patch ? patch.status : status;
     const p = new URLSearchParams();
+    if (k) p.set("kind", k);
     if (c) p.set("category", categorySlug(c));
     if (s) p.set("status", s);
     if (draft.trim()) p.set("q", draft.trim());
@@ -106,6 +121,7 @@ export function IntegrationsDirectory({
   const filtered = useMemo(() => {
     const q = draft.trim().toLowerCase();
     return integrations.filter((i) => {
+      if (kind && i.kind !== kind) return false;
       if (category && i.category !== category) return false;
       if (status && i.status !== status) return false;
       if (!q) return true;
@@ -115,7 +131,21 @@ export function IntegrationsDirectory({
         i.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [integrations, draft, category, status]);
+  }, [integrations, draft, kind, category, status]);
+
+  /* Categories belong to a kind, so narrowing the type narrows the category
+     rail with it — "Databases" has no business standing under Datasets. A
+     category left dangling by a type change is dropped from the state too, or
+     the grid silently filters to nothing. */
+  const visibleCategories = useMemo(
+    () =>
+      kind
+        ? categories.filter((c) =>
+            integrations.some((i) => i.kind === kind && i.category === c)
+          )
+        : categories,
+    [categories, integrations, kind]
+  );
 
   /* Sections in support order. Empty ones are dropped, so a filtered view never
      shows a heading over nothing. */
@@ -134,7 +164,7 @@ export function IntegrationsDirectory({
           <input
             type="search"
             aria-label="Search integrations"
-            placeholder="Search databases, models, query languages"
+            placeholder="Search databases, models, standards"
             value={draft}
             onChange={(e) => {
               setDraft(e.target.value);
@@ -152,19 +182,51 @@ export function IntegrationsDirectory({
 
       <div className="mt-9 flex flex-col gap-10 lg:flex-row lg:items-start">
         <aside className="flex flex-col gap-8 lg:sticky lg:top-6 lg:w-65 lg:shrink-0">
+          <RailGroup label="Type">
+            <RailLink
+              active={!kind}
+              count={integrations.length}
+              href={href({ kind: null, category: null })}
+              onSelect={() => {
+                setKind(null);
+                setCategory(null);
+                search({ kind: null, category: null });
+              }}
+            >
+              Everything
+            </RailLink>
+            {kinds.map((k) => (
+              <RailLink
+                key={k}
+                active={kind === k}
+                count={integrations.filter((i) => i.kind === k).length}
+                href={href({ kind: k, category: null })}
+                onSelect={() => {
+                  setKind(k);
+                  setCategory(null);
+                  search({ kind: k, category: null });
+                }}
+              >
+                {integrationKindLabels[k]}
+              </RailLink>
+            ))}
+          </RailGroup>
+
           <RailGroup label="Category">
             <RailLink
               active={!category}
-              count={integrations.length}
+              count={
+                integrations.filter((i) => !kind || i.kind === kind).length
+              }
               href={href({ category: null })}
               onSelect={() => {
                 setCategory(null);
                 search({ category: null });
               }}
             >
-              All integrations
+              Any category
             </RailLink>
-            {categories.map((c) => (
+            {visibleCategories.map((c) => (
               <RailLink
                 key={c}
                 active={category === c}
@@ -273,6 +335,12 @@ export function IntegrationsDirectory({
   );
 }
 
+function asKind(value: string | null): IntegrationKind | null {
+  return integrationKindOrder.includes(value as IntegrationKind)
+    ? (value as IntegrationKind)
+    : null;
+}
+
 function asStatus(value: string | null): IntegrationStatus | null {
   return integrationStatusOrder.includes(value as IntegrationStatus)
     ? (value as IntegrationStatus)
@@ -294,11 +362,21 @@ function IntegrationCard({ integration: i }: { integration: Integration }) {
         </div>
       </div>
       <p className="text-sm text-foreground">{i.tagline}</p>
-      <div className="mt-auto flex items-center justify-between gap-3 pt-0.5">
-        <IntegrationStatusChip status={i.status} />
-        <span className="truncate font-mono text-xs text-muted-foreground">
-          {i.tags.slice(0, 2).join(" · ")}
-        </span>
+      <div className="mt-auto flex flex-col gap-2 pt-0.5">
+        <div className="flex items-center justify-between gap-3">
+          <IntegrationStatusChip status={i.status} />
+          <span className="truncate font-mono text-xs text-muted-foreground">
+            {i.tags.slice(0, 2).join(" · ")}
+          </span>
+        </div>
+        {/* Only third-party entries carry this. Silence means we wrote it —
+            twenty cards each saying "by Invana" is noise, one card saying who
+            else built it is information. */}
+        {i.provenance && (
+          <span className="truncate text-xs text-muted-foreground">
+            Third-party · {i.provenance.maintainer}
+          </span>
+        )}
       </div>
     </Link>
   );

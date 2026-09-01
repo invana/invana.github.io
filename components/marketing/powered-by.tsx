@@ -17,7 +17,13 @@ const pillars = [
     icon: Braces,
     title: "Open query languages",
     body: "Cypher and Gremlin, unified behind one backend-independent query layer.",
-    href: "/integrations?category=graph-query-language",
+    /* Was `?category=graph-query-language`. That category stopped existing on
+       02-09-2026 — a query language is a property of the database that speaks
+       it, not an entry of its own — and an unknown category slug resolves to
+       no filter at all, so this card silently landed on the unfiltered
+       directory. It points at the databases now, where the languages are
+       listed on each card's page. */
+    href: "/integrations?kind=connector&category=databases",
   },
   {
     icon: Sparkles,

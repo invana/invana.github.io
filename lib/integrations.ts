@@ -6,18 +6,33 @@ import {
   integrationStatusRank,
   type IntegrationStatus,
 } from "./integration-status";
+import {
+  integrationKindOrder,
+  type IntegrationKind,
+} from "./integration-kind";
+import { queryLanguagesFor, type QueryLanguage } from "./query-languages";
 
-const QUERY_LANGUAGE_CATEGORY = "Graph Query Language";
+/**
+ * A category with no explicit `kind` in its JSON resolves through here, so the
+ * twenty-one entries written before kinds existed did not all need editing.
+ * An unlisted category falls back to `connector`.
+ */
+const KIND_BY_CATEGORY: Record<string, IntegrationKind> = {
+  "LLM Providers": "model-provider",
+  "Datasets & standards": "dataset",
+};
 
 export type {
   IntegrationStatus,
 } from "./integration-status";
+export type { IntegrationKind } from "./integration-kind";
 export {
   integrationStatusOrder,
   integrationStatusLabels,
   integrationStatusMeanings,
   integrationStatusShort,
   integrationStatusRank,
+  statusMeaning,
 } from "./integration-status";
 
 /**
@@ -37,9 +52,30 @@ export interface IntegrationBrand {
   path: string;
   hex: string;
 }
+/**
+ * Who authors the thing we ship or adapt — NOT who owns the product we connect
+ * to. Neo4j is Neo4j’s; the Neo4j connector is ours, so that entry carries no
+ * provenance. An entry carries one only when the code or the asset itself comes
+ * from somebody else, and then the page says so, names them, and links them.
+ *
+ * Absence means Invana wrote it. Presence is the disclosure, not a disclaimer:
+ * it informs the reader and credits the author. It does not move liability
+ * anywhere — what we ship inside an install is still ours to review, sandbox
+ * and pin (founder, 02-09-2026: *"so that we dont want to take the credit, or
+ * liabilty and well informing the user"*).
+ */
+export interface IntegrationProvenance {
+  /** The organisation or project that maintains it. */
+  maintainer: string;
+  url?: string;
+  /** True only where we have actually read the source we ship. */
+  reviewed?: boolean;
+}
 export interface Integration {
   slug: string;
   name: string;
+  /** Entity type. Defaults from `category` when the JSON omits it. */
+  kind: IntegrationKind;
   category: string;
   status: IntegrationStatus;
   tagline: string;
@@ -57,6 +93,8 @@ export interface Integration {
    */
   highlights?: { title: string; body: string }[];
   featured?: boolean;
+  /** Set only when somebody other than us builds it. See the interface above. */
+  provenance?: IntegrationProvenance;
   /** Resolved brand logo (SVG path + hex), if available. */
   brand?: IntegrationBrand;
 }
@@ -97,7 +135,11 @@ function readAll(): Integration[] {
       const data = JSON.parse(
         fs.readFileSync(path.join(DIR, f), "utf8")
       ) as Integration;
-      return { ...data, brand: brandFor(data.slug) };
+      return {
+        ...data,
+        kind: data.kind ?? KIND_BY_CATEGORY[data.category] ?? "connector",
+        brand: brandFor(data.slug),
+      };
     });
 }
 
@@ -114,13 +156,23 @@ export function getCategories(): string[] {
 }
 
 /**
- * Query languages an integration speaks, resolved to real directory entries —
- * a tag only becomes a link when a `Graph Query Language` integration of that
- * slug exists, so this can never invent a page.
+ * Kinds actually present in the directory, in display order — so the rail can
+ * never offer a filter that matches nothing.
  */
-export function getQueryLanguages(i: Integration): Integration[] {
-  const langs = readAll().filter((x) => x.category === QUERY_LANGUAGE_CATEGORY);
-  return langs.filter((l) => i.tags.includes(l.slug));
+export function getKinds(): IntegrationKind[] {
+  const present = new Set(readAll().map((i) => i.kind));
+  return integrationKindOrder.filter((k) => present.has(k));
+}
+
+/**
+ * Query languages an entry speaks, resolved from its tags against the static
+ * table in `lib/query-languages.ts`. These used to resolve to directory entries
+ * of their own and link to internal pages; a language is a property of a
+ * database, not a thing you connect, so the link now goes to the language’s
+ * own spec site.
+ */
+export function getQueryLanguages(i: Integration): QueryLanguage[] {
+  return queryLanguagesFor(i.tags);
 }
 
 /**

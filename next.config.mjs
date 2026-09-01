@@ -51,6 +51,20 @@ const config = {
       { source: "/platform", destination: "/products", permanent: true },
 
       /**
+       * Cypher and Gremlin were directory entries until 02-09-2026, when query
+       * languages became a tag on the databases that speak them rather than
+       * cards of their own (founder: a language is not something you bring).
+       * Both pages were in the sitemap and `/integrations/cypher` was one of
+       * the five `supported` pages, so they redirect to the databases view
+       * where the languages are now surfaced, rather than 404.
+       */
+      ...["cypher", "gremlin"].map((slug) => ({
+        source: `/integrations/${slug}`,
+        destination: "/integrations?kind=connector&category=databases",
+        permanent: true,
+      })),
+
+      /**
        * The pre-inversion four product pages (Modeller · Graph Engine · Agents
        * · Studio). Enumerated rather than wildcarded on purpose: real
        * per-product pages for the six return later, and a `/products/:slug`

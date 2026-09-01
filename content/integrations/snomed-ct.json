@@ -1,0 +1,27 @@
+{
+  "kind": "dataset",
+  "category": "Datasets & standards",
+  "status": "planned",
+  "slug": "snomed-ct",
+  "name": "SNOMED CT",
+  "tagline": "The clinical terminology used in health records.",
+  "description": "Map your clinical concepts onto SNOMED CT codes without renaming anything you already have. Both names survive, and the coverage check shows what the standard describes that your model does not.",
+  "logo": "/integrations/snomed-ct.svg",
+  "website": "https://www.snomed.org",
+  "tags": [
+    "healthcare",
+    "terminology",
+    "clinical"
+  ],
+  "links": [
+    {
+      "label": "SNOMED International",
+      "url": "https://www.snomed.org"
+    }
+  ],
+  "provenance": {
+    "maintainer": "SNOMED International",
+    "url": "https://www.snomed.org"
+  },
+  "featured": false
+}

@@ -10,8 +10,9 @@ import {
   getIntegrations,
   getQueryLanguages,
   getRelated,
-  integrationStatusMeanings,
+  statusMeaning,
 } from "@/lib/integrations";
+import { integrationKindNoun } from "@/lib/integration-kind";
 import { JsonLd } from "@/components/site/json-ld";
 import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 
@@ -144,7 +145,7 @@ export default async function IntegrationDetail(props: {
           {i.highlights && i.highlights.length > 0 && (
             <section className="flex flex-col gap-5">
               <h2 className="text-2xl font-semibold tracking-tight">
-                What the connector does
+                What the {integrationKindNoun[i.kind]} does
               </h2>
               <ul className="flex flex-col gap-3.5">
                 {i.highlights.map((h) => (
@@ -205,7 +206,7 @@ export default async function IntegrationDetail(props: {
               <RailLabel>Support status</RailLabel>
               <IntegrationStatusChip status={i.status} className="self-start" />
               <p className="text-sm leading-snug text-muted-foreground">
-                {integrationStatusMeanings[i.status]}
+                {statusMeaning(i.status, i.kind)}
               </p>
             </div>
 
@@ -223,14 +224,35 @@ export default async function IntegrationDetail(props: {
                   </dt>
                   <dd className="flex flex-wrap justify-end gap-x-2 text-right">
                     {languages.map((l) => (
-                      <Link
-                        key={l.slug}
-                        href={`/integrations/${l.slug}`}
+                      <a
+                        key={l.name}
+                        href={l.url}
+                        target="_blank"
+                        rel="noreferrer"
                         className="text-primary hover:underline"
                       >
                         {l.name}
-                      </Link>
+                      </a>
                     ))}
+                  </dd>
+                </div>
+              )}
+              {i.provenance && (
+                <div className="flex justify-between gap-3">
+                  <dt className="text-muted-foreground">Maintained by</dt>
+                  <dd className="min-w-0 text-right">
+                    {i.provenance.url ? (
+                      <a
+                        href={i.provenance.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-primary hover:underline"
+                      >
+                        {i.provenance.maintainer}
+                      </a>
+                    ) : (
+                      i.provenance.maintainer
+                    )}
                   </dd>
                 </div>
               )}
@@ -248,6 +270,27 @@ export default async function IntegrationDetail(props: {
                 </dd>
               </div>
             </dl>
+
+            {/* Said plainly, and only where it is true. The point is to credit
+                the people who built it and to leave the reader in no doubt
+                about whose work they are looking at — not to disclaim
+                anything: what ships inside an install is still ours to review,
+                pin and sandbox. */}
+            {i.provenance && (
+              <>
+                <hr className="border-border" />
+                <div className="flex flex-col gap-2">
+                  <RailLabel>Third-party</RailLabel>
+                  <p className="text-sm leading-snug text-muted-foreground">
+                    Built and maintained by {i.provenance.maintainer}, not by
+                    Invana.{" "}
+                    {i.provenance.reviewed
+                      ? "We have read the source we ship."
+                      : "We have not reviewed it for you."}
+                  </p>
+                </div>
+              </>
+            )}
 
             {i.tags.length > 0 && (
               <>

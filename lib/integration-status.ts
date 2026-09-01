@@ -56,3 +56,35 @@ export const integrationStatusRank: Record<IntegrationStatus, number> =
   Object.fromEntries(
     integrationStatusOrder.map((s, n) => [s, n])
   ) as Record<IntegrationStatus, number>;
+
+/**
+ * Kind-aware meanings.
+ *
+ * The sentences above were written when every entry was a database or a model
+ * provider, so they all reach for the connector SPI. Datasets arrived on
+ * 02-09-2026 and "on the existing connector SPI" is not a true sentence about
+ * SNOMED. Only the rows that actually differ are overridden; everything else
+ * falls through to the wording above, which stays the default.
+ */
+import type { IntegrationKind } from "./integration-kind";
+
+const meaningOverrides: Partial<
+  Record<IntegrationKind, Partial<Record<IntegrationStatus, string>>>
+> = {
+  dataset: {
+    supported:
+      "The adapter is built and checked against the published standard.",
+    compatible:
+      "The standard is published in a form we can read. We have not built the adapter ourselves — tell us if you do.",
+    planned: "On the roadmap. The standards adapter is being built.",
+    requested:
+      "Not on the roadmap. We prioritise standards by demand — open an issue, or write the adapter yourself.",
+  },
+};
+
+export function statusMeaning(
+  status: IntegrationStatus,
+  kind: IntegrationKind = "connector"
+): string {
+  return meaningOverrides[kind]?.[status] ?? integrationStatusMeanings[status];
+}
