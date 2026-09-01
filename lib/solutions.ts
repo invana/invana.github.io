@@ -25,9 +25,13 @@ export interface Solution {
   name: string;
   /** The technical role it plays — subhead and SEO title, never the heading. */
   role: string;
-  /** One line, for cards and the nav. */
+  /** One line, for cards and the nav. Since 02-09-2026 it is also what a
+   * /solutions card leads with — the sentence a visitor actually reads. */
   line: string;
-  /** The longer statement, for the page lead. */
+  /** The longer statement. On /solutions it sits inside the card's folded
+   * "The longer version" disclosure, not in the open: eight of these stacked
+   * were the wall of text the founder cut on 02-09-2026. Still shipped text —
+   * a closed <details> is in the DOM and is indexed. */
   body: string;
   /** Products and features it is delivered with (products.md §2). */
   deliveredWith: string[];
@@ -225,24 +229,33 @@ export const solutions: Solution[] = [
  * disagreed with this one — different names for the same sectors ("Healthcare
  * & life sciences" here vs separate "Healthcare providers" and "Pharma & life
  * sciences" there), plus two sectors that appear nowhere in the sweep. One
- * list, derived, so the two pages cannot drift again. */
-export const industrySweep: { industry: string; domain: string; question: string; actsAs: string }[] = [
-  { industry: "Banking & capital markets", domain: "Financial services", question: "What is our exposure to this counterparty, through everything?", actsAs: "Exposure analyzer · entity resolver · FIBO adapter" },
-  { industry: "Insurance", domain: "Financial services", question: "Is this claimant connected to prior claims?", actsAs: "Link analyzer · entity resolver" },
-  { industry: "Healthcare providers", domain: "Healthcare & life sciences", question: "Is this the same patient? What does this code mean?", actsAs: "Entity resolver · SNOMED / FHIR adapter" },
-  { industry: "Pharma & life sciences", domain: "Healthcare & life sciences", question: "What connects this target, compound, trial and paper?", actsAs: "Research knowledge model · context server" },
-  { industry: "Manufacturing", domain: "Manufacturing & supply chain", question: "Which products use this part?", actsAs: "BOM impact analyzer" },
-  { industry: "Supply chain & logistics", domain: "Manufacturing & supply chain", question: "Who supplies my supplier?", actsAs: "Multi-tier dependency analyzer · GS1 adapter" },
-  { industry: "Energy & utilities", domain: "Energy & infrastructure", question: "What loses power if this asset fails?", actsAs: "Network impact analyzer" },
-  { industry: "Telecom", domain: "Energy & infrastructure", question: "What services ride this circuit?", actsAs: "Dependency analyzer" },
-  { industry: "Retail & e-commerce", domain: "Commerce & media", question: "One customer across channels — and what counts as a category?", actsAs: "Entity resolver · definition authority" },
-  { industry: "Media & advertising", domain: "Commerce & media", question: "Whose taxonomy are we using?", actsAs: "IAB adapter · definition authority" },
-  { industry: "Legal", domain: "Legal, audit & compliance", question: "What connects these parties, contracts and obligations?", actsAs: "Link analyzer · obligation model" },
-  { industry: "Public sector & civic", domain: "Public sector & research", question: "Which programmes touch this person or place?", actsAs: "Entity resolver · link analyzer" },
-  { industry: "Software & platform engineering", domain: "Software & security", question: "Who owns this service, and what depends on it?", actsAs: "Dependency analyzer · context server for coding agents" },
-  { industry: "Cybersecurity", domain: "Software & security", question: "Is this the same asset? What can this credential reach?", actsAs: "Entity resolver · attack-path analyzer · agent governance" },
-  { industry: "Audit, assurance & compliance", domain: "Legal, audit & compliance", question: "Does this client's data actually satisfy the framework?", actsAs: "Standards adapter · evidence trail · decision memory" },
-  { industry: "Climate & public-interest research", domain: "Public sector & research", question: "Where did this claim come from?", actsAs: "Provenance trail · link analyzer" },
+ * list, derived, so the two pages cannot drift again.
+ *
+ * TWO COLUMNS CAME OFF, 02-09-2026 — `question` (the one question that
+ * industry asks) and `actsAs` (what Invana is to it). They rendered as the
+ * /solutions band "Sixteen industries, one question each", which the founder
+ * removed from the site: *"we need the industries in the current repo, but not
+ * in the website"*. Both columns are intact in `solutions.md` §4, which is the
+ * source this file mirrors; they are not re-added here unless a page renders
+ * them again. What survives is the pair the site actually derives from —
+ * industry → sector, for `domainsWeAreHeadingFor` on /about. */
+export const industrySweep: { industry: string; domain: string }[] = [
+  { industry: "Banking & capital markets", domain: "Financial services" },
+  { industry: "Insurance", domain: "Financial services" },
+  { industry: "Healthcare providers", domain: "Healthcare & life sciences" },
+  { industry: "Pharma & life sciences", domain: "Healthcare & life sciences" },
+  { industry: "Manufacturing", domain: "Manufacturing & supply chain" },
+  { industry: "Supply chain & logistics", domain: "Manufacturing & supply chain" },
+  { industry: "Energy & utilities", domain: "Energy & infrastructure" },
+  { industry: "Telecom", domain: "Energy & infrastructure" },
+  { industry: "Retail & e-commerce", domain: "Commerce & media" },
+  { industry: "Media & advertising", domain: "Commerce & media" },
+  { industry: "Legal", domain: "Legal, audit & compliance" },
+  { industry: "Public sector & civic", domain: "Public sector & research" },
+  { industry: "Software & platform engineering", domain: "Software & security" },
+  { industry: "Cybersecurity", domain: "Software & security" },
+  { industry: "Audit, assurance & compliance", domain: "Legal, audit & compliance" },
+  { industry: "Climate & public-interest research", domain: "Public sector & research" },
 ];
 
 /** The sectors /about states as direction, derived from the sweep above so the

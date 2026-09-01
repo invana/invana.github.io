@@ -10,7 +10,8 @@ import {
 } from "@/components/marketing/section";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { StatusLegend } from "@/components/marketing/status-legend";
-import { solutions, industrySweep } from "@/lib/solutions";
+import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
+import { solutions } from "@/lib/solutions";
 import { pageMetadata } from "@/lib/seo";
 
 /* NOTE: `solution.reach` (universal / needs-a-domain) is internal go-to-market
@@ -24,7 +25,37 @@ import { pageMetadata } from "@/lib/seo";
  * around four sentences of substance. The substance now sits inline here, one
  * block per solution with `#<id>` as its address, and the industry section is
  * gone entirely (founder directive, 02-09-2026). Links that used to point at
- * `/solutions/<id>` point at `/solutions#<id>`. */
+ * `/solutions/<id>` point at `/solutions#<id>`.
+ *
+ * REDRAWN 02-09-2026 (founder: *"looks like a lot of text… use pointers, or
+ * boxes… two column design or something clean to reduce paragraphs"*). What
+ * changed, and why each move was the one available:
+ *
+ *  - Eight full-width rows became a two-column flush grid of boxes — the same
+ *    `FlushGrid` / `CellCorners` cell /products already uses for the six
+ *    products, so the two header menus now look like siblings. Halves the
+ *    column height and gives every solution a visible edge.
+ *  - The card leads with `solution.line` — one sentence, verb-first, already
+ *    written for exactly this job — instead of `solution.body`, four sentences
+ *    stacked eight times over. That was ~440 words of unbroken paragraph, which
+ *    is what the page was being read as.
+ *  - `body` is NOT deleted: it is folded into a native `<details>` at the foot
+ *    of each card ("The longer version"). Disclosure rather than removal keeps
+ *    the copy in the DOM for search engines and for the reader who wants it,
+ *    and costs nothing at rest. Same idiom as the contact form's optional
+ *    block — native element, no JavaScript, closed by default.
+ *  - `deliveredWith` reads "Product — what it does"; the product half is now
+ *    split out and set in the foreground so the list scans as pointers rather
+ *    than as five more sentences.
+ *  - Every standfirst on the page was cut to one sentence.
+ *
+ * The sixteen-industry sweep — "Sixteen industries, one question each" — was
+ * redrawn into that same grid and then **removed from the site entirely**
+ * later the same day (founder: *"we need the industries in the current repo,
+ * but not in the website"*). It lives in `company/mvp/08-2026.2/solutions.md`
+ * §4, which is where it was always derived; the site keeps only what it
+ * derives from it — the six sectors /about states as direction
+ * (`domainsWeAreHeadingFor`). */
 
 /* The count is derived, never typed. The h1 said "Nine things" and the section
  * under it said "The eight" — D24 removed *Test before you commit* and the
@@ -35,6 +66,17 @@ const WORD = ["zero", "one", "two", "three", "four", "five", "six", "seven", "ei
 const TITLE_WORD = `${WORD[0].toUpperCase()}${WORD.slice(1)}`;
 
 const statusesInUse = [...new Set(solutions.map((s) => s.status))];
+
+/** `deliveredWith` entries are written "Product — what it does". Split on the
+ * FIRST em dash only: several tails carry their own punctuation (`Governance —
+ * grants: domain → type → …`), and splitting on all of them would strand half
+ * the line. An entry without one degrades to a plain bullet. */
+function splitDelivered(entry: string): [string, string] {
+  const at = entry.indexOf(" — ");
+  return at === -1
+    ? [entry, ""]
+    : [entry.slice(0, at), entry.slice(at + 3)];
+}
 
 export const metadata: Metadata = pageMetadata({
   title: "Solutions",
@@ -56,8 +98,7 @@ export default function SolutionsPage() {
           <>
             Products are what you open. These are what you can{" "}
             <span className="text-foreground">do</span> — each one delivered by
-            the same governed model, and each one serving a person and an agent
-            from it.
+            the same governed model.
           </>
         }
       >
@@ -78,8 +119,6 @@ export default function SolutionsPage() {
           eyebrow="What you can do"
           title={`${TITLE_WORD} outcomes, one governed model behind all of them`}
         >
-          Every solution carries the technical name underneath it — the outcome
-          is what you buy, the role is what your engineers will search for.
           Nothing here is a separate purchase: each one is the same six
           products, assembled for a different job.
         </SectionHead>
@@ -88,92 +127,94 @@ export default function SolutionsPage() {
           <StatusLegend only={statusesInUse} />
         </div>
 
-        <div className="mt-12 border-t border-border">
-          {solutions.map((s) => (
-            <article
-              key={s.id}
-              id={s.id}
-              className="grid scroll-mt-20 gap-6 border-b border-border py-10 lg:grid-cols-[20rem_1fr] lg:gap-14"
-            >
-              <div>
-                <p className={EYEBROW}>{s.role}</p>
-                <h3 className="mt-3 text-xl font-medium tracking-tight">
-                  {s.name}
-                </h3>
-                <div className="mt-4">
-                  <StatusChip status={s.status} />
+        {/* Eight cells over two columns divides evenly — no fillers. */}
+        <div className="mt-12">
+          <FlushGrid columns="grid-cols-1 lg:grid-cols-2">
+            {solutions.map((s) => (
+              <article
+                key={s.id}
+                id={s.id}
+                className="relative flex scroll-mt-24 flex-col bg-background p-6 lg:p-8"
+              >
+                <CellCorners />
+
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className={EYEBROW}>{s.role}</p>
+                    <h3 className="mt-2 text-xl font-medium tracking-tight">
+                      {s.name}
+                    </h3>
+                  </div>
+                  <StatusChip status={s.status} className="mt-0.5" />
                 </div>
-              </div>
 
-              <div className="max-w-2xl">
-                <p className="text-foreground">{s.body}</p>
+                <p className="mt-4 text-foreground">{s.line}</p>
 
-                <ul className="mt-6 space-y-2">
-                  {s.deliveredWith.map((d) => (
-                    <li key={d} className="flex items-start gap-3 text-sm">
-                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                      <span>{d}</span>
-                    </li>
-                  ))}
+                {/* flex-1 on the list, so cards of unequal length still line
+                    their disclosure rows up along the bottom of each row. */}
+                <ul className="mt-6 flex-1 space-y-2.5 border-t border-border pt-5">
+                  {s.deliveredWith.map((d) => {
+                    const [product, does] = splitDelivered(d);
+                    return (
+                      <li key={d} className="flex items-start gap-2.5 text-sm">
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                        <span className="text-muted-foreground">
+                          <span className="font-medium text-foreground">
+                            {product}
+                          </span>
+                          {does && ` — ${does}`}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
 
                 {s.gaps && s.gaps.length > 0 && (
-                  <div className="mt-6 border-l-2 border-border pl-4">
-                    <p className={EYEBROW}>Not built yet</p>
-                    <ul className="mt-2 space-y-2">
-                      {s.gaps.map((g) => (
-                        <li
-                          key={g}
-                          className="flex items-start gap-3 text-sm text-muted-foreground"
-                        >
-                          <CircleDashed className="mt-0.5 size-4 shrink-0" />
-                          <span>{g}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <ul className="mt-4 space-y-2 border-t border-border pt-4">
+                    {s.gaps.map((g) => (
+                      <li
+                        key={g}
+                        className="flex items-start gap-2.5 text-sm text-muted-foreground"
+                      >
+                        <CircleDashed className="mt-0.5 size-3.5 shrink-0" />
+                        <span>
+                          <span className="font-medium">Not built yet</span> —{" "}
+                          {g}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 )}
-              </div>
-            </article>
-          ))}
+
+                {/* The four-sentence statement, folded. Native
+                    `<details>`/`<summary>`: it is the semantic element for a
+                    disclosure, it needs no JavaScript, and it must be closed on
+                    arrival — an open one puts the wall of text straight back. */}
+                <details className="group mt-5 border-t border-border pt-4">
+                  <summary className="cursor-pointer list-none text-sm font-medium marker:content-none">
+                    {/* aria-hidden: <summary> announces its own expanded state,
+                        and "plus sign" reads as noise before the label. */}
+                    <span aria-hidden className="text-primary group-open:hidden">
+                      ＋{" "}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="hidden text-primary group-open:inline"
+                    >
+                      －{" "}
+                    </span>
+                    The longer version
+                  </summary>
+                  <p className="mt-3 text-sm text-muted-foreground">{s.body}</p>
+                </details>
+              </article>
+            ))}
+          </FlushGrid>
         </div>
 
         <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
           Where something is not built, we say so rather than implying
-          otherwise. Every capability on this site carries a marker, and nothing
-          planned is presented as shipping.
-        </p>
-      </Band>
-
-      {/* The industry sweep */}
-      <Band id="industries">
-        <SectionHead
-          eyebrow="Where they get used"
-          title="Sixteen industries, one question each"
-        >
-          The same {WORD} solutions, in the words the people who need them
-          actually use. Every one of these questions is about how things are
-          connected — which is why they all come back to one model.
-        </SectionHead>
-        <div className="mt-10 border border-border">
-          {industrySweep.map((row) => (
-            <div
-              key={row.industry}
-              className="grid gap-x-8 gap-y-1 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[18rem_1fr] lg:items-baseline"
-            >
-              <p className="font-medium">{row.industry}</p>
-              {/* Capped: at the full 1224px rail this cell was running to about
-                  130 characters a line, roughly double a comfortable measure. */}
-              <p className="max-w-2xl text-sm text-foreground">
-                “{row.question}”
-              </p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
-          Industries are where these land, not solutions in themselves — and
-          they are direction rather than a customer list until there are
-          deployments to name.
+          otherwise — every capability on this site carries a marker.
         </p>
       </Band>
     </div>
