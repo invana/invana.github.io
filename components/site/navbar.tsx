@@ -130,6 +130,15 @@ const solutionsExplore: NavEntry[] = [
   { href: "/pricing", title: "Pricing" },
 ];
 
+/** The design kit's DropdownMenuContent ships a glass panel — translucent
+ * `bg-popover/80`, a `backdrop-blur-md` and an `shadow-xl` — which reads as a
+ * glossy sheet floating over the page and lets the hero bleed through the menu.
+ * The header menus are opaque surfaces instead: solid popover fill, no blur, a
+ * plain shadow. Kept as one constant so the three panels cannot drift apart.
+ * (If the kit ever drops the gloss from `@invana/ui`, this can go.) */
+const MENU_PANEL =
+  "w-auto p-0 bg-popover supports-[backdrop-filter]:bg-popover backdrop-blur-none shadow-md";
+
 function NavDropdown({
   label,
   groups,
@@ -146,7 +155,7 @@ function NavDropdown({
           {label} <ChevronDown className="size-3.5 opacity-60" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-auto p-0">
+      <DropdownMenuContent align="start" className={MENU_PANEL}>
         <div className="flex divide-x divide-border">
           {groups.map((g, i) => (
             <div key={g.label ?? i} className="w-64 p-2">
@@ -204,7 +213,7 @@ function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
           Products <ChevronDown className="size-3.5 opacity-60" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-auto p-0">
+      <DropdownMenuContent align="start" className={MENU_PANEL}>
         <div className="flex divide-x divide-border">
           {/* Products + integrations */}
           <div className="w-lg p-4">
@@ -296,7 +305,7 @@ function SolutionsDropdown() {
           Solutions <ChevronDown className="size-3.5 opacity-60" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-auto p-0">
+      <DropdownMenuContent align="start" className={MENU_PANEL}>
         <div className="flex divide-x divide-border">
           <div className="w-lg p-4">
             <p className="mb-3 text-sm font-semibold">
@@ -469,7 +478,7 @@ function MobileNav() {
           variant="ghost"
           size="icon"
           aria-label="Open menu"
-          className="md:hidden"
+          className="lg:hidden"
         >
           <Menu className="size-4" />
         </Button>
@@ -587,13 +596,19 @@ export function SiteNavbar({
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
       <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4">
-        <div className="flex items-center gap-2 md:gap-4">
+        {/* The desktop rail switches on at `lg`, not `md` (founder, 02-09-2026:
+            "responsive in mobile and tablet"). Four dropdowns plus Pricing and
+            Blog, against the CTA and three icons on the right, needs ~1000px;
+            at md the two clusters collided and pushed the theme toggle off the
+            right edge of an 830px tablet. Same four menus, same order — only
+            the width at which the sheet hands over. */}
+        <div className="flex items-center gap-2 lg:gap-4">
           <MobileNav />
           <Link href="/" className="text-lg font-bold text-primary">
             Invana
           </Link>
 
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             <ProductsDropdown brands={integrationBrands} />
             <SolutionsDropdown />
             <NavDropdown label="Developers" groups={developerGroups} />
@@ -618,8 +633,8 @@ export function SiteNavbar({
             icon buttons here have far less internal padding, and at gap-1 the
             right edge read visibly tighter than the left (founder, 31-08-2026).
             gap-4 lands icon-to-icon at ~28px — the same rhythm. */}
-        <div className="flex items-center gap-4">
-          <Button size="sm" asChild className="hidden md:inline-flex">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <Button size="sm" asChild className="hidden sm:inline-flex">
             <Link href="/get-started">Get started</Link>
           </Button>
           {/* Search sits immediately right of the CTA (founder, 01-09-2026),
