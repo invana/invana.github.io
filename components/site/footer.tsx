@@ -16,8 +16,8 @@ export function SiteFooter() {
           <div className="text-lg font-bold text-primary">Invana</div>
           {/* The ratified description, not a tagline of its own. This slot
               carried "Build systems that learn." on all 14 templates — a fourth
-              tagline competing with the hero, the category line and the social
-              card. One line, one home (platform.md §1). */}
+              tagline competing with the hero, the meta description and the social
+              card. One line, one home (products.md §1). */}
           <p className="mt-2 text-sm text-muted-foreground">
             {hero.description}
           </p>

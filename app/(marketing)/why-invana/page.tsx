@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 /* Category-level by rule: no competitor in our lane is named until the
  * comparison pages ship (roadmap P5). Allies and never-ours tools may be named
- * because platform.md §6 names them. */
+ * because products.md §6 names them. */
 const categories = [
   {
     name: "Graph databases",

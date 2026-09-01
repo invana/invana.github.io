@@ -12,10 +12,11 @@ import type { ReactNode } from "react";
  * Honesty rules this component holds (website CLAUDE.md):
  * - **Simulate is not drawn.** Scenario simulation was removed from the plan
  *   outright (founder directive, 31-08-2026) — not deferred, absent.
- * - Build state is carried by the caption in words, not by a marker on each
- *   block. A per-block dot was tried and removed (founder, 31-08-2026: "why is
- *   green dots in few nodes?") — an encoding a reader has to ask about is
- *   worse on a homepage than the sentence it replaced.
+ * - The diagram carries no build state of its own (founder, 02-09-2026 — the
+ *   caption was removed). A per-block dot was tried and removed before it
+ *   (founder, 31-08-2026: "why is green dots in few nodes?"). Build state on
+ *   this page now lives in the How-it-works honesty note and the status chips
+ *   under it; nothing here may be drawn that products.md §2 does not list.
  * - Source rows are categories, not claimed connectors — `products.md` §2
  *   "Source connectors" (🔜) lists exactly these six.
  *
@@ -368,12 +369,6 @@ export function ConnectServe() {
           })}
         </svg>
       </div>
-
-      <figcaption className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        Shipping today: Modeller · Explorer · Ingestion · the graph engine.
-        In build: Agents · Governance · Domains. Neo4j is the connector we have
-        run end to end — the rest sit on the same open SPI.
-      </figcaption>
     </figure>
   );
 }

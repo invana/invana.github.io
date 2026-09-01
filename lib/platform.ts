@@ -57,19 +57,75 @@ export const statusLegend: { status: Status; meaning: string }[] = [
 /* in §6 — never here first.                                                  */
 /* ========================================================================== */
 
-/** The ratified hero (platform.md §1 — one home; do not re-word here). */
+/**
+ * The ratified hero (products.md §1 — one home; do not re-word here).
+ *
+ * Four strings because there are four surfaces with four different limits — not
+ * four ways of saying the same thing:
+ *
+ *   tagline       h1                        the claim
+ *   description   hero subhead + OG card    ~2 lines
+ *   titleTag      <title>                   =<60 chars, or Google truncates
+ *   metaDescription  <meta name="description"> ~160 chars, carries the long tail
+ *
+ * (metaDescription was `categoryLine` until 02-09-2026 — the old name said what
+ * the string once was, not what it feeds.)
+ *
+ * They repeat "ontology", "knowledge graph" and "AI agents" deliberately: each
+ * surface is indexed on its own. Wording history, the term-placement plan and
+ * the reason "operating system" is ours to say all live in website-content.md
+ * §1 — do not restate any of it here.
+ */
 export const hero = {
-  tagline: "Model knowledge graphs that humans and AI agents can use.",
+  tagline: "An ontology-governed operating system for humans and AI agents.",
   description:
-    "One governed ontology — the source of truth and facts your people explore and your agents use as context.",
+    "Open-source knowledge graphs your AI agents use as grounded context, and your people can audit answer by answer.",
   kickers: ["Open source", "Self-hosted", "Governed"],
-  /** SEO/meta role only — never the visible lead (demoted 29-08-2026). */
-  categoryLine:
-    "Invana is the open-source platform for knowledge graphs — model your domain, see it, and ask it questions in plain English. Self-hosted.",
+  titleTag: "Invana — Ontology-governed OS for humans and AI agents",
+  metaDescription:
+    "Open-source, self-hosted ontology and knowledge graph platform for governed AI agents — model your domain, ask in plain English, serve bounded context over MCP.",
 };
 
 /** How it works — five steps, written for a reader who runs a team, not a
  * terminal. Each step carries a plain-language example. */
+/**
+ * The three questions the `why-model` band opens on.
+ *
+ * They were the first three sentences of a five-clause standfirst (founder,
+ * 02-09-2026 — the same "too much text" call as the cells below them). As
+ * chips they are read in a glance and the sentence under them only has to
+ * carry the consequence.
+ */
+export const whyModelQuestions = [
+  "Who owns what?",
+  "What depends on what?",
+  "What moved where?",
+];
+
+/**
+ * The `why-model` band's three cells.
+ *
+ * They replaced two prose paragraphs (founder, 02-09-2026: "instead of soo
+ * much text … add them as highlighting points or text in few boxes … more
+ * readable instantly"). Same three claims in the same order the prose made
+ * them — what it is, why it stays true, who it serves — one per cell so the
+ * band is scannable at a glance.
+ */
+export const whyModel: { title: string; body: string }[] = [
+  {
+    title: "Written down once",
+    body: "What a customer is. What an account is. How they connect. What the rules are.",
+  },
+  {
+    title: "Live, not a wiki page",
+    body: "Not a diagram that goes stale — the definition every answer is checked against.",
+  },
+  {
+    title: "One model, two audiences",
+    body: "People explore it and ask in plain English. AI tools get context they cannot step outside of.",
+  },
+];
+
 export const howItWorks: {
   n: string;
   title: string;
@@ -117,8 +173,9 @@ export const howItWorks: {
   },
 ];
 
-/** The website feature grid — seven capability groups (platform.md §1).
- * The pointer is the group's lead-in line; statuses come from roadmap.md. */
+/** The website feature grid — seven capability groups (products.md §2).
+ * The pointer is the group's lead-in line; statuses come from products.md §2
+ * and move only on the code evidence recorded in its §6. */
 export interface FeatureGroupEntry {
   name: string;
   line: string;
@@ -234,7 +291,7 @@ export const featureGroups: FeatureGroup[] = [
   },
 ];
 
-/** The four commitments (platform.md §1) — plain-voice versions. */
+/** The four commitments (products.md §1) — plain-voice versions. */
 export const commitments = [
   {
     title: "Your data stays yours",
@@ -254,7 +311,7 @@ export const commitments = [
   },
 ];
 
-/** Who uses it (platform.md §3) — four people, four first mornings. */
+/** Who uses it (website-content.md §4) — four people, four first mornings. */
 export const people = [
   {
     name: "Priya",
@@ -292,7 +349,7 @@ export const notOurs = [
   { title: "Acting without a record", why: "Invana grounds decisions and records them. It does not act on your business without a decision, a gate and a record." },
 ];
 
-/** The six products (platform.md §2) — defined by the job each does.
+/** The six products (products.md §2) — defined by the job each does.
  * Studio is the workspace, not a seventh product.
  *
  * INTERNAL, NEVER RENDERED: the T1–T5 tier each product sits on. Tiers are
@@ -309,7 +366,7 @@ export const products6: { id: string; name: string; job: string; notItsJob: stri
   { id: "governance", name: "Governance", job: "Where people and agents choose, and the record of it — approvals, the ledger, the register of every agent, the stop for all of it.", notItsJob: "Doing the work, or deciding what is true." },
 ];
 
-/** Open source and what is paid (platform.md §5 · D19 · D20). */
+/** Open source and what is paid (products.md §3 · D19 · D20). */
 export const openPaid = {
   licence: "Apache 2.0 — the whole platform, not a permissive client library wrapped around a commercial core.",
   rows: [

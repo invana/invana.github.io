@@ -33,9 +33,9 @@ const pages: SearchEntry[] = [
   {
     href: "/",
     title: "Home",
-    desc: "Model knowledge graphs that humans and AI agents can use.",
+    desc: "An ontology-governed operating system for humans and AI agents.",
     group: "Pages",
-    keywords: "overview start hero knowledge graph",
+    keywords: "overview start hero ontology knowledge graph operating system",
   },
   {
     href: "/products",

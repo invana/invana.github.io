@@ -14,15 +14,23 @@ import type { ReactNode } from "react";
 export const EYEBROW =
   "text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground";
 
-/** Page-band heading: eyebrow, headline, optional standfirst. */
+/**
+ * Page-band heading: eyebrow, headline, optional subhead, optional standfirst.
+ *
+ * `subtitle` sits between the h2 and the standfirst, body size but foreground
+ * colour, so a band can read claim → instruction → explanation instead of a
+ * headline over two indistinguishable paragraphs.
+ */
 export function SectionHead({
   eyebrow,
   title,
+  subtitle,
   children,
   center = false,
 }: {
   eyebrow: string;
   title: ReactNode;
+  subtitle?: ReactNode;
   children?: ReactNode;
   center?: boolean;
 }) {
@@ -32,6 +40,15 @@ export function SectionHead({
       <h2 className="mt-3 text-balance text-3xl font-medium tracking-tight sm:text-4xl">
         {title}
       </h2>
+      {subtitle && (
+        <p
+          className={`mt-3 max-w-2xl text-lg font-medium text-foreground ${
+            center ? "mx-auto" : ""
+          }`}
+        >
+          {subtitle}
+        </p>
+      )}
       {children && (
         <p
           className={`mt-4 max-w-2xl text-lg text-muted-foreground ${

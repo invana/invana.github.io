@@ -8,11 +8,16 @@ import { GroundedAsk } from "@/components/marketing/grounded-ask";
 import { ConnectServe } from "@/components/marketing/connect-serve";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { Band, SectionHead } from "@/components/marketing/section";
-import { hero, howItWorks } from "@/lib/platform";
+import {
+  hero,
+  howItWorks,
+  whyModel,
+  whyModelQuestions,
+} from "@/lib/platform";
 
 export const metadata: Metadata = {
-  // The category line's decided role is SEO/meta — never the visible lead.
-  description: hero.categoryLine,
+  // `metaDescription` is SEO/meta only — never the visible lead.
+  description: hero.metaDescription,
 };
 
 export default function Home() {
@@ -50,15 +55,17 @@ export default function Home() {
                 ))}
               </div>
 
+              {/* Wording is `hero.tagline`; the split is presentation only.
+                  Accent on "ontology-governed" — the differentiating half. */}
               <h1 className="mt-7 text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-                Model knowledge graphs that humans and AI agents can{" "}
-                <span className="text-primary">use.</span>
+                An <span className="text-primary">ontology-governed</span>{" "}
+                operating system for humans and AI agents.
               </h1>
 
               <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-                One governed ontology — the{" "}
-                <span className="text-foreground">source of truth and facts</span>{" "}
-                your people explore and your agents use as context.
+                Open-source knowledge graphs your AI agents use as{" "}
+                <span className="text-foreground">grounded context</span>, and
+                your people can audit answer by answer.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -87,12 +94,33 @@ export default function Home() {
       <Band id="why-model">
         <SectionHead
           eyebrow="Why model anything"
-          title="Connect your data. Name the things in it and how they relate."
-        >
-          Who owns what. What depends on what. What moved where. That knowledge
-          sits in a database almost nobody can query, and in people&rsquo;s
-          heads — so every analyst, dashboard and AI tool has to rediscover it.
-        </SectionHead>
+          title="The relationships your agents don't have to rediscover every time."
+          subtitle="An ontology: the things in your data, and how they connect."
+        />
+
+        {/* The questions as chips, the consequence in one line — the standfirst
+            was five clauses and read as a wall (founder, 02-09-2026).
+            "Spread across the systems you run" is where the multi-source idea
+            lives: it describes the reader's world, so it needs no connector
+            claim behind it — multi-database domains is 🔭 and app connectors
+            are 🔜. The tail avoids "rediscover"; the h2 above owns that word. */}
+        <div className="mt-6">
+          <ul className="flex flex-wrap gap-2">
+            {whyModelQuestions.map((q) => (
+              <li
+                key={q}
+                className="border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground"
+              >
+                {q}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+            Spread across the systems you run — part of it behind a query
+            language, the rest in someone&rsquo;s head. Every analyst, dashboard
+            and AI tool starts from scratch.
+          </p>
+        </div>
 
         {/* The picture the section argues for: sources in, one board, consumers
             out. Drafted and signed off in the company repo, 31-08-2026. */}
@@ -100,21 +128,24 @@ export default function Home() {
           <ConnectServe />
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
-          <p className="text-foreground">
-            An <span className="font-medium">ontology</span> is just that
-            knowledge written down once: what a customer is, what an account is,
-            how they connect, and what the rules are. Not a diagram that goes
-            stale in a wiki — the live definition every answer is checked
-            against.
-          </p>
-          <p className="text-foreground">
-            Once it exists, the same map serves everyone:{" "}
-            <span className="font-medium">your people</span> explore it visually
-            and question it in plain English;{" "}
-            <span className="font-medium">your AI tools</span> get it as
-            governed context they cannot step outside of. One model, one truth,
-            one record.
+        {/* Three cells, not two paragraphs (founder, 02-09-2026) — the band
+            has to be readable at a glance, and prose under a diagram is the
+            first thing a scanning reader skips. */}
+        <div className="mt-12">
+          <FlushGrid columns="grid-cols-1 sm:grid-cols-3">
+            {whyModel.map((c) => (
+              <div
+                key={c.title}
+                className="relative flex flex-col bg-background p-6"
+              >
+                <CellCorners />
+                <p className="font-semibold">{c.title}</p>
+                <p className="pt-2 text-sm text-foreground">{c.body}</p>
+              </div>
+            ))}
+          </FlushGrid>
+          <p className="mt-6 text-lg font-medium">
+            One model, one truth, one record.
           </p>
         </div>
       </Band>
@@ -126,9 +157,15 @@ export default function Home() {
         <SectionHead
           eyebrow="How it works"
           title="Five steps, one ontology doing all the work"
+          subtitle="You don't draw the model on a blank page. Your systems already hold most of it."
         >
-          No migration project, no consultants. Connect what you run, describe
-          what you know, and everything downstream inherits it.
+          {/* The import beat (founder, 02-09-2026): most of the modelling is
+              already done inside the customer's systems — that is the honest
+              answer to "how", and it is what makes the five steps small. */}
+          Your CRM knows what a customer is. Your tracker knows what a ticket
+          is. Neither can see the other. Point Invana at a database you already
+          run and it drafts the first model from what is there — no migration
+          project, no consultants.
         </SectionHead>
 
         {/* The honesty note. It lives here rather than in the hero because this
@@ -165,6 +202,16 @@ export default function Home() {
             ))}
           </FlushGrid>
         </div>
+
+        {/* The pay-off the five steps add up to. Says knowledge graph once —
+            the ontology is the model, the graph is that model with your data
+            in it — and lands the founder's "second brain" in plain English. */}
+        <p className="mt-8 max-w-2xl text-foreground">
+          Five steps in, the map is filled with your data: a{" "}
+          <span className="font-medium">knowledge graph</span> — a second brain
+          for your operations, and the thing every answer after it is checked
+          against.
+        </p>
 
         <Link
           href="/products"

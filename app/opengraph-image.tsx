@@ -5,7 +5,7 @@ import { hero } from "@/lib/platform";
  * Social card. Rendered at build time, so a link to invana.io stops previewing
  * as a blank rectangle on HN, LinkedIn and Slack.
  *
- * Every string here comes from the ratified hero (platform.md §1). The card
+ * Every string here comes from the ratified hero (products.md §1). The card
  * previously carried the withdrawn "Agents you can audit / Knowledge they can
  * trust" headline, the term "MCP-native" (used nowhere else on the site) and
  * four chips reading L1–L4 — the internal tier codes that were pulled from
@@ -21,10 +21,15 @@ export const alt = `Invana — ${hero.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/* The tagline is set on two lines, broken before the accented verb so the card
-   ends on the promise rather than mid-clause. */
-const HEAD_LEAD = "Model knowledge graphs that";
-const HEAD_TAIL = "humans and AI agents can use.";
+/* The tagline, hand-broken onto three lines with the accent on the first.
+   Satori gives no control over where a wrap lands and a break inside
+   "ontology-governed" would be the worst of them, so the breaks are explicit —
+   re-set these by hand if `hero.tagline` changes. */
+const HEAD_LINES = [
+  "An ontology-governed",
+  "operating system for",
+  "humans and AI agents.",
+];
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -53,28 +58,21 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div
-            style={{
-              fontSize: 70,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: "-0.02em",
-              color: "#f2f4f3",
-            }}
-          >
-            {HEAD_LEAD}
-          </div>
-          <div
-            style={{
-              fontSize: 70,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: "-0.02em",
-              color: "#66e29a",
-              marginTop: -24,
-            }}
-          >
-            {HEAD_TAIL}
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            {HEAD_LINES.map((line, i) => (
+              <div
+                key={line}
+                style={{
+                  fontSize: 64,
+                  fontWeight: 700,
+                  lineHeight: 1.06,
+                  letterSpacing: "-0.02em",
+                  color: i === 0 ? "#66e29a" : "#f2f4f3",
+                }}
+              >
+                {line}
+              </div>
+            ))}
           </div>
           <div style={{ fontSize: 28, color: "#8b9490", maxWidth: 940 }}>
             {hero.description}

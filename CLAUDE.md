@@ -105,17 +105,22 @@ marketing HTML goes stale against the code; one kept next to the code cannot.
   never be rendered. (Founder directive, 31-08-2026, after "Sells everywhere" /
   "Needs a domain" shipped as public menu headings.)
 
-Positioning guardrails that copy must hold (08-2026.2 platform.md §4, D19, D20):
+Positioning guardrails that copy must hold (08-2026.2 products.md §4, D19, D20):
 
-- **The hero is ratified, one home, verbatim** — tagline "Model knowledge graphs
-  that humans and AI agents can use.", description "One governed ontology — the
-  source of truth your people explore and your agents use as context.", kickers
-  "Open source · Self-hosted · Governed" (third chip revised 02-09-2026;
-  "Governed AI" is barred — it names the AI-governance category we do not ship).
-  Never re-word it;
-  changes happen in the company repo first. The old category line ("the
-  open-source platform for knowledge graphs…") is meta-description/SEO only —
-  ⚑ it is the one surviving public use of "platform" and is a founder call.
+- **The hero is ratified, one home, verbatim** — tagline "An ontology-governed
+  operating system for humans and AI agents.", description "Open-source knowledge
+  graphs your AI agents use as grounded context, and your people can audit
+  answer by answer.", kickers "Open source · Self-hosted · Governed"
+  (all three revised 02-09-2026; "Governed AI" is barred as a kicker — it names
+  the AI-governance category we do not ship). Never re-word it; changes happen in
+  the company repo first.
+  - **`-governed`, never `-powered`.** "Ontology-powered operating system" is
+    Palantir's exact string and is barred, along with *ontology-driven* /
+    *ontology-based* / *powered by your ontology*. The ontology is the boundary,
+    not the engine — that one word is the whole distance between the sentences.
+  - **Which hero string feeds which surface** is the table above `hero` in
+    `lib/platform.ts` — the `<title>` comes from `titleTag` (≤60 chars), not from
+    the tagline. Never write either string inline.
 - **Lead with the products, agents second.** The 08-2026.2 inversion: the graph
   platform (model · explore · ask) is the story; agents and governance are what
   it grows into. Gatehouse framing is withdrawn — no flight-recorder hero, no
@@ -159,7 +164,7 @@ Modeller · Explorer · Domains · Agents · Governance — defined by the job e
 does; **Studio is the workspace, not a seventh product**. Tiers (T1–T5) are
 architecture, not navigation. `lib/marketing-products.ts` still carries the
 pre-inversion four (Modeller · Graph Engine · Agents · Studio) — rewrite it and
-`/products/*` against platform.md §2, then retire the old registry.
+`/products/*` against products.md §2, then retire the old registry.
 
 **Pre-launch trim (28-08-2026).** Removed: `/solutions` (+9), `/use-cases` (+3),
 `/api-reference`, `/cookbooks`. The first two claimed outcomes with no

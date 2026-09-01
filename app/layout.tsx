@@ -5,7 +5,7 @@ import { RootProvider } from "fumadocs-ui/provider/next";
 import { hero } from "@/lib/platform";
 
 /**
- * Site-wide defaults, taken from the ratified hero (platform.md §1) so the tab
+ * Site-wide defaults, taken from the ratified hero (products.md §1) so the tab
  * title, the search result and the social card all say what the homepage says.
  *
  * They used to say "agents you can audit, knowledge they can trust" — the
@@ -14,16 +14,17 @@ import { hero } from "@/lib/platform";
  * the browser tab, the Google snippet and every pasted link were still selling
  * the old story. Never re-word these by hand — they come from `hero`.
  *
- * The category line's decided role is the meta *description*, never the title.
+ * Which `hero` string goes where is the table above `hero` in lib/platform.ts.
+ * Title and description come from there; never write either one here.
  */
-const TITLE = `Invana — ${hero.tagline.replace(/\.$/, "")}`;
+const TITLE = hero.titleTag;
 
 export const metadata: Metadata = {
   title: {
     default: TITLE,
     template: "%s — Invana",
   },
-  description: hero.categoryLine,
+  description: hero.metaDescription,
   metadataBase: new URL("https://invana.io"),
   openGraph: {
     type: "website",
