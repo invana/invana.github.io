@@ -238,7 +238,7 @@ export const featureGroups: FeatureGroup[] = [
 export const commitments = [
   {
     title: "Your data stays yours",
-    body: "Invana connects to your databases. It never hosts your data, never copies it out, and runs entirely on your infrastructure — including with local AI models.",
+    body: "Invana connects to the databases you already run. It does not host them, does not copy your data out, and runs entirely on your own infrastructure — including with local AI models.",
   },
   {
     title: "Nothing is a black box",
@@ -278,9 +278,13 @@ export const people = [
   },
 ];
 
-/** What Invana does not do (platform.md §6) — the honesty section. */
+/** What Invana does not do (products.md §4) — the honesty section.
+ *
+ * These are SCOPE boundaries only. "Hosted SaaS" was a row here until
+ * 01-09-2026 and was removed by D27: how Invana is delivered is stated in the
+ * present tense (self-hosted) on /pricing, never as a promise about what will
+ * never exist. Do not re-add it, and do not add a row hinting the other way. */
 export const notOurs = [
-  { title: "Hosted SaaS", why: "Invana is self-hosted, by choice. Your data has no reason to visit us." },
   { title: "Pipelines and ETL", why: "Airbyte, dbt and Fivetran do this well. We take validated data in." },
   { title: "BI dashboards", why: "Metabase and Superset exist. We export; they visualise." },
   { title: "An agent framework", why: "LangGraph, CrewAI and the model SDKs own that, free. Their agents are our clients, not our competitors." },
@@ -309,10 +313,14 @@ export const products6: { id: string; name: string; job: string; notItsJob: stri
 export const openPaid = {
   licence: "Apache 2.0 — the whole platform, not a permissive client library wrapped around a commercial core.",
   rows: [
-    { label: "Open source", body: "All six products — Ingestion · Modeller · Explorer · Domains · Agents · Governance — self-hosted, air-gapped, Apache 2.0." },
-    { label: "Paid", body: "Enterprise: SSO/OIDC · role-based access control · teams and orgs · retention policies · compliance exports · SLA and air-gap support." },
+    { label: "Invana — open source", body: "All six products — Ingestion · Modeller · Explorer · Domains · Agents · Governance — self-hosted, air-gapped, Apache 2.0, free." },
+    { label: "Invana Enterprise — paid", body: "Everything in the open-source edition, plus the organisation layer: SSO/OIDC · role-based access control · teams and orgs · retention policies · compliance exports · SLA and air-gap support. A licence on the same install, not a fork." },
     { label: "Paid, later", body: "Certified domain packages · training and certification · OEM embedding." },
-    { label: "Never", body: "Hosted SaaS." },
+    // Was `{ label: "Never", body: "Hosted SaaS." }` until 01-09-2026 — D27
+    // withdrew the "never" promise, D28 set the two-edition shape and the
+    // managed option. State the delivery model, not a forecast, and keep the
+    // managed line to one sentence: no price, no SLA number, no signup flow.
+    { label: "How it is delivered", body: "Self-hosted, both editions — you run it on your own infrastructure. Or, for Enterprise, we can host and operate it for you." },
   ],
-  principle: "Safety is free, scale is paid. Nothing that makes AI safe to run — the read-only guard, the ledger, approval gates, the kill switch, the agent register — is ever behind a paywall. What is paid is what an organisation needs rather than what a deployment needs: who may do what, how long records are kept, what the auditor gets, and who answers the phone.",
+  principle: "Safety is free, scale is paid. Nothing that makes AI safe to run — the read-only guard, the ledger, approval gates, the kill switch, the agent register — is behind a paywall. What is paid is what an organisation needs rather than what a deployment needs: who may do what, how long records are kept, what the auditor gets, and who answers the phone.",
 };

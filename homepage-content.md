@@ -11,7 +11,12 @@
 
 ## Hero
 
-*Kickers:* Open source · Self-hosted · MCP-native · Bring your own graph DB · No SaaS
+*Kickers:* Open source · Self-hosted · MCP-native · Bring your own graph DB
+
+<!-- "No SaaS" was the fifth kicker until 01-09-2026; removed by D27 (a promise
+     about what will never exist, made in month one). "Self-hosted" already says
+     what the visitor needs. -->
+
 
 # Agents you can audit. Knowledge they can **trust.**
 
@@ -143,7 +148,7 @@ You do not have to adopt a platform to get the governance. Point any MCP client 
 The AI landscape has good products in every band. Invana is not a better version of any of them — it occupies the seam between two of them that nobody else holds: the governed handoff from data to agents.
 
 1. **Bring your own graph database** — We connect to the database you already run. We never host it, never copy it, never lock it. Your data does not move in order to use us.
-2. **Self-hosted open source** — The whole stack runs on your infrastructure, including the model if you want it local. No SaaS is planned at any horizon — a founding constraint, not a stage.
+2. **Self-hosted open source** — The whole stack runs on your infrastructure, including the model if you want it local. Self-hosting is the full product under Apache 2.0, not a trimmed demo of a paid tier.
 3. **MCP-native, but bounded** — Not raw tool access with a token stapled on. A modelled domain, scoped per agent, with provenance in every single response.
 4. **Decisions as a product surface** — The ledger and the gates are the thing you adopt, not a log file you inherit. Recording is table stakes; holding the action is the product.
 

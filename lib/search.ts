@@ -61,9 +61,9 @@ const pages: SearchEntry[] = [
   {
     href: "/pricing",
     title: "Pricing",
-    desc: "Free forever and self-hosted. What Enterprise adds.",
+    desc: "Two editions, both self-hosted. The open-source one is free; what Enterprise adds.",
     group: "Pages",
-    keywords: "cost licence license apache 2.0 open source enterprise sso free",
+    keywords: "cost licence license apache 2.0 open source enterprise sso free editions hosted managed",
   },
   {
     href: "/integrations",

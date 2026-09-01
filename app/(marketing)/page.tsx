@@ -257,10 +257,27 @@ export default function Home() {
                 </li>
                 <li className="flex gap-3">
                   <GitFork className="mt-0.5 size-4 shrink-0 text-primary" />
+                  {/* Was "DCO sign-off — no CLA, and nothing you contribute ever
+                      moves behind a paywall" until 01-09-2026. Both halves were
+                      promises about the company's future rather than the
+                      product's behaviour (D27). Contribution terms are deferred
+                      (D29), so this bullet deliberately names NO mechanism —
+                      neither DCO nor CLA — and links the repo instead, where the
+                      terms can change without a site deploy. Do not restore
+                      either claim, and do not name a mechanism here. */}
                   <span>
-                    Contribute under a simple{" "}
-                    <span className="font-medium">DCO sign-off — no CLA</span>,
-                    and nothing you contribute ever moves behind a paywall.
+                    Open an issue or a pull request — the contribution terms
+                    live in{" "}
+                    <a
+                      href="https://github.com/invana/invana/blob/main/CONTRIBUTING.md"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-primary"
+                    >
+                      CONTRIBUTING.md
+                    </a>
+                    , and everything you contribute ships in the open-source
+                    edition under Apache 2.0.
                   </span>
                 </li>
                 <li className="flex gap-3">

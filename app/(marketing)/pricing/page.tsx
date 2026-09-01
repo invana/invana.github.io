@@ -14,7 +14,7 @@ import { openPaid } from "@/lib/platform";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Everything is open source and free forever — Apache 2.0, self-hosted, all six products. What is paid is Enterprise: SSO, RBAC, retention, compliance exports and SLA. Never SaaS.",
+    "Two editions, both self-hosted. Invana is Apache 2.0 and free — all six products, every safety feature. Invana Enterprise adds SSO, RBAC, retention, compliance exports and an SLA, and we can host and operate it for you.",
 };
 
 const freeIncludes = [
@@ -22,21 +22,30 @@ const freeIncludes = [
   "Self-hosted on your infrastructure, fully air-gapped if you need it",
   "Local AI models supported — nothing has to leave your network",
   "Every safety feature: the read-only guard, the ledger, approval gates, the kill switch, the agent register",
-  "Apache 2.0 — no source-available tricks, no relicensing hedge",
+  "Apache 2.0 — the whole platform, not a permissive client library wrapped around a commercial core",
 ];
 
 const enterpriseIncludes = [
+  "Everything in the open-source edition — Enterprise is a licence on the same install, not a fork",
   "SSO / OIDC",
   "Role-based access control, teams and orgs",
   "Retention policies and compliance exports",
   "SLA, support, and air-gap assistance",
+  // D28: the managed option, stated as one line and nothing more — no price,
+  // no SLA number, no signup flow. Capacity is one to two customers while the
+  // team is one person; it is quoted per deal, never offered self-serve.
+  "Runs on your infrastructure — or we host and operate it for you",
 ];
 
 /**
  * REBUILT 01-09-2026 on the shared page system, and de-duplicated.
  *
+ * REVISED the same day (D27/D28): "Free forever" left the h1 — a promise about
+ * the company's future, not the product's behaviour — and the page now leads on
+ * the two editions instead.
+ *
  * The h1 was the single word "Pricing" — a nav label where every other page
- * leads with a sentence, while the actual news (free forever if you self-host)
+ * leads with a sentence, while the actual news (the free self-hosted edition)
  * sat in the paragraph under it. And on a 300-word page, "Apache 2.0" appeared
  * four times and `openPaid.licence` was printed twice one screen apart: once
  * verbatim in the open-source card, once again in the closing line. The closing
@@ -49,12 +58,13 @@ export default function PricingPage() {
 
       <PageHead
         eyebrow="Pricing"
-        title="Free forever, if you run it yourself."
+        title="Two editions. The open-source one is free."
         lead={
           <>
-            The whole thing is Apache 2.0 and self-hosted. What costs money is
+            Invana is Apache 2.0 and free to run on your own infrastructure.
+            Invana Enterprise is a paid licence on the same install, and it adds
             what an <span className="text-foreground">organisation</span> needs
-            around it — not what a deployment needs.
+            around the product — not what a deployment needs.
           </>
         }
       />
@@ -65,7 +75,7 @@ export default function PricingPage() {
           <div className="relative flex flex-col bg-background p-6 lg:p-8">
             <CellCorners />
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-              Open source · Apache 2.0
+              Invana · Open source · Apache 2.0
             </p>
             {/* Not "Free forever" — that is the h1, and the two cards read as
                 a pair: what you get free / what an organisation pays for. */}
@@ -94,7 +104,7 @@ export default function PricingPage() {
           <div className="relative flex flex-col bg-background p-6 lg:p-8">
             <CellCorners />
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              Enterprise
+              Invana Enterprise · Paid licence
             </p>
             <h2 className="mt-3 text-2xl font-bold">
               What an organisation pays for
@@ -126,18 +136,26 @@ export default function PricingPage() {
         <div className="mt-8 border-l-2 border-primary bg-card px-6 py-6 lg:px-8">
           <p className="max-w-3xl text-lg">
             <span className="font-semibold">Safety is free, scale is paid.</span>{" "}
-            Nothing that makes AI safe to run is ever behind a paywall — a
-            product whose central claim is{" "}
+            Nothing that makes AI safe to run is behind a paywall — a product
+            whose central claim is{" "}
             <em>&ldquo;you can verify this yourself&rdquo;</em> cannot put
             verification behind a purchase order.
           </p>
         </div>
       </Band>
 
-      <Band id="never">
-        <SectionHead eyebrow="And never" title="A hosted SaaS">
-          Invana is self-hosted by choice — your data has no reason to visit us,
-          at any price. There is no hosted version, and there never will be.
+      {/* Was "And never — a hosted SaaS · there never will be" until 01-09-2026.
+          Withdrawn as an over-promise (D27, founder): we state what Invana is,
+          not what it will never be. The band now describes delivery — both
+          editions self-hosted, plus the managed option (D28) in one sentence
+          with no price and no signup flow. */}
+      <Band id="self-hosted">
+        <SectionHead eyebrow="How it is delivered" title="Self-hosted, both editions">
+          You run Invana on your own infrastructure, with the model provider you
+          choose — including a local one. The free edition is the whole product,
+          not a trial of it: all six products, every safety feature, Apache 2.0.
+          If you would rather not run Enterprise yourself, we can host and
+          operate it for you.
         </SectionHead>
         <p className="mt-8 text-sm text-muted-foreground">
           {/* The link text used to read "platform page" — a word retired as a

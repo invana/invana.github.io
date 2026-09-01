@@ -214,8 +214,8 @@ export default function GetStartedPage() {
               </div>
 
               <p className="mt-auto border-t border-border pt-4 text-sm text-muted-foreground">
-                A pilot still runs on your infrastructure. There is no hosted
-                version.
+                A pilot runs on your own infrastructure — we work inside your
+                deployment.
               </p>
             </div>
           </FlushGrid>
