@@ -4,10 +4,17 @@ import { Ont } from "@/components/marketing/grounded-ask";
 import { featureGroups } from "@/lib/platform";
 
 /**
- * The homepage features section: one row per capability group, alternating
- * two-column layout — the group's pointer and feature list on one side, an
- * explainer visual on the other. Visuals reuse the ontology-colour device
- * (--ont-* tokens) and the storyboard's artifact-card language.
+ * The feature surface on /products: one row per group, alternating two-column
+ * layout — the owning product, the group's pointer and its features on one
+ * side, an explainer visual on the other. Visuals reuse the ontology-colour
+ * device (--ont-* tokens) and the storyboard's artifact-card language.
+ *
+ * This is now the ONLY place the feature list is rendered. /products used to
+ * print every feature here and then print all 22 again, verbatim, in a flat
+ * "feature map" table three thousand pixels lower — the same names and the same
+ * sentences from the same array, roughly 700 of the page's 2,171 words. Every
+ * feature therefore carries its status chip here, including the shipping ones
+ * that used to be left unmarked because the table below was doing that job.
  */
 
 /* ------------------------------- visuals -------------------------------- */
@@ -18,7 +25,7 @@ function Card({ label, children, chip }: { label: string; children: ReactNode; c
       <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
         <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{label}</p>
         {chip && (
-          <span className="border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          <span className="border border-border px-2 py-0.5 font-mono text-xs uppercase tracking-wider text-muted-foreground">
             {chip}
           </span>
         )}
@@ -54,15 +61,20 @@ function ModellingVisual() {
 function ConnectingVisual() {
   return (
     <Card label="One query layer" chip="your data stays put">
-      <div className="flex flex-wrap gap-2">
-        {["Neo4j", "Memgraph", "JanusGraph", "Neptune", "ArcadeDB"].map((db) => (
-          <span key={db} className="border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground">
+      {/* Neo4j is drawn as run, the rest as on the SPI. The strip used to show
+          all five identically, which read as five working connectors. */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="border border-primary/50 bg-primary/10 px-2.5 py-1 font-mono text-xs text-primary">
+          Neo4j
+        </span>
+        {["Memgraph", "JanusGraph", "Neptune", "ArcadeDB"].map((db) => (
+          <span key={db} className="border border-dashed border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground">
             {db}
           </span>
         ))}
       </div>
       <div className="mt-3 border border-border bg-background px-3 py-2 text-center font-mono text-xs text-muted-foreground">
-        ▲ one connection layer — both query dialects ▲
+        ▲ solid: run end to end · dashed: on the open SPI ▲
       </div>
       <p className="mt-3 text-sm text-muted-foreground">
         Sources map onto the model:{" "}
@@ -129,20 +141,20 @@ function GoverningVisual() {
             <span className="font-medium text-foreground">sam</span> · person — asked about{" "}
             <Ont c="flagged">sanctioned entities</Ont>
           </p>
-          <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-primary">allowed</span>
+          <span className="shrink-0 font-mono text-xs uppercase tracking-wider text-primary">allowed</span>
         </div>
         <div className="flex items-baseline justify-between gap-3">
           <p className="min-w-0 truncate text-muted-foreground">
             <span className="font-medium text-foreground">kyc-screener</span> · agent — same question, same record
           </p>
-          <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-primary">allowed</span>
+          <span className="shrink-0 font-mono text-xs uppercase tracking-wider text-primary">allowed</span>
         </div>
         <div className="flex items-baseline justify-between gap-3">
           <p className="min-w-0 truncate text-muted-foreground">
             <span className="font-medium text-foreground">kyc-screener</span> · agent — proposes merging 2{" "}
             <Ont c="customer">Customer</Ont> records
           </p>
-          <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-warning">awaiting approval</span>
+          <span className="shrink-0 font-mono text-xs uppercase tracking-wider text-warning">awaiting approval</span>
         </div>
       </div>
       <p className="mt-3 border-t border-border pt-2.5 font-mono text-xs text-muted-foreground">
@@ -205,25 +217,26 @@ export function FeatureShowcase() {
         const Visual = visuals[g.id];
         const flip = i % 2 === 1;
         return (
-          <div key={g.id} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <div key={g.id} id={g.id} className="grid scroll-mt-20 items-center gap-8 lg:grid-cols-2 lg:gap-14">
             <div className={flip ? "lg:order-2" : ""}>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                {String(i + 1).padStart(2, "0")}
+              {/* The owning product, named. Six of these seven groups are one
+                  product's feature set; the seventh (self-hosting) is how all
+                  of them run, and says so rather than inventing a product. */}
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                {g.product ?? "Every product"}
               </p>
               <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{g.name}</h3>
-              <p className="mt-2 text-muted-foreground">{g.pointer}</p>
-              <ul className="mt-5 space-y-3">
+              <p className="mt-2 text-foreground">{g.pointer}</p>
+              <ul className="mt-5 space-y-3.5">
                 {g.features.map((f) => (
-                  <li key={f.name} className="flex items-baseline gap-3">
-                    <span className="mt-2 size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-primary" />
+                  <li key={f.name} className="grid grid-cols-[auto_1fr] items-baseline gap-x-3">
+                    <span className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-primary" />
                     <span className="min-w-0 text-sm">
                       <span className="font-medium">{f.name}</span>
-                      {f.status !== "shipping" && (
-                        <span className="ml-2 inline-block align-middle">
-                          <StatusChip status={f.status} />
-                        </span>
-                      )}
-                      <span className="text-muted-foreground"> — {f.line}</span>
+                      <span className="ml-2 inline-block align-middle">
+                        <StatusChip status={f.status} />
+                      </span>
+                      <span className="text-foreground"> — {f.line}</span>
                     </span>
                   </li>
                 ))}

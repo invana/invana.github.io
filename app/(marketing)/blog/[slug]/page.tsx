@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import { Badge } from "@/components/dk";
+import { PageRails } from "@/components/marketing/section";
 import { getPost, getPosts, formatDate } from "@/lib/blog";
 
 export function generateStaticParams() {
@@ -26,7 +27,9 @@ export default async function BlogPost(props: {
 
   const MDX = post.data.body;
   return (
-    <article className="mx-auto max-w-3xl px-6 py-20">
+    <div className="relative">
+      <PageRails />
+      <article className="mx-auto max-w-3xl px-6 py-20">
       <Link
         href="/blog"
         className="text-sm text-muted-foreground hover:text-foreground"
@@ -47,9 +50,10 @@ export default async function BlogPost(props: {
           </Badge>
         ))}
       </div>
-      <div className="prose mt-8">
-        <MDX components={defaultMdxComponents} />
-      </div>
-    </article>
+        <div className="prose mt-8">
+          <MDX components={defaultMdxComponents} />
+        </div>
+      </article>
+    </div>
   );
 }

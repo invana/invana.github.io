@@ -2,11 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/dk";
-import { Band, SectionHead } from "@/components/marketing/section";
+import {
+  Band,
+  PageHead,
+  PageRails,
+  SectionHead,
+} from "@/components/marketing/section";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 
 export const metadata: Metadata = {
-  title: "Why Invana",
+  /* `title.absolute` skips the root "%s — Invana" template, which turned this
+     page's title into "Why Invana — Invana". */
+  title: { absolute: "Why Invana — how we compare" },
   description:
     "How Invana differs from every neighbouring category — what each does well, exactly where it stops, and the one line none of them can say: one model, for people and AI agents.",
 };
@@ -85,29 +92,20 @@ const selfHosted = [
 export default function WhyInvanaPage() {
   return (
     <div className="relative">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 mx-auto max-w-6xl border-x border-border/70"
-      />
+      <PageRails />
 
-      {/* Intro */}
-      <section className="relative">
-        <div className="mx-auto max-w-6xl px-6 pb-16 pt-20 sm:pt-24">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            Why Invana
-          </p>
-          <h1 className="mt-4 max-w-3xl text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-            One model. Your people and your agents work from it, are scoped by
-            it, and answer to the same record.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+      <PageHead
+        eyebrow="Why Invana"
+        title="One model. Your people and your agents work from it, are scoped by it, and answer to the same record."
+        lead={
+          <>
             That is the sentence the neighbouring categories cannot say. The
             tools around us are good — several are our channel, not our
             competition — but each governs either the people <em>or</em> the AI,
             or neither. Invana governs both, from one source of truth.
-          </p>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* Recall vs bounded context */}
       <Band id="context">
@@ -122,11 +120,11 @@ export default function WhyInvanaPage() {
           <FlushGrid columns="grid-cols-1 lg:grid-cols-2">
             <div className="relative flex flex-col bg-background p-6 lg:p-8">
               <CellCorners />
-              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Memory & retrieval tools give an AI
               </p>
               <p className="pt-3 text-xl font-semibold">Recall</p>
-              <p className="pt-2 text-muted-foreground">
+              <p className="pt-2 text-foreground">
                 What was discussed before; what looks similar to this. A best
                 guess about relevance, with no boundary and no obligation to
                 show where anything came from — and when it doesn&rsquo;t know,
@@ -135,11 +133,11 @@ export default function WhyInvanaPage() {
             </div>
             <div className="relative flex flex-col bg-background p-6 lg:p-8">
               <CellCorners />
-              <p className="font-mono text-xs uppercase tracking-wider text-primary">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                 Invana gives an AI
               </p>
               <p className="pt-3 text-xl font-semibold">Bounded context</p>
-              <p className="pt-2 text-muted-foreground">
+              <p className="pt-2 text-foreground">
                 The slice of a governed model it is permitted to reason over —
                 where every answer cites the query and the records it came
                 from, and a question outside the model comes back{" "}
@@ -180,29 +178,29 @@ export default function WhyInvanaPage() {
               <div className="flex items-baseline justify-between border-b border-border bg-card px-5 py-4">
                 <p className="font-semibold">{c.name}</p>
                 {c.ally && (
-                  <span className="font-mono text-xs uppercase tracking-wider text-primary">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                     Ally, not rival
                   </span>
                 )}
               </div>
               <div className="grid gap-x-8 gap-y-4 px-5 py-5 lg:grid-cols-3">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     Does well
                   </p>
-                  <p className="mt-2 text-sm text-muted-foreground">{c.well}</p>
+                  <p className="mt-2 max-w-prose text-sm text-foreground">{c.well}</p>
                 </div>
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     Where it stops
                   </p>
-                  <p className="mt-2 text-sm text-muted-foreground">{c.stops}</p>
+                  <p className="mt-2 max-w-prose text-sm text-foreground">{c.stops}</p>
                 </div>
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-primary">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                     Where Invana begins
                   </p>
-                  <p className="mt-2 text-sm text-muted-foreground">{c.invana}</p>
+                  <p className="mt-2 max-w-prose text-sm text-foreground">{c.invana}</p>
                 </div>
               </div>
             </div>
@@ -226,7 +224,7 @@ export default function WhyInvanaPage() {
               <div key={s.title} className="relative flex flex-col bg-background p-6">
                 <CellCorners />
                 <p className="font-semibold">{s.title}</p>
-                <p className="pt-2 text-sm text-muted-foreground">{s.body}</p>
+                <p className="pt-2 text-sm text-foreground">{s.body}</p>
               </div>
             ))}
           </FlushGrid>
@@ -240,7 +238,7 @@ export default function WhyInvanaPage() {
             The claim behind every section on this page is a mechanism you can
             verify, not a benchmark you have to trust.
           </h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">
+          <p className="mt-4 max-w-2xl text-foreground">
             The query is shown before it runs. The evidence travels with the
             answer. Out-of-model questions are refused. Read the code, run it on
             your own graph, and check.

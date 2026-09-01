@@ -36,7 +36,16 @@ export interface Solution {
   /** INTERNAL ONLY — see SolutionReach. Never render this. */
   reach: SolutionReach;
   status: Status;
-  /** Industries that pull this one hardest (solutions.md §4). */
+  /**
+   * Industries that pull this one hardest (solutions.md §4).
+   *
+   * PUBLIC — this array renders on /solutions/<id> under "Who asks this
+   * question". Write industry names and nothing else. Buyer labels ("security
+   * teams as the buyer"), sequencing ("…first", "the entry point") and any
+   * other go-to-market vocabulary belong in the plan, not here — the founder
+   * directive of 31-08-2026 covers this field even though `reach` was the one
+   * it was written about, and three such phrases shipped through here.
+   */
   industries: string[];
 }
 
@@ -56,7 +65,7 @@ export const solutions: Solution[] = [
     ],
     reach: "universal",
     status: "shipping",
-    industries: ["Every industry — this is the entry point"],
+    industries: ["Every industry"],
   },
   {
     id: "adopt-your-industry-standard",
@@ -116,7 +125,7 @@ export const solutions: Solution[] = [
     ],
     reach: "universal",
     status: "building",
-    industries: ["Every industry", "Software & platform engineering first"],
+    industries: ["Every industry", "Software & platform engineering"],
   },
   {
     id: "trace-impact",
@@ -194,31 +203,48 @@ export const solutions: Solution[] = [
     status: "building",
     industries: [
       "Every industry deploying agents",
-      "Security teams as the buyer, in any industry",
+      "Security teams, in any industry",
     ],
   },
 ];
 
-export const solutionArc =
-  "model → adopt → resolve → ground → trace → remember → coordinate → govern";
+/* `solutionArc` — "model → adopt → resolve → ground → trace → remember →
+   coordinate → govern" — was removed on 01-09-2026. It rendered above the fold
+   on /solutions as eight unglossed verbs in the accent colour, explaining
+   nothing to a first-time reader; and as a note about the order the shelf was
+   derived in, it is the kind of derivation vocabulary that belongs in the plan
+   (solutions.md §2) rather than on a page. */
 
 /** The sixteen-industry sweep the shelf was derived from (solutions.md §4).
- * A solution earns its place by recurring here, not by being mentioned once. */
-export const industrySweep: { industry: string; question: string; actsAs: string }[] = [
-  { industry: "Banking & capital markets", question: "What is our exposure to this counterparty, through everything?", actsAs: "Exposure analyzer · entity resolver · FIBO adapter" },
-  { industry: "Insurance", question: "Is this claimant connected to prior claims?", actsAs: "Link analyzer · entity resolver" },
-  { industry: "Healthcare providers", question: "Is this the same patient? What does this code mean?", actsAs: "Entity resolver · SNOMED / FHIR adapter" },
-  { industry: "Pharma & life sciences", question: "What connects this target, compound, trial and paper?", actsAs: "Research knowledge model · context server" },
-  { industry: "Manufacturing", question: "Which products use this part?", actsAs: "BOM impact analyzer" },
-  { industry: "Supply chain & logistics", question: "Who supplies my supplier?", actsAs: "Multi-tier dependency analyzer · GS1 adapter" },
-  { industry: "Energy & utilities", question: "What loses power if this asset fails?", actsAs: "Network impact analyzer" },
-  { industry: "Telecom", question: "What services ride this circuit?", actsAs: "Dependency analyzer" },
-  { industry: "Retail & e-commerce", question: "One customer across channels — and what counts as a category?", actsAs: "Entity resolver · definition authority" },
-  { industry: "Media & advertising", question: "Whose taxonomy are we using?", actsAs: "IAB adapter · definition authority" },
-  { industry: "Legal", question: "What connects these parties, contracts and obligations?", actsAs: "Link analyzer · obligation model" },
-  { industry: "Public sector & civic", question: "Which programmes touch this person or place?", actsAs: "Entity resolver · link analyzer" },
-  { industry: "Software & platform engineering", question: "Who owns this service, and what depends on it?", actsAs: "Dependency analyzer · context server for coding agents" },
-  { industry: "Cybersecurity", question: "Is this the same asset? What can this credential reach?", actsAs: "Entity resolver · attack-path analyzer · agent governance" },
-  { industry: "Audit, assurance & compliance", question: "Does this client's data actually satisfy the framework?", actsAs: "Standards adapter · evidence trail · decision memory" },
-  { industry: "Climate & public-interest research", question: "Where did this claim come from?", actsAs: "Provenance trail · link analyzer" },
+ * A solution earns its place by recurring here, not by being mentioned once.
+ *
+ * `domain` groups the sixteen into the broader sectors /about talks about.
+ * Added 01-09-2026: /about carried its own hand-typed list of six domains that
+ * disagreed with this one — different names for the same sectors ("Healthcare
+ * & life sciences" here vs separate "Healthcare providers" and "Pharma & life
+ * sciences" there), plus two sectors that appear nowhere in the sweep. One
+ * list, derived, so the two pages cannot drift again. */
+export const industrySweep: { industry: string; domain: string; question: string; actsAs: string }[] = [
+  { industry: "Banking & capital markets", domain: "Financial services", question: "What is our exposure to this counterparty, through everything?", actsAs: "Exposure analyzer · entity resolver · FIBO adapter" },
+  { industry: "Insurance", domain: "Financial services", question: "Is this claimant connected to prior claims?", actsAs: "Link analyzer · entity resolver" },
+  { industry: "Healthcare providers", domain: "Healthcare & life sciences", question: "Is this the same patient? What does this code mean?", actsAs: "Entity resolver · SNOMED / FHIR adapter" },
+  { industry: "Pharma & life sciences", domain: "Healthcare & life sciences", question: "What connects this target, compound, trial and paper?", actsAs: "Research knowledge model · context server" },
+  { industry: "Manufacturing", domain: "Manufacturing & supply chain", question: "Which products use this part?", actsAs: "BOM impact analyzer" },
+  { industry: "Supply chain & logistics", domain: "Manufacturing & supply chain", question: "Who supplies my supplier?", actsAs: "Multi-tier dependency analyzer · GS1 adapter" },
+  { industry: "Energy & utilities", domain: "Energy & infrastructure", question: "What loses power if this asset fails?", actsAs: "Network impact analyzer" },
+  { industry: "Telecom", domain: "Energy & infrastructure", question: "What services ride this circuit?", actsAs: "Dependency analyzer" },
+  { industry: "Retail & e-commerce", domain: "Commerce & media", question: "One customer across channels — and what counts as a category?", actsAs: "Entity resolver · definition authority" },
+  { industry: "Media & advertising", domain: "Commerce & media", question: "Whose taxonomy are we using?", actsAs: "IAB adapter · definition authority" },
+  { industry: "Legal", domain: "Legal, audit & compliance", question: "What connects these parties, contracts and obligations?", actsAs: "Link analyzer · obligation model" },
+  { industry: "Public sector & civic", domain: "Public sector & research", question: "Which programmes touch this person or place?", actsAs: "Entity resolver · link analyzer" },
+  { industry: "Software & platform engineering", domain: "Software & security", question: "Who owns this service, and what depends on it?", actsAs: "Dependency analyzer · context server for coding agents" },
+  { industry: "Cybersecurity", domain: "Software & security", question: "Is this the same asset? What can this credential reach?", actsAs: "Entity resolver · attack-path analyzer · agent governance" },
+  { industry: "Audit, assurance & compliance", domain: "Legal, audit & compliance", question: "Does this client's data actually satisfy the framework?", actsAs: "Standards adapter · evidence trail · decision memory" },
+  { industry: "Climate & public-interest research", domain: "Public sector & research", question: "Where did this claim come from?", actsAs: "Provenance trail · link analyzer" },
+];
+
+/** The sectors /about states as direction, derived from the sweep above so the
+ * two pages always agree. Order follows first appearance in the sweep. */
+export const domainsWeAreHeadingFor: string[] = [
+  ...new Set(industrySweep.map((r) => r.domain)),
 ];

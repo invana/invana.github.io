@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { hero } from "@/lib/platform";
 
 /** Off-site: documentation moved to docs.invana.io on 31-08-2026, the changelog
  * moved into the repo the same day, and the code has always lived on GitHub.
@@ -13,8 +14,12 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-4">
         <div className="sm:col-span-1">
           <div className="text-lg font-bold text-primary">Invana</div>
+          {/* The ratified description, not a tagline of its own. This slot
+              carried "Build systems that learn." on all 14 templates — a fourth
+              tagline competing with the hero, the category line and the social
+              card. One line, one home (platform.md §1). */}
           <p className="mt-2 text-sm text-muted-foreground">
-            Build systems that learn.
+            {hero.description}
           </p>
         </div>
         <FooterCol title="Product">

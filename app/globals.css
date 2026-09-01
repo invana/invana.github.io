@@ -17,13 +17,58 @@
 
 /* ---------------------------------------------------------------------------
  * Design-kit gap: @invana/styling ships `primary` (good) and `destructive`
- * (bad) but no *pending* colour, and the decision ledger needs one — an action
- * held at an approval gate is neither. Declared here as a token so nothing
- * hardcodes a hex; UPSTREAM THIS into @invana/styling when @design ratifies.
+ * (bad) but no *pending* colour, and the status system needs one — a feature
+ * held in build is neither. Declared here as a token so nothing hardcodes a
+ * hex; UPSTREAM THIS into @invana/styling when @design ratifies.
+ *
+ * ---------------------------------------------------------------------------
+ * LIGHT-THEME CONTRAST CORRECTION (01-09-2026) — read before touching.
+ *
+ * @invana/styling's light `--color-primary: hsl(142 70% 43%)` measures 2.4:1
+ * against the page ground and 2.5:1 as white-on-green — the primary button.
+ * WCAG AA wants 4.5:1 for text and 3:1 for a UI component, so the site's whole
+ * conversion path ("Get started" in the header, the hero, /get-started,
+ * /pricing, the mobile sheet), every inline link, every accent eyebrow and the
+ * wordmark all failed in the default light theme. `--color-warning` at 3.8:1
+ * failed the same test on the "In build" chips, and `--color-secondary-
+ * foreground` at 4.1:1 on the secondary fill.
+ *
+ * Corrected here rather than in node_modules: same hues, darker lightness.
+ *   primary              hsl(142 70% 43%) → hsl(142 68% 27%)   2.4:1 → 5.5:1
+ *   primary, as a button  white on green                        2.5:1 → 5.9:1
+ *   warning              hsl(35 85% 38%)  → hsl(35 90% 31%)     3.8:1 → 5.2:1
+ *   secondary-foreground hsl(142 25% 40%) → hsl(142 30% 28%)    4.1:1 → 6.7:1
+ *
+ * These belong UPSTREAM in @invana/styling — every product on the design kit
+ * has the same failure. Until then this block is the fix, and it is scoped to
+ * light only: `.dark` below re-declares all of them, and being a later rule at
+ * equal specificity it still wins in dark. The raw HSL triplets are updated
+ * alongside, because @invana/ui composes some colours as `hsl(var(--primary)
+ * / <alpha>)` and they would otherwise drift from the resolved tokens.
  * ------------------------------------------------------------------------- */
 @theme {
-  --color-warning: hsl(35 85% 38%);
+  --color-warning: hsl(35 90% 31%);
   --color-warning-foreground: hsl(0 0% 100%);
+
+  --color-primary: hsl(142 68% 27%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-ring: hsl(142 68% 27%);
+  --color-secondary-foreground: hsl(142 30% 28%);
+}
+
+/* Belt and braces. `@theme` is hoisted by Tailwind and @invana/styling's own
+   `:root` arrives through @import, so which of the two lands later in the
+   emitted sheet is not something this file controls. `:root:not(.dark)` is a
+   higher specificity than either, and it cannot touch dark because it does not
+   match there. */
+:root:not(.dark) {
+  --primary: 142 68% 27%;
+  --color-primary: hsl(142 68% 27%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-ring: hsl(142 68% 27%);
+  --color-warning: hsl(35 90% 31%);
+  --color-warning-foreground: hsl(0 0% 100%);
+  --color-secondary-foreground: hsl(142 30% 28%);
 }
 
 /* ---------------------------------------------------------------------------
@@ -227,43 +272,11 @@ html {
   margin: 1.15rem 0;
 }
 
-/* ---------------------------------------------------------------------------
- * Decision ledger (homepage hero) — rows reveal once on load. Kept here rather
- * than as inline styles so the whole animation respects reduced-motion in one
- * place and the component stays a Server Component.
- * ------------------------------------------------------------------------- */
-@keyframes ledger-row-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.ledger-row {
-  animation: ledger-row-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-  animation-delay: calc(var(--row) * 130ms);
-}
-.ledger-pulse {
-  animation: ledger-pulse 1.8s ease-in-out infinite;
-}
-@keyframes ledger-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.3;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ledger-row,
-  .ledger-pulse {
-    animation: none;
-  }
-}
+/* The `.ledger-row` / `.ledger-pulse` keyframes lived here for
+   `components/marketing/decision-ledger.tsx`. That component — along with
+   how-it-works, model-build-deploy, layers-tabs and landscape-table, 779 lines
+   of pre-inversion copy that nothing imported — was deleted on 01-09-2026, and
+   the CSS went with it. Git has both. */
 
 /* ---------------------------------------------------------------------------
  * Ontology colours — the "colour device" from the How-Invana-Works storyboard

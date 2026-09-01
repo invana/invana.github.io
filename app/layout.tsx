@@ -2,31 +2,40 @@ import "./globals.css";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { RootProvider } from "fumadocs-ui/provider/next";
+import { hero } from "@/lib/platform";
 
-// Site-wide defaults. Copy is the decided positioning (D9) — the previous
-// default was the pre-D9 five-layer pitch and led with "simulate", which is a
-// v2 ambition, not a claim we make. See lib/platform.ts.
+/**
+ * Site-wide defaults, taken from the ratified hero (platform.md §1) so the tab
+ * title, the search result and the social card all say what the homepage says.
+ *
+ * They used to say "agents you can audit, knowledge they can trust" — the
+ * pre-inversion Gatehouse framing, withdrawn on 30-08-2026. It survived here
+ * because nothing on the page renders these strings, so nobody saw the drift:
+ * the browser tab, the Google snippet and every pasted link were still selling
+ * the old story. Never re-word these by hand — they come from `hero`.
+ *
+ * The category line's decided role is the meta *description*, never the title.
+ */
+const TITLE = `Invana — ${hero.tagline.replace(/\.$/, "")}`;
+
 export const metadata: Metadata = {
   title: {
-    default: "Invana — agents you can audit, knowledge they can trust",
+    default: TITLE,
     template: "%s — Invana",
   },
-  description:
-    "Invana is the open-source platform for knowledge graphs — model your domain, see it, and ask it questions in plain English. Self-hosted, Apache 2.0, for your people and your AI agents.",
+  description: hero.categoryLine,
   metadataBase: new URL("https://invana.io"),
   openGraph: {
     type: "website",
     siteName: "Invana",
     url: "https://invana.io",
-    title: "Invana — agents you can audit, knowledge they can trust",
-    description:
-      "The open-source, self-hosted layer between your data and everyone's agents. Bring your own graph database; every answer carries its evidence.",
+    title: TITLE,
+    description: hero.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Invana — agents you can audit, knowledge they can trust",
-    description:
-      "The open-source, self-hosted layer between your data and everyone's agents.",
+    title: TITLE,
+    description: hero.description,
   },
 };
 

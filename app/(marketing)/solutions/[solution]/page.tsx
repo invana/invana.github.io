@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Check, CircleDashed } from "lucide-react";
-import { Band, SectionHead } from "@/components/marketing/section";
+import {
+  Band,
+  PageHead,
+  PageRails,
+  SectionHead,
+} from "@/components/marketing/section";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { CellCorners } from "@/components/marketing/flush-grid";
 import { solutions } from "@/lib/solutions";
@@ -42,27 +47,13 @@ export default async function SolutionPage({
 
   return (
     <div className="relative">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 mx-auto max-w-6xl border-x border-border/70"
-      />
+      <PageRails />
 
-      <section className="relative">
-        <div className="mx-auto max-w-6xl px-6 pb-16 pt-20 sm:pt-24">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            {s.role}
-          </p>
-          <h1 className="mt-4 max-w-3xl text-balance text-4xl font-bold leading-none tracking-tight sm:text-5xl">
-            {s.name}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            {s.body}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <StatusChip status={s.status} />
-          </div>
+      <PageHead eyebrow={s.role} title={s.name} lead={s.body}>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <StatusChip status={s.status} />
         </div>
-      </section>
+      </PageHead>
 
       {/* Delivered with */}
       <Band id="delivered-with">
@@ -70,8 +61,8 @@ export default async function SolutionPage({
           eyebrow="How it is delivered"
           title="The products and features behind it"
         >
-          Nothing here is a separate purchase. Every solution is the same
-          platform, assembled for a different job.
+          Nothing here is a separate purchase. Every solution is the same six
+          products, assembled for a different job.
         </SectionHead>
         <ul className="mt-10 border border-border">
           {s.deliveredWith.map((d) => (
@@ -80,7 +71,7 @@ export default async function SolutionPage({
               className="flex items-start gap-3 border-b border-border px-5 py-4 last:border-b-0"
             >
               <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-              <span className="text-sm">{d}</span>
+              <span className="max-w-2xl text-sm text-foreground">{d}</span>
             </li>
           ))}
         </ul>
@@ -88,7 +79,7 @@ export default async function SolutionPage({
         {s.gaps && s.gaps.length > 0 && (
           <div className="relative mt-8 border border-border bg-secondary/30 p-6">
             <CellCorners />
-            <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               Not built yet
             </p>
             <ul className="mt-3 space-y-2">
@@ -119,7 +110,7 @@ export default async function SolutionPage({
           {s.industries.map((i) => (
             <span
               key={i}
-              className="border border-border px-3 py-1.5 text-sm text-muted-foreground"
+              className="border border-border px-3 py-1.5 text-sm text-foreground"
             >
               {i}
             </span>
@@ -129,7 +120,10 @@ export default async function SolutionPage({
 
       {/* The rest of the shelf */}
       <Band id="more">
-        <SectionHead eyebrow="The rest" title="The other eight" />
+        <SectionHead
+          eyebrow="The rest"
+          title={`The other ${others.length}`}
+        />
         <div className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {others.map((o) => (
             <Link
@@ -137,7 +131,7 @@ export default async function SolutionPage({
               href={`/solutions/${o.id}`}
               className="bg-background p-5 transition-colors hover:bg-secondary/40"
             >
-              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 {o.role}
               </p>
               <p className="mt-2 font-medium">{o.name}</p>

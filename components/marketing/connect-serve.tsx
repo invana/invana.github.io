@@ -96,15 +96,121 @@ function glyph(kind: Glyph, cy: number): ReactNode {
   }
 }
 
+/* The board, as data — so the phone layout below and the SVG above cannot say
+   different things. Order matches the drawing top to bottom. */
+const BOARD: { label: string; sub?: string; kind: "bus" | "part" | "core" }[] = [
+  { label: "Studio · REST · MCP · CLI", kind: "bus" },
+  { label: "Modeller", sub: "draw the ontology", kind: "part" },
+  { label: "Explorer", sub: "ask it — with receipts", kind: "part" },
+  { label: "Ontology", sub: "types · relationships · rules · policies", kind: "core" },
+  { label: "Agents", kind: "part" },
+  { label: "Governance", kind: "part" },
+  { label: "Domains", kind: "part" },
+  { label: "Ingestion", kind: "part" },
+  { label: "Graph engine", sub: "Cypher + Gremlin, one client", kind: "bus" },
+];
+
+/**
+ * The phone rendering: the same three parts, stacked.
+ *
+ * The SVG is `min-w-[820px]`, so below `md` it was a horizontally-scrolling
+ * object more than twice the screen width, with 10.5px labels in a 1120-unit
+ * viewBox rendering at roughly 7-8px. It is the picture the whole "why model
+ * anything" argument rests on, in the band directly under the hero, and on a
+ * phone it delivered neither the picture nor the prose. The `aria-label` was
+ * already carrying screen-reader users; this carries everyone else.
+ */
+function StackedBoard() {
+  return (
+    <div className="flex flex-col gap-5 md:hidden">
+      <Column label="What you connect">
+        {SOURCES.map((s) => (
+          <div key={s.label} className="border border-border bg-card px-3 py-2.5">
+            <p className="text-sm font-semibold">{s.label}</p>
+            <p className="text-xs text-muted-foreground">{s.sub}</p>
+          </div>
+        ))}
+      </Column>
+
+      <Arrow />
+
+      <div className="border-2 border-muted-foreground bg-muted p-3">
+        <p className="pb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+          Invana
+        </p>
+        <div className="flex flex-col gap-2">
+          {BOARD.map((b) => (
+            <div
+              key={b.label}
+              className={
+                "px-3 py-2.5 " +
+                (b.kind === "core"
+                  ? "border-2 border-primary bg-primary/10 text-center"
+                  : b.kind === "bus"
+                    ? "border border-border bg-muted text-center"
+                    : "border border-border bg-card")
+              }
+            >
+              <p
+                className={
+                  b.kind === "core" ? "text-lg font-bold" : "text-sm font-semibold"
+                }
+              >
+                {b.label}
+              </p>
+              {b.sub && <p className="text-xs text-muted-foreground">{b.sub}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <Arrow />
+
+      <Column label="Who uses it">
+        {CONSUMERS.map((c) => (
+          <div key={c.label} className="border border-border bg-card px-3 py-2.5">
+            <p className="text-sm font-semibold">{c.label}</p>
+          </div>
+        ))}
+      </Column>
+    </div>
+  );
+}
+
+function Column({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="border border-border p-3">
+      <p className="pb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+        {label}
+      </p>
+      <div className="flex flex-col gap-2">{children}</div>
+    </div>
+  );
+}
+
+function Arrow() {
+  return (
+    <p aria-hidden className="text-center text-sm leading-none text-primary">
+      ▼
+    </p>
+  );
+}
+
 export function ConnectServe() {
   return (
     <figure className="m-0">
-      <div className="overflow-x-auto">
+      {/* Below md: the stacked reading. From md: the drawing, whose minimum
+          width is `min-w-200` (800px on the 4px spacing scale) — not the
+          arbitrary `min-w-[820px]` it carried, which the repo's own
+          design-system rule forbids. */}
+      <StackedBoard />
+
+      <div className="hidden overflow-x-auto md:block">
         <svg
           viewBox="0 0 1120 480"
           role="img"
           aria-label="Six kinds of source on the left — databases, warehouses and lakes, files and documents, business apps, datasets and standards, and anything with an API — each sending one curved edge into a single port on the left of Invana. Invana is drawn as one board: an access bus of Studio, REST, MCP and CLI along the top; Modeller and Explorer; a large central Ontology block holding types, relationships, rules and policies; Agents, Governance and Domains; Ingestion; and a graph engine speaking Cypher and Gremlin along the bottom. From a single port on its right, one curved edge runs to each consumer: humans, AI agents, MCP clients and your own apps."
-          className="block h-auto w-full min-w-[820px] text-foreground"
+          className="block h-auto w-full min-w-200 text-foreground"
         >
           {/* ---------------- left: what you connect ---------------- */}
           <text x={24} y={42} fontSize={10.5} letterSpacing="0.16em" fontWeight={500} fill={SOFT}>
@@ -263,7 +369,7 @@ export function ConnectServe() {
         </svg>
       </div>
 
-      <figcaption className="mt-5 font-mono text-xs leading-relaxed text-muted-foreground">
+      <figcaption className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         Shipping today: Modeller · Explorer · Ingestion · the graph engine.
         In build: Agents · Governance · Domains. Neo4j is the connector we have
         run end to end — the rest sit on the same open SPI.

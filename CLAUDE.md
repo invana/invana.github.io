@@ -209,8 +209,23 @@ editing source; `system-design.md` referenced by them lives there too.)
   **No hardcoded hex or arbitrary Tailwind values.**
 - `@invana/ui` ships no `"use client"` directives → import design-kit components
   in Server Components via the `@/components/dk` boundary, not `@invana/ui` directly.
-- `@invana/ui` has **no form fields** (Input/Textarea/Checkbox); those live in
-  `@invana/forms` (not installed). Use native fields styled with tokens for now.
+- `@invana/ui` has **no form fields at all** — no Input, Textarea, Checkbox
+  **or Select**. (`RichSelect` is a Popover-based control for app chrome and
+  `SearchInput` is a composed widget; neither is a native form field.) They live
+  in **`@invana/forms`**, which *is* published (0.0.19) and *does* ship
+  Radix-based Select/Input/Textarea/Checkbox/RadioGroup/Switch/Slider — it is
+  simply **not installed here**. Adopting it is a deliberate change, not a
+  drop-in: it peers on `react-hook-form@^7` (unused here), depends on
+  `lucide-react@^1` against this site's `^0.469`, and peers on
+  `@invana/ui`/`@invana/styling`, pinned here at 0.0.14 against the kit's 0.0.19
+  — so it likely drags a design-system bump across every page. **Open decision.**
+- Until then: native fields styled with tokens, and **always `appearance-none`**.
+  A native `<select>` keeps the OS's own rounding, fill and chevron and ignores
+  `background`/`border-radius`/most of `border` until `appearance: none` is set;
+  Safari does the same to `type="search"`. This bit us on 01-09-2026 — squaring
+  the form fields left the three contact-form selects wearing macOS's rounded
+  button next to square inputs. `SelectField` in `components/marketing/contact-form.tsx`
+  is the pattern: `appearance-none`, `pr-10`, and a `ChevronDown` drawn in.
 - Marketing type scale is centralized in `app/globals.css` under `.marketing`
   (redefines `--text-*`). Don't sprinkle `text-lg`/`leading-*` per element.
 

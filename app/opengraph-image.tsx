@@ -1,16 +1,30 @@
 import { ImageResponse } from "next/og";
+import { hero } from "@/lib/platform";
 
 /**
  * Social card. Rendered at build time, so a link to invana.io stops previewing
  * as a blank rectangle on HN, LinkedIn and Slack.
  *
+ * Every string here comes from the ratified hero (platform.md §1). The card
+ * previously carried the withdrawn "Agents you can audit / Knowledge they can
+ * trust" headline, the term "MCP-native" (used nowhere else on the site) and
+ * four chips reading L1–L4 — the internal tier codes that were pulled from
+ * every public surface on 31-08-2026. It was, in effect, the most-shared asset
+ * the company had and it was selling the previous positioning. Do not re-word
+ * copy here; change `hero` and this follows.
+ *
  * Colours are the design-kit values (background 210 4% 10%, primary 142 70% 60%)
  * written literally because satori resolves no CSS variables — keep them in sync
  * with app/globals.css if the dark palette moves.
  */
-export const alt = "Invana — agents you can audit, knowledge they can trust";
+export const alt = `Invana — ${hero.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+/* The tagline is set on two lines, broken before the accented verb so the card
+   ends on the promise rather than mid-clause. */
+const HEAD_LEAD = "Model knowledge graphs that";
+const HEAD_TAIL = "humans and AI agents can use.";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -32,26 +46,27 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 34, fontWeight: 700, color: "#66e29a" }}>
             Invana
           </div>
-          <div style={{ fontSize: 20, color: "#8b9490" }}>
-            open source · self-hosted · MCP-native
-          </div>
+          {/* Not the kickers — they are the chips along the bottom, and having
+              them twice on one card is the same duplication being cleaned up
+              everywhere else. The domain is what a shared card usefully adds. */}
+          <div style={{ fontSize: 20, color: "#8b9490" }}>invana.io</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div
             style={{
-              fontSize: 74,
+              fontSize: 70,
               fontWeight: 700,
               lineHeight: 1.05,
               letterSpacing: "-0.02em",
               color: "#f2f4f3",
             }}
           >
-            Agents you can audit.
+            {HEAD_LEAD}
           </div>
           <div
             style={{
-              fontSize: 74,
+              fontSize: 70,
               fontWeight: 700,
               lineHeight: 1.05,
               letterSpacing: "-0.02em",
@@ -59,18 +74,17 @@ export default function OpengraphImage() {
               marginTop: -24,
             }}
           >
-            Knowledge they can trust.
+            {HEAD_TAIL}
           </div>
-          <div style={{ fontSize: 28, color: "#8b9490", maxWidth: 900 }}>
-            The layer between your data and everyone&apos;s agents — bring your
-            own graph database, keep every decision on your infrastructure.
+          <div style={{ fontSize: 28, color: "#8b9490", maxWidth: 940 }}>
+            {hero.description}
           </div>
         </div>
 
         <div style={{ display: "flex", gap: 12 }}>
-          {["Knowledge graph", "Context", "Agents", "Decisions"].map((l, i) => (
+          {hero.kickers.map((k) => (
             <div
-              key={l}
+              key={k}
               style={{
                 display: "flex",
                 gap: 10,
@@ -81,8 +95,8 @@ export default function OpengraphImage() {
                 padding: "10px 16px",
               }}
             >
-              <span style={{ color: "#66e29a" }}>L{i + 1}</span>
-              <span>{l}</span>
+              <span style={{ color: "#66e29a" }}>·</span>
+              <span>{k}</span>
             </div>
           ))}
         </div>

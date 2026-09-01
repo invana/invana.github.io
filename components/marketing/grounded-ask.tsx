@@ -20,7 +20,7 @@ export function GroundedAsk() {
     <div className="flex flex-col gap-3">
       {/* The question */}
       <div className="border border-border bg-card p-4">
-        <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           Anyone on your team asks
         </p>
         <p className="mt-2.5 text-base leading-relaxed">
@@ -31,7 +31,7 @@ export function GroundedAsk() {
 
       {/* The proposed query */}
       <div className="border border-border bg-card p-4">
-        <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           Invana shows the query before it runs
         </p>
         <p className="mt-2.5 font-mono text-sm leading-relaxed text-muted-foreground">
@@ -47,7 +47,7 @@ export function GroundedAsk() {
 
       {/* The answer, with its receipt */}
       <div className="border border-border bg-card p-4">
-        <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           The answer arrives with its receipt
         </p>
         <p className="mt-2.5 text-base">

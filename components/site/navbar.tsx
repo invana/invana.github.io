@@ -107,12 +107,16 @@ const companyGroups: NavGroup[] = [
 ];
 
 /** The "Explore" rails of the two mega menus — shared with the mobile sheet so
- * the two surfaces can't drift apart. */
+ * the two surfaces can't drift apart.
+ *
+ * TRIMMED 01-09-2026. The two rails carried eleven links between them, three
+ * destinations twice, and entries duplicating something already visible in the
+ * same panel: "Solutions" sat in the Products rail beside the Solutions menu
+ * itself, and "Integrations" sat directly under the integration logo strip.
+ * Each rail now carries only what its own menu does not already show. */
 const productsExplore: NavEntry[] = [
   { href: "/why-invana", title: "Why Invana — how we compare" },
   { href: "/products", title: "The full feature map" },
-  { href: "/solutions", title: "Solutions — what you can do" },
-  { href: "/integrations", title: "Integrations" },
   { href: DOCS_URL, title: "Docs ↗" },
   { href: GITHUB_URL, title: "Open source projects ↗" },
   { href: CHANGELOG_URL, title: "Changelog ↗" },
@@ -121,7 +125,6 @@ const productsExplore: NavEntry[] = [
 const solutionsExplore: NavEntry[] = [
   { href: "/solutions", title: "All eight solutions" },
   { href: "/products", title: "The products behind them" },
-  { href: "/why-invana", title: "Why Invana — how we compare" },
   { href: "/pricing", title: "Pricing" },
 ];
 
@@ -146,7 +149,7 @@ function NavDropdown({
           {groups.map((g, i) => (
             <div key={g.label ?? i} className="w-64 p-2">
               {g.label && (
-                <DropdownMenuLabel className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                <DropdownMenuLabel className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   {g.label}
                 </DropdownMenuLabel>
               )}
@@ -209,7 +212,7 @@ function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
                 <DropdownMenuItem
                   key={pr.id}
                   asChild
-                  className="rounded-lg border border-border p-3"
+                  className="border border-border p-3"
                 >
                   <Link href="/products#products" className="flex items-start gap-3">
                     <span className="min-w-0">
@@ -228,7 +231,7 @@ function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
             <p className="mb-3 mt-5 text-sm font-semibold">Integrations</p>
             <DropdownMenuItem
               asChild
-              className="rounded-lg border border-border p-3"
+              className="border border-border p-3"
             >
               <Link href="/integrations" className="flex items-center gap-3">
                 {brands.map((b) => (
@@ -257,13 +260,16 @@ function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
                 <Link href={e.href}>{e.title}</Link>
               </DropdownMenuItem>
             ))}
-            <div className="mt-4 rounded-lg bg-secondary p-4 text-center">
-              <p className="text-sm font-semibold">Have questions?</p>
+            {/* Both mega menus used to end with the identical "Have questions?
+                / Contact us" card — the same promo twice in one header. Each
+                now carries the next step that fits its own menu. */}
+            <div className="mt-4 bg-secondary p-4 text-center">
+              <p className="text-sm font-semibold">New here?</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Get in touch with us.
+                Clone it, point it at your graph, ask it a question.
               </p>
               <Button size="sm" className="mt-3 w-full" asChild>
-                <Link href="/contact">Contact us</Link>
+                <Link href="/get-started">Get started</Link>
               </Button>
             </div>
           </div>
@@ -299,7 +305,7 @@ function SolutionsDropdown() {
                 <DropdownMenuItem
                   key={s.id}
                   asChild
-                  className="rounded-lg border border-border p-3"
+                  className="border border-border p-3"
                 >
                   <Link
                     href={`/solutions/${s.id}`}
@@ -326,13 +332,13 @@ function SolutionsDropdown() {
                 <Link href={e.href}>{e.title}</Link>
               </DropdownMenuItem>
             ))}
-            <div className="mt-4 rounded-lg bg-secondary p-4 text-center">
-              <p className="text-sm font-semibold">Have questions?</p>
+            <div className="mt-4 bg-secondary p-4 text-center">
+              <p className="text-sm font-semibold">Not sure which fits?</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Get in touch with us.
+                Tell us the question your data should answer.
               </p>
               <Button size="sm" className="mt-3 w-full" asChild>
-                <Link href="/contact">Contact us</Link>
+                <Link href="/contact">Talk to us</Link>
               </Button>
             </div>
           </div>
@@ -427,7 +433,7 @@ function MobileGroups({
       {groups.map((g, i) => (
         <div key={g.label ?? i} className="flex flex-col">
           {g.label && (
-            <p className="px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               {g.label}
             </p>
           )}
@@ -488,7 +494,7 @@ function MobileNav() {
                   onNavigate={close}
                 />
               ))}
-              <p className="px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Explore
               </p>
               {productsExplore.map((e) => (
@@ -511,7 +517,7 @@ function MobileNav() {
                   onNavigate={close}
                 />
               ))}
-              <p className="px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Explore
               </p>
               {solutionsExplore.map((e) => (

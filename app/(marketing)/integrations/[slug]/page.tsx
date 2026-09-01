@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageRails } from "@/components/marketing/section";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/dk";
 import { IntegrationStatusChip } from "@/components/integrations/status";
@@ -9,7 +10,6 @@ import {
   getIntegrations,
   getQueryLanguages,
   getRelated,
-  integrationStatusLabels,
   integrationStatusMeanings,
 } from "@/lib/integrations";
 
@@ -37,7 +37,9 @@ export default async function IntegrationDetail(props: {
   const host = i.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
   return (
-    <div className="mx-auto max-w-5xl px-6 pb-20 pt-11">
+    <div className="relative">
+      <PageRails />
+      <div className="mx-auto max-w-6xl px-6 pb-20 pt-11">
       <nav className="flex items-center gap-2 text-sm text-muted-foreground">
         <Link href="/integrations" className="hover:text-foreground">
           Integrations
@@ -70,12 +72,6 @@ export default async function IntegrationDetail(props: {
               <Link href={i.docsUrl}>Read the docs</Link>
             </Button>
           )}
-          <Button variant="outline" asChild>
-            <a href={i.website} target="_blank" rel="noreferrer">
-              {host}
-              <ExternalIcon />
-            </a>
-          </Button>
         </div>
       </header>
 
@@ -85,15 +81,12 @@ export default async function IntegrationDetail(props: {
         <div className="flex min-w-0 flex-1 flex-col gap-10">
           <div className="flex flex-col gap-4">
             <p className="text-lg text-pretty">{i.tagline}</p>
-            <p className="text-muted-foreground text-pretty">{i.description}</p>
+            <p className="text-foreground text-pretty">{i.description}</p>
           </div>
 
-          <p className="border-l-2 border-primary bg-card px-5 py-4 text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">
-              {integrationStatusLabels[i.status]}.
-            </span>{" "}
-            {integrationStatusMeanings[i.status]}
-          </p>
+          {/* The support status used to be stated here AND in the rail, in the
+              same words. The rail owns the facts (status, category, query
+              language, site, tags); the body owns the prose. */}
 
           {i.setup && (
             <section className="flex flex-col gap-4">
@@ -106,11 +99,11 @@ export default async function IntegrationDetail(props: {
                 {i.status !== "supported" && (
                   <p className="text-sm text-muted-foreground">
                     Illustrative — the shape the connector takes, not a snippet
-                    we have run. See the support status above.
+                    we have run. See the support status in the panel.
                   </p>
                 )}
               </div>
-              <div className="overflow-hidden rounded-lg border border-border bg-muted/40">
+              <div className="border border-border bg-muted/40">
                 <div className="border-b border-border px-4 py-2">
                   <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                     {i.setup.language}
@@ -132,8 +125,8 @@ export default async function IntegrationDetail(props: {
                 {i.highlights.map((h) => (
                   <li key={h.title} className="flex gap-3.5">
                     <CheckIcon />
-                    <p className="text-muted-foreground">
-                      <span className="font-semibold text-foreground">
+                    <p className="text-foreground">
+                      <span className="font-semibold">
                         {h.title}
                       </span>{" "}
                       {h.body}
@@ -162,7 +155,7 @@ export default async function IntegrationDetail(props: {
                   <Link
                     key={r.slug}
                     href={`/integrations/${r.slug}`}
-                    className="flex flex-col gap-2.5 rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary"
+                    className="flex flex-col gap-2.5 border border-border bg-card p-4 transition-colors hover:border-primary"
                   >
                     <div className="flex items-center gap-2.5">
                       <BrandMark brand={r.brand} name={r.name} />
@@ -181,8 +174,8 @@ export default async function IntegrationDetail(props: {
           )}
         </div>
 
-        <aside className="flex flex-col gap-6 lg:w-[300px] lg:shrink-0">
-          <div className="flex flex-col gap-5 rounded-lg border border-border bg-card p-5">
+        <aside className="flex flex-col gap-6 lg:w-75 lg:shrink-0">
+          <div className="flex flex-col gap-5 border border-border bg-card p-5">
             <div className="flex flex-col gap-2">
               <RailLabel>Support status</RailLabel>
               <IntegrationStatusChip status={i.status} className="self-start" />
@@ -240,7 +233,7 @@ export default async function IntegrationDetail(props: {
                     {i.tags.map((t) => (
                       <span
                         key={t}
-                        className="rounded-sm bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground"
+                        className="bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground"
                       >
                         {t}
                       </span>
@@ -251,7 +244,7 @@ export default async function IntegrationDetail(props: {
             )}
           </div>
 
-          <div className="flex flex-col gap-2.5 rounded-lg border border-dashed border-border p-5">
+          <div className="flex flex-col gap-2.5 border border-dashed border-border p-5">
             <p className="text-sm font-semibold">Running something else?</p>
             <p className="text-xs leading-relaxed text-muted-foreground">
               The connector SPI is open and we prioritise by demand. Open an
@@ -268,13 +261,14 @@ export default async function IntegrationDetail(props: {
           </div>
         </aside>
       </div>
+      </div>
     </div>
   );
 }
 
 function RailLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
       {children}
     </p>
   );
@@ -284,7 +278,7 @@ function CheckIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="mt-1.5 size-[19px] shrink-0 text-primary"
+      className="mt-1 size-5 shrink-0 text-primary"
       fill="none"
       stroke="currentColor"
       strokeWidth={2}
@@ -297,20 +291,3 @@ function CheckIcon() {
   );
 }
 
-function ExternalIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="size-[15px]"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M7 17 17 7" />
-      <path d="M8 7h9v9" />
-    </svg>
-  );
-}

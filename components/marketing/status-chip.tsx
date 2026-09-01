@@ -1,9 +1,13 @@
 import { statusLabels, type Status } from "@/lib/platform";
 
 /**
- * Build-status marker. Every capability the site claims carries one — the site
+ * Build-status marker. Every feature the site claims carries one — the site
  * never presents planned work as shipped. Colours map to design-kit tokens:
  * primary = real, warning = in flight, muted = sequenced, dashed = out of scope.
+ *
+ * SOLID by design: a tinted fill plus a dot. The integration SUPPORT chip
+ * (`components/integrations/status.tsx`) answers a different question and is
+ * drawn as an OUTLINE, so the two are not mistaken for each other.
  */
 const tone: Record<Status, string> = {
   shipping: "border-primary/40 bg-primary/10 text-primary",

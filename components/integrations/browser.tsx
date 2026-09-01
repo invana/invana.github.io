@@ -1,133 +1,146 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Integration } from "@/lib/integrations";
-import {
-  categoryFromSlug,
-  categorySlug,
-} from "@/lib/integration-category";
+import { categoryFromSlug, categorySlug } from "@/lib/integration-category";
 import {
   integrationStatusLabels,
   integrationStatusOrder,
-  integrationStatusRank,
   integrationStatusShort,
   type IntegrationStatus,
 } from "@/lib/integration-status";
 import { IntegrationStatusChip } from "@/components/integrations/status";
+import { CellCorners } from "@/components/marketing/flush-grid";
 
 /**
- * The directory. Filters live in a left rail rather than in chip rows above the
- * grid: the rail scales past the ~23 entries the chips were sized for, and it
- * gives the support legend a home next to the statuses it explains instead of a
- * block the visitor has to read before seeing a single integration.
+ * The directory.
  *
- * Results are ranked by support status, not alphabetically — the five we have
- * actually tested are what a visitor should meet first.
+ * REBUILT 01-09-2026, for three reasons.
  *
- * FILTER STATE LIVES IN THE URL (`?category=databases&status=supported&q=…`),
- * not in component state, so a filtered view survives reload, can be shared, and
- * can be linked to from elsewhere — the detail breadcrumb links back to its own
- * category this way. The rail is built from real <Link>s rather than buttons, so
- * the filters are navigable and work without waiting on hydration.
- */
-export function IntegrationsBrowser(props: {
-  integrations: Integration[];
-  categories: string[];
-}) {
-  const params = useSearchParams();
-  return (
-    <IntegrationsDirectory
-      {...props}
-      category={categoryFromSlug(params.get("category"), props.categories)}
-      status={asStatus(params.get("status"))}
-      query={params.get("q") ?? ""}
-    />
-  );
-}
-
-/**
- * Presentational half — takes the filter state as plain props so the page can
- * also render it unfiltered as the Suspense fallback, which is what keeps
- * `/integrations` statically prerendered with the whole grid in its HTML.
+ * 1. ONE RENDER. Filter state used to come from `useSearchParams`, which makes
+ *    the component a dynamic hook, which needed a `<Suspense>` whose fallback
+ *    was the same directory rendered unfiltered — so the served HTML carried
+ *    all 23 cards TWICE (verified: every integration name appeared twice in the
+ *    markup outside <script>). Duplicate DOM, duplicate paint, and duplicate
+ *    body content on the page most likely to rank for connector searches. State
+ *    is now local, seeded from `window.location.search` on mount and kept in the
+ *    URL with `history.replaceState`. Rail items are still real anchors with
+ *    real hrefs — they work before hydration and crawl — and additionally
+ *    intercept the click to filter in place.
+ *
+ * 2. THE SITE'S VISUAL LANGUAGE. This page was an app screen wearing a
+ *    marketing header: rounded panels, a 48px search field, count badges,
+ *    nothing shared with the page a visitor was on two seconds earlier — and it
+ *    is the page a developer is most likely to land on cold from search. Square
+ *    cards on hairline rules now, with the same corner squares as every other
+ *    grid on the site.
+ *
+ * 3. GROUPED BY WHAT WE HAVE TESTED. The default view was 23 cards of which 14
+ *    are things you cannot use and 9 are explicitly "not on the roadmap". Sorted
+ *    correctly, but still an undifferentiated wall. The grid is now sectioned
+ *    under real <h2>s that say what each group means, so the split is legible
+ *    before a single card is read — and all 23 stay in the HTML, which a
+ *    defaulted filter would have cost.
  */
 export function IntegrationsDirectory({
   integrations,
   categories,
-  category = null,
-  status = null,
-  query = "",
 }: {
   integrations: Integration[];
   categories: string[];
-  category?: string | null;
-  status?: IntegrationStatus | null;
-  query?: string;
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
+  const [category, setCategory] = useState<string | null>(null);
+  const [status, setStatus] = useState<IntegrationStatus | null>(null);
+  const [draft, setDraft] = useState("");
 
-  // Typing is local so the input never waits on a navigation; the URL is kept in
-  // step with replace() (no history entry per keystroke). The effect only fires
-  // when the URL changed from somewhere else — back/forward, or a rail link.
-  const [draft, setDraft] = useState(query);
+  /* Seed from the URL once, after mount. Deep links (/integrations?status=
+     supported, the detail breadcrumb, the homepage "Powered by" cards) resolve
+     here rather than on the server, which is what keeps this page a single
+     static render. */
   useEffect(() => {
-    setDraft((d) => (d === query ? d : query));
-  }, [query]);
+    const p = new URLSearchParams(window.location.search);
+    setCategory(categoryFromSlug(p.get("category"), categories));
+    setStatus(asStatus(p.get("status")));
+    setDraft(p.get("q") ?? "");
+  }, [categories]);
 
+  const search = useCallback(
+    (next: {
+      category?: string | null;
+      status?: IntegrationStatus | null;
+      q?: string;
+    }) => {
+      const c = "category" in next ? next.category! : category;
+      const s = "status" in next ? next.status! : status;
+      const q = "q" in next ? next.q! : draft;
+      const p = new URLSearchParams();
+      if (c) p.set("category", categorySlug(c));
+      if (s) p.set("status", s);
+      if (q?.trim()) p.set("q", q.trim());
+      const qs = p.toString();
+      window.history.replaceState(
+        null,
+        "",
+        qs ? `${window.location.pathname}?${qs}` : window.location.pathname
+      );
+    },
+    [category, status, draft]
+  );
+
+  /** The href a rail item points at — real, shareable, crawlable. */
   const href = (patch: {
     category?: string | null;
     status?: IntegrationStatus | null;
-    q?: string;
   }) => {
-    const next = new URLSearchParams();
     const c = "category" in patch ? patch.category : category;
     const s = "status" in patch ? patch.status : status;
-    const q = "q" in patch ? patch.q : draft;
-    if (c) next.set("category", categorySlug(c));
-    if (s) next.set("status", s);
-    if (q?.trim()) next.set("q", q.trim());
-    const qs = next.toString();
-    return qs ? `${pathname}?${qs}` : pathname;
-  };
-
-  const onSearch = (value: string) => {
-    setDraft(value);
-    router.replace(href({ q: value }), { scroll: false });
+    const p = new URLSearchParams();
+    if (c) p.set("category", categorySlug(c));
+    if (s) p.set("status", s);
+    if (draft.trim()) p.set("q", draft.trim());
+    const qs = p.toString();
+    return qs ? `/integrations?${qs}` : "/integrations";
   };
 
   const filtered = useMemo(() => {
     const q = draft.trim().toLowerCase();
-    return integrations
-      .filter((i) => {
-        if (category && i.category !== category) return false;
-        if (status && i.status !== status) return false;
-        if (!q) return true;
-        return (
-          i.name.toLowerCase().includes(q) ||
-          i.tagline.toLowerCase().includes(q) ||
-          i.tags.some((t) => t.toLowerCase().includes(q))
-        );
-      })
-      .sort(
-        (a, b) =>
-          integrationStatusRank[a.status] - integrationStatusRank[b.status] ||
-          a.name.localeCompare(b.name)
+    return integrations.filter((i) => {
+      if (category && i.category !== category) return false;
+      if (status && i.status !== status) return false;
+      if (!q) return true;
+      return (
+        i.name.toLowerCase().includes(q) ||
+        i.tagline.toLowerCase().includes(q) ||
+        i.tags.some((t) => t.toLowerCase().includes(q))
       );
+    });
   }, [integrations, draft, category, status]);
+
+  /* Sections in support order. Empty ones are dropped, so a filtered view never
+     shows a heading over nothing. */
+  const sections = integrationStatusOrder
+    .map((st) => ({ status: st, items: filtered.filter((i) => i.status === st) }))
+    .filter((s) => s.items.length > 0);
 
   return (
     <div>
-      <div className="mt-11 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+        {/* `appearance-none` on the input: Safari draws its own inset shading
+            and rounding on `type="search"`, which the token styling cannot
+            reach — the same reason the contact form's selects looked wrong. */}
         <div className="relative flex w-full items-center sm:max-w-md">
-          <SearchIcon className="pointer-events-none absolute left-4 size-[18px] text-muted-foreground" />
+          <SearchIcon className="pointer-events-none absolute left-4 size-4 text-muted-foreground" />
           <input
             type="search"
+            aria-label="Search integrations"
             placeholder="Search databases, models, query languages"
             value={draft}
-            onChange={(e) => onSearch(e.target.value)}
-            className="h-12 w-full rounded-md border border-input bg-card pl-11 pr-4 text-base outline-none focus:border-primary"
+            onChange={(e) => {
+              setDraft(e.target.value);
+              search({ q: e.target.value });
+            }}
+            className="h-11 w-full appearance-none border border-input bg-card pl-11 pr-4 outline-none focus:border-primary"
           />
         </div>
         <span className="text-sm text-muted-foreground">
@@ -138,12 +151,16 @@ export function IntegrationsDirectory({
       </div>
 
       <div className="mt-9 flex flex-col gap-10 lg:flex-row lg:items-start">
-        <aside className="flex flex-col gap-8 lg:sticky lg:top-6 lg:w-[260px] lg:shrink-0">
+        <aside className="flex flex-col gap-8 lg:sticky lg:top-6 lg:w-65 lg:shrink-0">
           <RailGroup label="Category">
             <RailLink
               active={!category}
               count={integrations.length}
               href={href({ category: null })}
+              onSelect={() => {
+                setCategory(null);
+                search({ category: null });
+              }}
             >
               All integrations
             </RailLink>
@@ -153,6 +170,10 @@ export function IntegrationsDirectory({
                 active={category === c}
                 count={integrations.filter((i) => i.category === c).length}
                 href={href({ category: c })}
+                onSelect={() => {
+                  setCategory(c);
+                  search({ category: c });
+                }}
               >
                 {c}
               </RailLink>
@@ -164,6 +185,10 @@ export function IntegrationsDirectory({
               active={!status}
               count={integrations.length}
               href={href({ status: null })}
+              onSelect={() => {
+                setStatus(null);
+                search({ status: null });
+              }}
             >
               Any status
             </RailLink>
@@ -173,28 +198,19 @@ export function IntegrationsDirectory({
                 active={status === st}
                 count={integrations.filter((i) => i.status === st).length}
                 href={href({ status: st })}
+                onSelect={() => {
+                  setStatus(st);
+                  search({ status: st });
+                }}
               >
                 {integrationStatusLabels[st]}
               </RailLink>
             ))}
           </RailGroup>
 
-          <dl className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
-            {integrationStatusOrder.map((st) => (
-              <div key={st} className="flex flex-col gap-1.5">
-                <dt>
-                  <IntegrationStatusChip status={st} />
-                </dt>
-                <dd className="text-xs leading-snug text-muted-foreground">
-                  {integrationStatusShort[st]}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="flex flex-col gap-2.5 rounded-lg border border-dashed border-border p-4">
+          <div className="border border-dashed border-border p-4">
             <p className="text-sm font-semibold">Not seeing yours?</p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
               The connector SPI is open. Open an issue, or write the connector
               yourself.
             </p>
@@ -202,31 +218,53 @@ export function IntegrationsDirectory({
               href="https://github.com/invana/invana/issues/new"
               target="_blank"
               rel="noreferrer"
-              className="text-sm font-medium text-primary hover:underline"
+              className="mt-2.5 inline-block text-sm font-medium text-primary hover:underline"
             >
               Request an integration →
             </a>
           </div>
         </aside>
 
-        <div className="min-w-0 flex-1">
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((i) => (
-              <IntegrationCard key={i.slug} integration={i} />
-            ))}
-          </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-12">
+          {sections.map(({ status: st, items }) => (
+            <section key={st}>
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-border pb-3">
+                <h2 className="text-lg font-semibold">
+                  {integrationStatusLabels[st]}
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  {integrationStatusShort[st]}
+                </p>
+                <span className="ml-auto font-mono text-xs text-muted-foreground">
+                  {items.length}
+                </span>
+              </div>
+              <div className="mt-5 grid gap-px border border-border bg-border sm:grid-cols-2 xl:grid-cols-3">
+                {items.map((i) => (
+                  <IntegrationCard key={i.slug} integration={i} />
+                ))}
+              </div>
+            </section>
+          ))}
+
           {filtered.length === 0 && (
             <div className="flex flex-col items-center gap-2 py-20 text-center">
               <p className="text-base font-semibold">Nothing matches that.</p>
               <p className="text-sm text-muted-foreground">
                 Try a broader filter, or ask us for the connector.
               </p>
-              <Link
-                href={pathname}
+              <button
+                type="button"
+                onClick={() => {
+                  setCategory(null);
+                  setStatus(null);
+                  setDraft("");
+                  search({ category: null, status: null, q: "" });
+                }}
                 className="mt-2 text-sm font-medium text-primary hover:underline"
               >
                 Clear filters
-              </Link>
+              </button>
             </div>
           )}
         </div>
@@ -245,16 +283,17 @@ function IntegrationCard({ integration: i }: { integration: Integration }) {
   return (
     <Link
       href={`/integrations/${i.slug}`}
-      className="flex flex-col gap-3.5 rounded-lg border border-border bg-card p-5 transition-colors hover:border-primary"
+      className="group relative flex flex-col gap-3 bg-background p-5 transition-colors hover:bg-secondary/40"
     >
+      <CellCorners />
       <div className="flex items-start gap-3">
         <BrandMark brand={i.brand} name={i.name} />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-base font-semibold leading-tight">{i.name}</span>
+          <span className="font-semibold leading-tight">{i.name}</span>
           <span className="text-xs text-muted-foreground">{i.category}</span>
         </div>
       </div>
-      <p className="text-sm text-muted-foreground">{i.tagline}</p>
+      <p className="text-sm text-foreground">{i.tagline}</p>
       <div className="mt-auto flex items-center justify-between gap-3 pt-0.5">
         <IntegrationStatusChip status={i.status} />
         <span className="truncate font-mono text-xs text-muted-foreground">
@@ -265,6 +304,16 @@ function IntegrationCard({ integration: i }: { integration: Integration }) {
   );
 }
 
+/**
+ * The vendor mark, where there is one.
+ *
+ * There used to be a letter-avatar fallback, which meant fourteen of the
+ * twenty-three cards showed a grey square with a single letter — and six of
+ * them showed the same letter "A" (Anthropic, Azure OpenAI, Amazon Neptune,
+ * ArcadeDB, Aerospike, Azure Cosmos). The grid read as half-finished. A
+ * consistent no-logo card beats an inconsistent logo grid, so where no mark
+ * exists nothing is drawn and the name carries the card.
+ */
 export function BrandMark({
   brand,
   name,
@@ -274,29 +323,19 @@ export function BrandMark({
   name: string;
   size?: "sm" | "lg";
 }) {
-  const box =
-    size === "lg"
-      ? "size-15 rounded-[10px] text-xl"
-      : "size-10 rounded-md text-base";
-  const glyph = size === "lg" ? "size-8" : "size-[21px]";
+  if (!brand) return null;
+  const box = size === "lg" ? "size-14" : "size-10";
+  const glyph = size === "lg" ? "size-8" : "size-5";
   return (
     <div
-      className={`flex shrink-0 items-center justify-center bg-muted text-foreground ${box}`}
+      className={`flex shrink-0 items-center justify-center border border-border bg-card text-foreground ${box}`}
     >
-      {brand ? (
-        <svg
-          viewBox="0 0 24 24"
-          className={glyph}
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d={brand.path} />
-        </svg>
-      ) : (
-        <span className="font-bold text-muted-foreground">
-          {name.charAt(0)}
-        </span>
-      )}
+      {/* aria-hidden, not a titled role="img": the vendor's name is rendered as
+          text immediately beside every mark, and a <title> here made screen
+          readers say it twice — the same duplication the status legend had. */}
+      <svg viewBox="0 0 24 24" className={glyph} fill="currentColor" aria-hidden="true">
+        <path d={brand.path} />
+      </svg>
     </div>
   );
 }
@@ -310,7 +349,8 @@ function RailGroup({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <p className="px-2.5 pb-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      {/* Body face, not mono — the site's one eyebrow style. */}
+      <p className="px-2.5 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
         {label}
       </p>
       <div className="flex flex-wrap gap-1 lg:flex-col">{children}</div>
@@ -322,28 +362,38 @@ function RailLink({
   active,
   count,
   href,
+  onSelect,
   children,
 }: {
   active: boolean;
   count: number;
   href: string;
+  onSelect: () => void;
   children: React.ReactNode;
 }) {
   return (
-    <Link
+    <a
       href={href}
-      scroll={false}
       aria-current={active ? "true" : undefined}
+      onClick={(e) => {
+        /* Let modified clicks (new tab, download, middle-click) do the normal
+           thing; intercept only the plain one. */
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+          return;
+        }
+        e.preventDefault();
+        onSelect();
+      }}
       className={
-        "flex items-center gap-2.5 rounded-md border px-2.5 py-1.5 text-left text-sm transition-colors lg:w-full lg:justify-between " +
+        "flex items-center gap-2.5 border px-2.5 py-1.5 text-left text-sm transition-colors lg:w-full lg:justify-between " +
         (active
           ? "border-border bg-accent font-semibold text-foreground"
           : "border-transparent text-muted-foreground hover:bg-accent hover:text-foreground")
       }
     >
       <span>{children}</span>
-      <span className="font-mono text-xs opacity-75">{count}</span>
-    </Link>
+      <span className="font-mono text-xs tabular-nums opacity-75">{count}</span>
+    </a>
   );
 }
 

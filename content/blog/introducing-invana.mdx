@@ -1,6 +1,6 @@
 ---
 title: Introducing Invana
-description: An ontology-driven data operating system for modeling and simulating complex systems.
+description: An open-source, self-hosted platform for modelling knowledge graphs that your people and your AI agents can both use.
 date: 2026-06-01
 authors:
   - name: Ravi Raja Merugu
@@ -9,14 +9,40 @@ tags:
   - announcements
 ---
 
-We're building **Invana** — an ontology-driven data operating system to model,
-simulate, and understand complex systems without black boxes.
+We're building **Invana** — an open-source platform for modelling knowledge
+graphs that humans and AI agents can use. One governed ontology: the source of
+truth your people explore and your agents get as context.
 
 ## Why
 
-Most systems answer questions but don't understand *impact*. Invana turns your
-data into a living, explainable graph you can query and simulate.
+The knowledge that matters most in an organisation is relational — who owns
+what, what depends on what, what moved where. It usually lives in a database
+almost nobody can query, and in a handful of people's heads. So every analyst,
+every dashboard and every AI tool rediscovers it from scratch, and none of them
+can show their working afterwards.
 
-- Model your systems as a graph + ontology
-- Query through a unified layer (Gremlin / Cypher / SQL)
-- Simulate what-if scenarios before acting
+An ontology is that knowledge written down once: what a customer is, what an
+account is, how they connect, what the rules are. Not a diagram going stale in
+a wiki — the live definition every answer is checked against.
+
+## What it does today
+
+- **Model your domain.** Point Invana at the graph database you already run and
+  it drafts the model from what is there. You correct it and publish; you never
+  start from a blank page.
+- **Explore and ask.** Ask in plain English. The generated query is shown
+  before it runs, read-only is enforced in code, and the answer arrives on a
+  canvas with the records behind it attached.
+- **Get an honest "I can't answer that."** Outside the model, Invana says so
+  rather than inventing something plausible.
+
+## The commitments
+
+Invana is Apache 2.0 and self-hosted. It connects to the graph database you
+already run — Neo4j today, with the other engines on the same open connector
+SPI — and your data never moves. Every safety mechanism ships free.
+
+Every capability on the site carries a marker: shipping, in build, or planned.
+Nothing unbuilt is dressed as a product.
+
+[Read the code](https://github.com/invana) · [Get started](/get-started)

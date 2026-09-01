@@ -25,7 +25,15 @@ export default function Home() {
       />
 
       {/* ---------------------------------------------------------------- */}
-      {/* Hero — the ratified pitch (platform.md §1, one home)             */}
+      {/* Hero — the ratified pitch (products.md §1, one home)             */}
+      {/*                                                                  */}
+      {/* Trimmed 01-09-2026. It was carrying six jobs above the fold:     */}
+      {/* three kickers, the h1, the subhead, THREE calls to action, a     */}
+      {/* four-line pulsing honesty note, and the four-card panel. The     */}
+      {/* GitHub button duplicated the one already in the header; the      */}
+      {/* caption under the panel re-narrated the panel; and the honesty   */}
+      {/* note now sits with the how-it-works chips, which is where a      */}
+      {/* reader first meets a status marker and can act on knowing.       */}
       {/* ---------------------------------------------------------------- */}
       <section className="relative">
         <div className="mx-auto max-w-6xl px-6 pb-20 pt-20 sm:pt-24">
@@ -35,7 +43,7 @@ export default function Home() {
                 {hero.kickers.map((k) => (
                   <span
                     key={k}
-                    className="border border-border bg-card px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-muted-foreground"
+                    className="border border-border bg-card px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground"
                   >
                     {k}
                   </span>
@@ -63,37 +71,11 @@ export default function Home() {
                 <Button asChild size="lg" variant="outline" className="rounded-full">
                   <Link href="/products">Explore the products</Link>
                 </Button>
-                <a
-                  href="https://github.com/invana"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex h-10 items-center gap-2 self-center rounded-full border border-border bg-background px-4 text-sm font-medium transition-colors hover:border-primary/50"
-                >
-                  <Github className="size-4" />
-                  GitHub
-                </a>
               </div>
-
-              <p className="mt-8 border-t border-border pt-5 font-mono text-sm text-muted-foreground">
-                <span className="relative mr-2 inline-flex size-1.5 align-middle">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
-                </span>
-                Building in the open. Every capability on this site is marked{" "}
-                <span className="text-primary">shipping</span>,{" "}
-                <span className="text-warning">in build</span>, or{" "}
-                <span className="text-foreground">planned</span> — nothing
-                unbuilt is dressed as a product.
-              </p>
             </div>
 
             <div>
               <GroundedAsk />
-              <p className="mt-4 font-mono text-sm text-muted-foreground">
-                The product in one exchange: a plain-English question, the query
-                in the open, an answer with its evidence — and an honest
-                &ldquo;I don&rsquo;t know.&rdquo;
-              </p>
             </div>
           </div>
         </div>
@@ -119,20 +101,20 @@ export default function Home() {
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
-          <p className="text-muted-foreground">
-            An <span className="text-foreground font-medium">ontology</span> is
-            just that knowledge written down once: what a customer is, what an
-            account is, how they connect, and what the rules are. Not a diagram
-            that goes stale in a wiki — the live definition every answer is
-            checked against.
+          <p className="text-foreground">
+            An <span className="font-medium">ontology</span> is just that
+            knowledge written down once: what a customer is, what an account is,
+            how they connect, and what the rules are. Not a diagram that goes
+            stale in a wiki — the live definition every answer is checked
+            against.
           </p>
-          <p className="text-muted-foreground">
+          <p className="text-foreground">
             Once it exists, the same map serves everyone:{" "}
-            <span className="text-foreground font-medium">your people</span>{" "}
-            explore it visually and question it in plain English;{" "}
-            <span className="text-foreground font-medium">your AI tools</span>{" "}
-            get it as governed context they cannot step outside of. One model,
-            one truth, one record.
+            <span className="font-medium">your people</span> explore it visually
+            and question it in plain English;{" "}
+            <span className="font-medium">your AI tools</span> get it as
+            governed context they cannot step outside of. One model, one truth,
+            one record.
           </p>
         </div>
       </Band>
@@ -149,6 +131,22 @@ export default function Home() {
           what you know, and everything downstream inherits it.
         </SectionHead>
 
+        {/* The honesty note. It lives here rather than in the hero because this
+            is where a reader meets their first status chip and the sentence
+            becomes actionable instead of decorative. Said once — the same
+            promise was previously made three times on this page. */}
+        <p className="mt-6 max-w-2xl border-l-2 border-primary pl-4 text-sm text-muted-foreground">
+          <span className="relative mr-2 inline-flex size-1.5 align-middle">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+            <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
+          </span>
+          Building in the open. Every feature on this site is marked{" "}
+          <span className="text-primary">shipping</span>,{" "}
+          <span className="text-warning">in build</span>, or{" "}
+          <span className="text-foreground">planned</span> — nothing unbuilt is
+          dressed as a product.
+        </p>
+
         <div className="mt-10">
           <FlushGrid columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
             {howItWorks.map((s) => (
@@ -159,7 +157,7 @@ export default function Home() {
                   <StatusChip status={s.status} />
                 </div>
                 <p className="pt-3 font-semibold">{s.title}</p>
-                <p className="pt-2 flex-1 text-sm text-muted-foreground">{s.body}</p>
+                <p className="pt-2 flex-1 text-sm text-foreground">{s.body}</p>
                 <p className="mt-4 border-t border-border pt-3 text-sm italic text-muted-foreground">
                   {s.example}
                 </p>
@@ -172,7 +170,7 @@ export default function Home() {
           href="/products"
           className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary"
         >
-          All seven capabilities, with visuals and honest statuses
+          Every feature, with its honest status
           <ArrowRight className="size-4" />
         </Link>
       </Band>
@@ -196,7 +194,7 @@ export default function Home() {
             {/* As a user */}
             <div className="relative flex flex-col bg-background p-6 lg:p-8">
               <CellCorners />
-              <p className="font-mono text-xs uppercase tracking-wider text-primary">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                 Use it
               </p>
               <p className="pt-3 text-xl font-semibold">
@@ -205,7 +203,7 @@ export default function Home() {
               <div className="mt-5 border border-border bg-card px-4 py-3 font-mono text-sm text-muted-foreground">
                 $ git clone https://github.com/invana/invana
               </div>
-              <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+              <ul className="mt-5 flex-1 space-y-3 text-sm text-foreground">
                 <li className="flex gap-3">
                   <BookOpen className="mt-0.5 size-4 shrink-0 text-primary" />
                   <span>
@@ -230,7 +228,7 @@ export default function Home() {
                   </span>
                 </li>
               </ul>
-              <p className="mt-5 border-t border-border pt-4 font-mono text-xs text-muted-foreground">
+              <p className="mt-5 border-t border-border pt-4 text-sm text-muted-foreground">
                 Our public bar for launch: a stranger installs, connects a
                 database, and gets a grounded answer in under ten minutes.
               </p>
@@ -239,13 +237,13 @@ export default function Home() {
             {/* As a contributor */}
             <div className="relative flex flex-col bg-background p-6 lg:p-8">
               <CellCorners />
-              <p className="font-mono text-xs uppercase tracking-wider text-primary">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                 Build it with us
               </p>
               <p className="pt-3 text-xl font-semibold">
                 Open source is the front door, not a mirror
               </p>
-              <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+              <ul className="mt-5 flex-1 space-y-3 text-sm text-foreground">
                 <li className="flex gap-3">
                   <Github className="mt-0.5 size-4 shrink-0 text-primary" />
                   <span>
@@ -261,7 +259,7 @@ export default function Home() {
                   <GitFork className="mt-0.5 size-4 shrink-0 text-primary" />
                   <span>
                     Contribute under a simple{" "}
-                    <span className="text-foreground">DCO sign-off — no CLA</span>,
+                    <span className="font-medium">DCO sign-off — no CLA</span>,
                     and nothing you contribute ever moves behind a paywall.
                   </span>
                 </li>
@@ -282,10 +280,9 @@ export default function Home() {
                   </span>
                 </li>
               </ul>
-              <p className="mt-5 border-t border-border pt-4 font-mono text-xs text-muted-foreground">
-                Every capability is marked shipping, in build, or planned — you
-                always know what you are picking up.
-              </p>
+              {/* The second copy of the "every capability is marked" promise
+                  used to sit here. One statement of it, in the how-it-works
+                  band, is a differentiator; three on one page reads as anxiety. */}
             </div>
           </FlushGrid>
         </div>
@@ -315,7 +312,7 @@ export default function Home() {
             asking an AI questions your data should be answering — that is the
             conversation we want.
           </h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">
+          <p className="mt-4 max-w-2xl text-foreground">
             A small number of pilot partners get preview access, direct
             influence over roadmap sequencing, and help modelling their first
             domain. In exchange we want honest feedback and a reference.

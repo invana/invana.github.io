@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Band, SectionHead } from "@/components/marketing/section";
-import { StatusLegend } from "@/components/marketing/feature-map";
-import { StatusChip } from "@/components/marketing/status-chip";
+import {
+  Band,
+  PageHead,
+  PageRails,
+  SectionHead,
+} from "@/components/marketing/section";
+import { StatusLegend } from "@/components/marketing/status-legend";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { products6, featureGroups, openPaid, notOurs } from "@/lib/platform";
 import { FeatureShowcase } from "@/components/marketing/feature-showcase";
@@ -14,49 +18,44 @@ export const metadata: Metadata = {
     "The six Invana products, honestly marked — every feature marked shipping, in build or planned, and exactly what is open source versus paid.",
 };
 
-const shipping = featureGroups
-  .flatMap((g) => g.features)
-  .filter((f) => f.status === "shipping").length;
+const allFeatures = featureGroups.flatMap((g) => g.features);
+const shipping = allFeatures.filter((f) => f.status === "shipping").length;
+
+/** Statuses actually present in the listing — the legend shows only these. */
+const statusesInUse = [...new Set(allFeatures.map((f) => f.status))];
 
 export default function ProductsPage() {
   return (
     <div className="relative">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 mx-auto max-w-6xl border-x border-border/70"
-      />
+      <PageRails />
 
-      {/* Intro */}
-      <section className="relative">
-        <div className="mx-auto max-w-6xl px-6 pb-16 pt-20 sm:pt-24">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            Products
-          </p>
-          <h1 className="mt-4 max-w-3xl text-balance text-4xl font-bold leading-none tracking-tight sm:text-5xl">
-            The whole surface, honestly marked.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+      <PageHead
+        eyebrow="Products"
+        title="The whole surface, honestly marked."
+        lead={
+          <>
             Everything Invana has or intends to have, with an honest marker on
-            each capability.{" "}
+            each feature.{" "}
             <span className="text-foreground">
               Nothing here is cut, only sequenced
             </span>{" "}
             — except the things we will never build, which are stated too.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <span className="border border-primary/40 bg-primary/10 px-3 py-1.5 font-mono text-sm text-primary">
-              {shipping} capabilities work today
-            </span>
-            <Link
-              href="/why-invana"
-              className="inline-flex items-center gap-2 text-sm font-medium text-primary"
-            >
-              How this compares to the rest of the landscape
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
+          </>
+        }
+      >
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <span className="border border-primary/40 bg-primary/10 px-3 py-1.5 font-mono text-sm text-primary">
+            {shipping} features work today
+          </span>
+          <Link
+            href="/why-invana"
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary"
+          >
+            How this compares to the rest of the landscape
+            <ArrowRight className="size-4" />
+          </Link>
         </div>
-      </section>
+      </PageHead>
 
       {/* The six products */}
       <Band id="products">
@@ -75,9 +74,11 @@ export default function ProductsPage() {
               <div key={p.id} className="relative flex flex-col bg-background p-6">
                 <CellCorners />
                 <p className="font-semibold">{p.name}</p>
-                <p className="pt-2 flex-1 text-sm text-muted-foreground">{p.job}</p>
+                <p className="pt-2 flex-1 text-sm text-foreground">{p.job}</p>
                 <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
-                  <span className="font-mono uppercase tracking-wider">Not its job:</span>{" "}
+                  <span className="font-semibold uppercase tracking-[0.14em]">
+                    Not its job:
+                  </span>{" "}
                   {p.notItsJob}
                 </p>
               </div>
@@ -86,52 +87,37 @@ export default function ProductsPage() {
         </div>
       </Band>
 
-      {/* The showcase */}
-      <Band id="showcase">
-        <SectionHead
-          eyebrow="The capabilities"
-          title="Seven capabilities, one platform"
-        >
-          Each with its pointer and a picture of the moment it exists for. The
-          dense, status-by-status reference follows below.
-        </SectionHead>
-        <div className="mt-14">
-          <FeatureShowcase />
-        </div>
-      </Band>
+      {/*
+        The features — ONE listing.
 
-      {/* The full feature map */}
+        This page used to carry two: a showcase of all 22 features with their
+        visuals, headed "Seven capabilities, one platform", and then a flat
+        "feature map" table printing the same 22 names and the same 22
+        sentences from the same array, three thousand pixels lower. Roughly 700
+        of the page's 2,171 words were the second copy. The heading also set up
+        a second taxonomy — six products, then seven capabilities, with
+        near-synonymous names — so a reader could not tell whether that was six
+        things renamed or thirteen things.
+
+        Now: one list, grouped by the product that owns it, every feature
+        carrying its status. The seventh group is self-hosting, which is how all
+        six products run rather than a product of its own, and says so.
+      */}
       <Band id="features">
-        <SectionHead eyebrow="The feature map" title="Every feature, status by status">
-          The markers come from the code, not from the marketing. If you are
-          evaluating Invana today, read only what is shipping.
+        <SectionHead
+          eyebrow="The features"
+          title="Every feature, by the product that owns it"
+        >
+          Six products, six sets of features — plus self-hosting, which is how
+          all of them run. The markers come from the code, not from the
+          marketing. If you are evaluating Invana today, read only what is
+          shipping.
         </SectionHead>
         <div className="mt-8">
-          <StatusLegend />
+          <StatusLegend only={statusesInUse} />
         </div>
-        <div className="mt-8 space-y-px">
-          {featureGroups.map((g) => (
-            <div key={g.id} id={g.id} className="border border-border bg-background">
-              <div className="border-b border-border bg-card px-5 py-4 sm:flex sm:items-baseline sm:gap-4">
-                <p className="font-semibold">{g.name}</p>
-                <p className="text-sm text-muted-foreground">{g.pointer}</p>
-              </div>
-              <div className="divide-y divide-border">
-                {g.features.map((f) => (
-                  <div
-                    key={f.name}
-                    className="grid gap-x-8 gap-y-1 px-5 py-3.5 lg:grid-cols-[16rem_1fr_auto] lg:items-baseline"
-                  >
-                    <p className="font-medium">{f.name}</p>
-                    <p className="text-sm text-muted-foreground">{f.line}</p>
-                    <div className="lg:justify-self-end">
-                      <StatusChip status={f.status} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div className="mt-14">
+          <FeatureShowcase />
         </div>
       </Band>
 
@@ -147,11 +133,14 @@ export default function ProductsPage() {
               className="grid gap-x-8 gap-y-1 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[10rem_1fr]"
             >
               <p className="font-medium">{r.label}</p>
-              <p className="text-sm text-muted-foreground">{r.body}</p>
+              {/* max-w-2xl on the paragraph, not on the grid: the description
+                  column was running to ~115 characters at the full 1224px rail,
+                  well past the 45-75 a reader can track. */}
+              <p className="max-w-2xl text-sm text-foreground">{r.body}</p>
             </div>
           ))}
         </div>
-        <p className="mt-8 max-w-3xl text-muted-foreground">{openPaid.principle}</p>
+        <p className="mt-8 max-w-2xl text-muted-foreground">{openPaid.principle}</p>
       </Band>
 
       {/* What Invana does not do */}
@@ -167,7 +156,7 @@ export default function ProductsPage() {
               className="grid gap-x-8 gap-y-1 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[16rem_1fr]"
             >
               <p className="font-medium">{n.title}</p>
-              <p className="text-sm text-muted-foreground">{n.why}</p>
+              <p className="max-w-2xl text-sm text-foreground">{n.why}</p>
             </div>
           ))}
         </div>

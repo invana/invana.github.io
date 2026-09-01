@@ -4,21 +4,26 @@ import { Database, Braces, Sparkles, ArrowUpRight } from "lucide-react";
 const pillars = [
   {
     icon: Database,
-    title: "Graph Databases",
-    body: "Bring your own — Neo4j, JanusGraph, or ArcadeDB. No migration required.",
-    href: "/integrations",
+    title: "Graph databases",
+    /* This read "Bring your own — Neo4j, JanusGraph, or ArcadeDB. No migration
+       required." Two of the three are Planned on /integrations, and the line
+       sat four bands below a promise that nothing unbuilt is dressed as a
+       product. Naming the SPI is the stronger claim anyway: it says there is a
+       way in for the engine you actually run. */
+    body: "Bring your own — Neo4j today, with the other engines on the same open connector SPI. No migration required.",
+    href: "/integrations?status=supported",
   },
   {
     icon: Braces,
-    title: "Open Query Languages",
-    body: "Gremlin, Cypher, and SQL, unified behind one backend-independent query layer.",
-    href: "/integrations",
+    title: "Open query languages",
+    body: "Cypher and Gremlin, unified behind one backend-independent query layer.",
+    href: "/integrations?category=graph-query-language",
   },
   {
     icon: Sparkles,
-    title: "Any LLM",
-    body: "Anthropic, OpenAI, Ollama, and more power natural-language querying over your graph.",
-    href: "/integrations",
+    title: "Any model provider",
+    body: "Anthropic, OpenAI and Ollama — hosted or entirely local, so questions never leave your network.",
+    href: "/integrations?category=llm-providers",
   },
 ];
 

@@ -11,7 +11,12 @@ import {
   Search,
 } from "lucide-react";
 import { Button } from "@/components/dk";
-import { Band, SectionHead } from "@/components/marketing/section";
+import {
+  Band,
+  PageHead,
+  PageRails,
+  SectionHead,
+} from "@/components/marketing/section";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { StatusChip } from "@/components/marketing/status-chip";
 
@@ -98,29 +103,18 @@ const pilotPoints = [
 export default function GetStartedPage() {
   return (
     <div className="relative">
-      {/* continuous page rails, as on the homepage */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 mx-auto max-w-6xl border-x border-border/70"
-      />
+      <PageRails />
 
-      {/* ---------------------------------------------------------------- */}
-      {/* Hero                                                             */}
-      {/* ---------------------------------------------------------------- */}
-      <section className="relative">
-        <div className="mx-auto max-w-6xl px-6 pb-16 pt-20 sm:pt-24">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            Get started
-          </p>
-          <h1 className="mt-3 max-w-3xl text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+      <PageHead
+        eyebrow="Get started"
+        title={
+          <>
             Install it yourself, or build your first domain{" "}
             <span className="text-primary">with us.</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            Apache 2.0, self-hosted, on the graph database you already run.
-          </p>
-        </div>
-      </section>
+          </>
+        }
+        lead="Apache 2.0, self-hosted, on the graph database you already run."
+      />
 
       {/* ---------------------------------------------------------------- */}
       {/* The two paths                                                    */}
@@ -136,7 +130,7 @@ export default function GetStartedPage() {
             {/* ---- Self-host ------------------------------------------- */}
             <div className="relative flex flex-col bg-background p-6 lg:p-8">
               <CellCorners />
-              <p className="font-mono text-xs uppercase tracking-wider text-primary">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                 On your own
               </p>
               <p className="pt-3 text-xl font-semibold">
@@ -146,7 +140,7 @@ export default function GetStartedPage() {
                 $ git clone https://github.com/invana/invana
               </div>
 
-              <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+              <ul className="mt-5 space-y-3 text-sm text-foreground">
                 {installSteps.map((s, i) => (
                   <li key={i} className="flex gap-3">
                     <s.icon className="mt-0.5 size-4 shrink-0 text-primary" />
@@ -183,7 +177,7 @@ export default function GetStartedPage() {
                 </Button>
               </div>
 
-              <p className="mt-auto border-t border-border pt-4 font-mono text-xs text-muted-foreground">
+              <p className="mt-auto border-t border-border pt-4 text-sm text-muted-foreground">
                 Install to a grounded answer in under ten minutes.
               </p>
             </div>
@@ -191,17 +185,17 @@ export default function GetStartedPage() {
             {/* ---- Pilot ------------------------------------------------ */}
             <div className="relative flex flex-col bg-background p-6 lg:p-8">
               <CellCorners />
-              <p className="font-mono text-xs uppercase tracking-wider text-primary">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                 With us
               </p>
               <p className="pt-3 text-xl font-semibold">
                 Run a pilot — we model your first domain with you
               </p>
-              <div className="mt-5 border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
+              <div className="mt-5 border border-border bg-card px-4 py-3 text-sm text-foreground">
                 A small number of pilot partners, taken on one at a time.
               </div>
 
-              <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+              <ul className="mt-5 space-y-3 text-sm text-foreground">
                 {pilotPoints.map((p, i) => (
                   <li key={i} className="flex gap-3">
                     <p.icon className="mt-0.5 size-4 shrink-0 text-primary" />
@@ -219,7 +213,7 @@ export default function GetStartedPage() {
                 </Button>
               </div>
 
-              <p className="mt-auto border-t border-border pt-4 font-mono text-xs text-muted-foreground">
+              <p className="mt-auto border-t border-border pt-4 text-sm text-muted-foreground">
                 A pilot still runs on your infrastructure. There is no hosted
                 version.
               </p>

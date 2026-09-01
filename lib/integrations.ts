@@ -123,14 +123,20 @@ export function getQueryLanguages(i: Integration): Integration[] {
   return langs.filter((l) => i.tags.includes(l.slug));
 }
 
-/** Same category, nearest support status first. Never returns the page itself. */
+/**
+ * Siblings in the same category, best-supported first. Never the page itself.
+ *
+ * This used to sort by *proximity* to the current item's status, which meant a
+ * reader on the one connector that works got offered three that do not, with
+ * nothing better ranked above them. Absolute rank instead: whatever is most
+ * usable in the category surfaces first, whichever page you arrived from.
+ */
 export function getRelated(i: Integration, limit = 3): Integration[] {
   return readAll()
     .filter((x) => x.slug !== i.slug && x.category === i.category)
     .sort(
       (a, b) =>
-        Math.abs(integrationStatusRank[a.status] - integrationStatusRank[i.status]) -
-          Math.abs(integrationStatusRank[b.status] - integrationStatusRank[i.status]) ||
+        integrationStatusRank[a.status] - integrationStatusRank[b.status] ||
         a.name.localeCompare(b.name)
     )
     .slice(0, limit);
