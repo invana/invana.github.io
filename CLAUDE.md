@@ -324,12 +324,12 @@ nothing until a Search Console token is pasted in.
 - **The homepage hero owns the first screen** (founder, 02-09-2026: *"why model
   anything is showing in the landing page view"*). It carries
   `min-h-[calc(100svh-3.5rem)]` — the viewport less the `h-14` header, in `svh`
-  so a phone's collapsing URL bar cannot pull the next band up into the fold —
-  and a scroll cue at the foot, shown only where the hero really is one screen
-  (`lg` and ≥820px tall). **Anything added to the hero is taken out of the
-  fold:** the right column already runs ~584px, so check 1280×720 and 1440×700
-  before adding a line. The min-height is a floor, never a cap — phones and
-  tablets stack past it and flow, which is the intended behaviour.
+  so a phone's collapsing URL bar cannot pull the next band up into the fold.
+  **Anything added to the hero is taken out of the fold:** the right column
+  already runs ~584px, so check 1280×720 and 1440×700 before adding a line. The
+  min-height is a floor, never a cap — phones and tablets stack past it and
+  flow, which is the intended behaviour. **No scroll cue at the foot** — one was
+  drafted and cut the same night (founder: *"this is not needed"*).
 - **The header rail switches at `lg`, not `md`.** Four dropdowns plus Pricing
   and Blog against the CTA and three icons needs ~1000px; at `md` the clusters
   collided and pushed the theme toggle off the right edge of an 830px tablet.
