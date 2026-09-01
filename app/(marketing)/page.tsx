@@ -80,10 +80,11 @@ export default function Home() {
                   accent. Revised 02-09-2026 (final): "open-source" modifies
                   "platform", not "knowledge graphs" — the graphs are the
                   customer's. "on your own infrastructure" and "answer by
-                  answer" were traded for the two verbs. */}
+                  answer" were traded for the two verbs; the opening article came
+                  off so it does not echo the h1's "An". */}
               <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-                An open-source platform to model and build knowledge graphs your
-                AI agents use as{" "}
+                Open-source platform to model and build knowledge graphs your AI
+                agents use as{" "}
                 <span className="text-foreground">grounded context</span> and
                 your people can audit.
               </p>

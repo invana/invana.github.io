@@ -93,9 +93,10 @@ export const hero = {
      infrastructure" and "answer by answer" were traded for the two verbs; the
      self-hosting fact is back to living only in the kicker, which unfurls do
      not render. "platform" is retired as a menu/page/doc name only, not as an
-     ordinary noun in a sentence. */
+     ordinary noun in a sentence. No opening article: the tagline above opens
+     "An", and a second article-plus-noun-phrase beneath it repeats the frame. */
   description:
-    "An open-source platform to model and build knowledge graphs your AI agents use as grounded context and your people can audit.",
+    "Open-source platform to model and build knowledge graphs your AI agents use as grounded context and your people can audit.",
   kickers: ["Open source", "Self-hosted", "Governed"],
   titleTag: "Invana — Ontology-governed OS for humans and AI agents",
   metaDescription:

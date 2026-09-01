@@ -108,13 +108,20 @@ marketing HTML goes stale against the code; one kept next to the code cannot.
 Positioning guardrails that copy must hold (08-2026.2 products.md §4, D19, D20):
 
 - **The hero is ratified, one home, verbatim** — tagline "An ontology-governed
-  operating system for humans and AI agents.", description "An open-source
+  operating system for humans and AI agents.", description "Open-source
   platform to model and build knowledge graphs your AI agents use as grounded
   context and your people can audit.", kickers "Open source ·
   Self-hosted · Governed"
   (all three revised 02-09-2026; "Governed AI" is barred as a kicker — it names
   the AI-governance category we do not ship). Never re-word it; changes happen in
   the company repo first.
+  - **The description takes no opening article.** The h1 opens "An…"; "An/A/The +
+    noun phrase" directly beneath repeats the frame and the two blocks stutter
+    (founder, 02-09-2026). Do not restore "An", and do not "fix" the fragment —
+    headline register is deliberate. The definitional "Invana is an open-source
+    platform…" belongs in the repo description and org README, not here: this
+    string is the OG/Twitter description and the unfurl title already says
+    "Invana".
   - **The privacy fact is NOT in the description** — it was, for part of
     02-09-2026 (*"on your own infrastructure"*), and the founder traded it for
     the two verbs in the final wording. Know the cost: `hero.description` is also
