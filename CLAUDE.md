@@ -108,12 +108,27 @@ marketing HTML goes stale against the code; one kept next to the code cannot.
 Positioning guardrails that copy must hold (08-2026.2 products.md §4, D19, D20):
 
 - **The hero is ratified, one home, verbatim** — tagline "An ontology-governed
-  operating system for humans and AI agents.", description "Open-source knowledge
-  graphs your AI agents use as grounded context, and your people can audit
-  answer by answer.", kickers "Open source · Self-hosted · Governed"
+  operating system for humans and AI agents.", description "An open-source
+  platform to model and build knowledge graphs your AI agents use as grounded
+  context and your people can audit.", kickers "Open source ·
+  Self-hosted · Governed"
   (all three revised 02-09-2026; "Governed AI" is barred as a kicker — it names
   the AI-governance category we do not ship). Never re-word it; changes happen in
   the company repo first.
+  - **The privacy fact is NOT in the description** — it was, for part of
+    02-09-2026 (*"on your own infrastructure"*), and the founder traded it for
+    the two verbs in the final wording. Know the cost: `hero.description` is also
+    the OG/Twitter string and a share card renders title + description only, so
+    an unfurl says nothing about self-hosting; the fact now lives only in the
+    *Self-hosted* kicker, which share cards do not render. If it is ever bought
+    back, the agreed placement is the em-dash tail *"— on your own
+    infrastructure."* — never inside the verb chain. Barred in it: *private* / *privacy* (a
+    category we would have to defend), *self-hosted* (the chip 40px above it — a
+    verbatim echo makes the strip look pointless), and an unqualified *"nothing
+    leaves your network"*, which is **false** once a hosted provider is bound
+    (`nl.explain` sends rows to the provider). Provider choice is a qualifier,
+    not the value proposition; the claim that would earn hero space — restricted
+    data cannot reach a provider below its trust level — is 🔨 and waits.
   - **`-governed`, never `-powered`.** "Ontology-powered operating system" is
     Palantir's exact string and is barred, along with *ontology-driven* /
     *ontology-based* / *powered by your ontology*. The ontology is the boundary,

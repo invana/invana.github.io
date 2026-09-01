@@ -62,10 +62,17 @@ export default function Home() {
                 operating system for humans and AI agents.
               </h1>
 
+              {/* Wording is `hero.description`; the split is presentation only
+                  — one raised phrase, since the h1 above already carries an
+                  accent. Revised 02-09-2026 (final): "open-source" modifies
+                  "platform", not "knowledge graphs" — the graphs are the
+                  customer's. "on your own infrastructure" and "answer by
+                  answer" were traded for the two verbs. */}
               <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-                Open-source knowledge graphs your AI agents use as{" "}
-                <span className="text-foreground">grounded context</span>, and
-                your people can audit answer by answer.
+                An open-source platform to model and build knowledge graphs your
+                AI agents use as{" "}
+                <span className="text-foreground">grounded context</span> and
+                your people can audit.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">

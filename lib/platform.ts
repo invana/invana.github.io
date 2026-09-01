@@ -78,8 +78,24 @@ export const statusLegend: { status: Status; meaning: string }[] = [
  */
 export const hero = {
   tagline: "An ontology-governed operating system for humans and AI agents.",
+  /* "on your own infrastructure" added 02-09-2026 (founder). Not decoration:
+     this string is also the OG/Twitter description, and an unfurl renders
+     title + description only — no kickers — so every pasted link was silent on
+     the one fact a privacy-minded reader needs. Same argument that kept
+     "Open-source" here. Deliberately NOT the word "self-hosted": that chip sits
+     40px above it on the page, and a verbatim echo makes the strip look
+     pointless. Barred in this string: "private"/"privacy" (a category we would
+     have to defend) and an unqualified "nothing leaves your network" (false the
+     moment a hosted provider is bound — website-content.md §1).
+     Revised 02-09-2026 (final): "open-source" now modifies a noun of its own —
+     "platform" — because "Open-source knowledge graphs" bound the adjective to
+     the graphs, which are the customer's, not ours. "on your own
+     infrastructure" and "answer by answer" were traded for the two verbs; the
+     self-hosting fact is back to living only in the kicker, which unfurls do
+     not render. "platform" is retired as a menu/page/doc name only, not as an
+     ordinary noun in a sentence. */
   description:
-    "Open-source knowledge graphs your AI agents use as grounded context, and your people can audit answer by answer.",
+    "An open-source platform to model and build knowledge graphs your AI agents use as grounded context and your people can audit.",
   kickers: ["Open source", "Self-hosted", "Governed"],
   titleTag: "Invana — Ontology-governed OS for humans and AI agents",
   metaDescription:
