@@ -116,6 +116,18 @@ export default function WhyInvanaPage() {
           The sharpest comparison is with the tools that give AI memory —
           because what they give and what we give sound alike and are not.
         </SectionHead>
+        {/* The canonical definition. Its one home on the site — nothing else
+            repeats it. "Scoped by grants, not by similarity" does double duty:
+            it separates us from the memory tools, and from the Domain-Driven
+            Design reading of the same two words, which is about consistency
+            rather than permission. Company repo website-content.md §2. */}
+        <p className="mt-8 max-w-3xl border-l-2 border-primary pl-5 text-lg">
+          <span className="font-semibold">Bounded context</span> — the governed
+          slice of your model an agent is permitted to reason over.{" "}
+          <span className="text-muted-foreground">
+            Scoped by grants, not by similarity.
+          </span>
+        </p>
         <div className="mt-10">
           <FlushGrid columns="grid-cols-1 lg:grid-cols-2">
             <div className="relative flex flex-col bg-background p-6 lg:p-8">
@@ -214,9 +226,12 @@ export default function WhyInvanaPage() {
           eyebrow="Self-hosted is the point"
           title="Five things that stay on your side of the boundary"
         >
+          {/* "There is no hosted version, and there never will be" was removed
+              on 01-09-2026 (D27) — an over-promise. The keepable version of the
+              same assurance is that self-host is complete and Apache 2.0. */}
           Self-hosting is not a deployment option here — it is the product
-          decision everything else follows from. There is no hosted version,
-          and there never will be.
+          decision everything else follows from. You run all six products, in
+          full, under Apache 2.0, on your own infrastructure.
         </SectionHead>
         <div className="mt-10">
           <FlushGrid columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">

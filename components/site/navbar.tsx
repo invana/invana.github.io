@@ -28,6 +28,8 @@ import {
   Menu,
   type LucideIcon,
 } from "lucide-react";
+import { SiteSearch } from "@/components/site/site-search";
+import type { SearchEntry } from "@/lib/search";
 import { products6 } from "@/lib/platform";
 import { solutions } from "@/lib/solutions";
 
@@ -576,8 +578,11 @@ function MobileNav() {
 
 export function SiteNavbar({
   integrationBrands = [],
+  searchIndex = [],
 }: {
   integrationBrands?: NavBrand[];
+  /** Built server-side in lib/search.ts and handed down, like the brands. */
+  searchIndex?: SearchEntry[];
 }) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
@@ -617,6 +622,12 @@ export function SiteNavbar({
           <Button size="sm" asChild className="hidden md:inline-flex">
             <Link href="/get-started">Get started</Link>
           </Button>
+          {/* Search sits immediately right of the CTA (founder, 01-09-2026),
+              which reverses the 31-08-2026 "there is no search box" directive.
+              It is an icon, not a field: a full input here would compete with
+              the CTA for the eye, and the palette it opens is the same width
+              on every viewport. ⌘K opens it from anywhere. */}
+          <SiteSearch entries={searchIndex} />
           <Button variant="ghost" size="icon" asChild aria-label="GitHub">
             <a href="https://github.com/invana" target="_blank" rel="noreferrer">
               <Github className="size-4" />

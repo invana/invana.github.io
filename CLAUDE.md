@@ -49,14 +49,28 @@ called a "layer".
 
 **Header structure (founder directive, 31-08-2026):** four menus — **Products ·
 Solutions · Developers · Company** — plus Pricing and Blog on the left, and on
-the right edge a single **Get started** CTA (→ `/get-started`), the GitHub icon
-and the theme toggle. **The `Changelog ↗` and `Docs ↗` buttons were removed from
+the right edge a single **Get started** CTA (→ `/get-started`), **search**, the
+GitHub icon and the theme toggle. **The `Changelog ↗` and `Docs ↗` buttons were removed from
 the right edge** (founder, 31-08-2026): that slot is for the action, not for
 outbound reading, and neither destination was lost — Docs stays in the
 Developers menu and the Products Explore rail, Changelog in that rail and the
 footer. **"Resources" was removed**; **Integrations
-hangs off Products (logo strip + Explore rail) and Developers**. There is no
-search box. The mobile sheet mirrors the same destinations in the same order —
+hangs off Products (logo strip + Explore rail) and Developers**.
+
+**Search — added 01-09-2026 (founder), reversing the 31-08-2026 "there is no
+search box" line that stood here.** It is an **icon button immediately right of
+the Get started CTA**, not a field: an input there would compete with the CTA,
+and the palette it opens is the same width on every viewport. ⌘K / Ctrl-K opens
+it from anywhere. `components/site/site-search.tsx` wraps the design kit's
+`CommandDialog`; `lib/search.ts` builds the index **server-side from the same
+modules the pages render from** (`solutions.ts`, `platform.ts`, `integrations.ts`,
+`blog.ts` + a hand-written list of the ten marketing routes), so a destination
+cannot exist in the nav and be missing from search. **No crawler, no external
+search service, no request per keystroke** — the whole index ships with the
+shell and filters in the browser, so nothing a visitor types leaves their
+machine. `SearchEntry.keywords` is matched but never rendered; **`Solution.reach`
+is internal-only and must never be put in it**, since anything matchable is
+effectively published. The mobile sheet mirrors the same destinations in the same order —
 they share `developerGroups` / `companyGroups` / the Explore rails so the two
 surfaces cannot drift. The company-repo home for this is
 `../company/mvp/08-2026.2/sitemap.md` → "Header navigation".
