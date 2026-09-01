@@ -10,12 +10,15 @@ import {
 } from "@/components/marketing/section";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { openPaid } from "@/lib/platform";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, softwareApplicationSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
     "Two editions, both self-hosted. Invana is Apache 2.0 and free — all six products, every safety feature. Invana Enterprise adds SSO, RBAC, retention, compliance exports and an SLA, and we can host and operate it for you.",
-};
+  path: "/pricing",
+});
 
 const freeIncludes = [
   "All six products — Ingestion · Modeller · Explorer · Domains · Agents · Governance",
@@ -54,6 +57,11 @@ const enterpriseIncludes = [
 export default function PricingPage() {
   return (
     <div className="relative">
+      {/* The product itself, as an entity. Only these two pages declare it —
+          it is one thing, and repeating the node on every page would split it.
+          The offer is the free edition, which genuinely is $0; Enterprise has no
+          public price and is deliberately not modelled as a second offer. */}
+      <JsonLd schema={softwareApplicationSchema()} />
       <PageRails />
 
       <PageHead

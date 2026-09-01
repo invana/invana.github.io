@@ -11,8 +11,12 @@ import {
 import { StatusChip } from "@/components/marketing/status-chip";
 import { CellCorners } from "@/components/marketing/flush-grid";
 import { solutions } from "@/lib/solutions";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 
-/* NOTE: `solution.reach` is internal go-to-market vocabulary — never render it. */
+/* NOTE: `solution.reach` is internal go-to-market vocabulary — never render it.
+   That applies to the structured data below too: a schema field is published
+   text, the same as a rendered one. */
 
 export function generateStaticParams() {
   return solutions.map((s) => ({ solution: s.id }));
@@ -26,12 +30,13 @@ export async function generateMetadata({
   const { solution } = await params;
   const s = solutions.find((x) => x.id === solution);
   if (!s) return {};
-  return {
+  return pageMetadata({
     // Outcome name sells; the technical role is what engineers search for —
     // so the role carries the SEO title and the heading stays the outcome.
     title: `${s.name} — ${s.role}`,
     description: s.line,
-  };
+    path: `/solutions/${s.id}`,
+  });
 }
 
 export default async function SolutionPage({
@@ -47,6 +52,13 @@ export default async function SolutionPage({
 
   return (
     <div className="relative">
+      <JsonLd
+        schema={breadcrumbSchema([
+          { name: "Invana", path: "/" },
+          { name: "Solutions", path: "/solutions" },
+          { name: s.name, path: `/solutions/${s.id}` },
+        ])}
+      />
       <PageRails />
 
       <PageHead eyebrow={s.role} title={s.name} lead={s.body}>

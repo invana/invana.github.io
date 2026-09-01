@@ -12,17 +12,32 @@ import {
   getRelated,
   integrationStatusMeanings,
 } from "@/lib/integrations";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getIntegrations().map((i) => ({ slug: i.slug }));
 }
 
+/**
+ * These are the pages most likely to be found cold from search — "does X work
+ * with a knowledge graph" — which is why they are in the sitemap (01-09-2026).
+ * The title carries the connector's own name, so it is the one place on the site
+ * where a per-page canonical and og:title matter most: 23 pages were all
+ * unfurling as the homepage.
+ */
 export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await props.params;
   const i = getIntegration(slug);
-  return i ? { title: i.name, description: i.tagline } : {};
+  return i
+    ? pageMetadata({
+        title: i.name,
+        description: i.tagline,
+        path: `/integrations/${i.slug}`,
+      })
+    : {};
 }
 
 export default async function IntegrationDetail(props: {
@@ -38,6 +53,16 @@ export default async function IntegrationDetail(props: {
 
   return (
     <div className="relative">
+      {/* The visible breadcrumb two lines below, said again in a form the SERP
+          can render. Same trail, same labels — a breadcrumb schema that does not
+          match the one on the page is a structured-data violation. */}
+      <JsonLd
+        schema={breadcrumbSchema([
+          { name: "Invana", path: "/" },
+          { name: "Integrations", path: "/integrations" },
+          { name: i.name, path: `/integrations/${i.slug}` },
+        ])}
+      />
       <PageRails />
       <div className="mx-auto max-w-6xl px-6 pb-20 pt-11">
       <nav className="flex items-center gap-2 text-sm text-muted-foreground">

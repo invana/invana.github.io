@@ -9,14 +9,16 @@ import {
   SectionHead,
 } from "@/components/marketing/section";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   /* `title.absolute` skips the root "%s — Invana" template, which turned this
      page's title into "Why Invana — Invana". */
   title: { absolute: "Why Invana — how we compare" },
   description:
     "How Invana differs from every neighbouring category — what each does well, exactly where it stops, and the one line none of them can say: one model, for people and AI agents.",
-};
+  path: "/why-invana",
+});
 
 /* Category-level by rule: no competitor in our lane is named until the
  * comparison pages ship (roadmap P5). Allies and never-ours tools may be named

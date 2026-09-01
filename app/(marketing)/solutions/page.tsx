@@ -11,6 +11,7 @@ import { StatusChip } from "@/components/marketing/status-chip";
 import { StatusLegend } from "@/components/marketing/status-legend";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { solutions, industrySweep } from "@/lib/solutions";
+import { pageMetadata } from "@/lib/seo";
 
 /* NOTE: `solution.reach` (universal / needs-a-domain) is internal go-to-market
  * vocabulary and is deliberately not rendered anywhere on this page. */
@@ -24,12 +25,13 @@ const WORD = ["zero", "one", "two", "three", "four", "five", "six", "seven", "ei
 
 const statusesInUse = [...new Set(solutions.map((s) => s.status))];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Solutions",
   description: `${WORD[0].toUpperCase()}${WORD.slice(1)} things you can do with Invana — ${solutions
     .map((s) => s.name.toLowerCase())
     .join(", ")}.`,
-};
+  path: "/solutions",
+});
 
 export default function SolutionsPage() {
   return (

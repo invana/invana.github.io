@@ -19,12 +19,14 @@ import {
 } from "@/components/marketing/section";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { StatusChip } from "@/components/marketing/status-chip";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Get started",
   description:
     "Two ways to start with Invana: install it yourself — Apache 2.0, self-hosted, on the graph database you already run — or run a pilot with us and model your first domain together.",
-};
+  path: "/get-started",
+});
 
 /* The self-install path. Each line is a step someone actually performs; the
  * agent-serving line carries its build status because products.md §2 marks the

@@ -239,6 +239,45 @@ editing source; `system-design.md` referenced by them lives there too.)
   line, never invented copy.
 - Marketing copy should come from the user / the existing site, not be invented.
 
+## SEO — `lib/seo.ts` + `components/site/json-ld.tsx` (built 02-09-2026)
+
+**Every page calls `pageMetadata({ title, description, path })`.** It returns the
+canonical, the per-page OG and Twitter tags, the RSS alternate and (when asked)
+the article tags. A new page that writes a bare `export const metadata = {}`
+object ships with no canonical and unfurls as the homepage — which is exactly
+what all 40+ pages did before this existed.
+
+**It is not a `<SeoTags />` component, deliberately.** Next owns `<head>` in the
+App Router: a component emitting `<meta>` is deduplicated against the
+framework's own output and is never seen by the OG crawlers, which run no JS.
+The only real component is `<JsonLd />`, because structured data is a `<script>`
+in the body.
+
+Rules that hold whoever edits next:
+
+- **Never set `alternates.canonical` in `app/layout.tsx`.** Metadata inherits
+  down the segment tree, so a canonical there becomes every page's canonical
+  until overridden. Canonicals are per page, from `pageMetadata()`, nowhere else.
+- **No schema we cannot serve.** `WebSite.potentialAction` (sitelinks search box)
+  is absent because our search is a client-side palette with no `?q=` URL.
+- **No schema we cannot evidence.** No `aggregateRating`, no `review` — the one
+  structured-data offence that earns a manual action.
+- **No invented handles.** There is no X/Twitter account, so `twitter:site` and
+  `twitter:creator` stay absent.
+- **A breadcrumb schema must match the visible breadcrumb** — same trail, same
+  labels.
+- **Internal vocabulary never ships — schema included.** A schema field is
+  published text; `Solution.reach` is barred there for the same reason it is
+  barred from the page.
+- **`keywords` meta is not used.** Google has ignored it since 2009; the only
+  thing it reliably does is publish your target terms to competitors.
+- **AI crawlers are allowed** in `robots.ts` — see the note there.
+
+Two placeholders waiting on @design / the founder: the generated favicon
+(`app/icon.tsx`, the wordmark's initial — `Organization.logo` is omitted from
+the schema until a real mark exists) and `SITE.verification`, which renders
+nothing until a Search Console token is pasted in.
+
 ## Design system (non-negotiable)
 
 - All UI from `@invana/ui`; all colors/type/spacing from `@invana/styling` tokens.
@@ -282,6 +321,20 @@ editing source; `system-design.md` referenced by them lives there too.)
   button beside square inputs. Moving to `@invana/forms` is what removed it.
 - Marketing type scale is centralized in `app/globals.css` under `.marketing`
   (redefines `--text-*`). Don't sprinkle `text-lg`/`leading-*` per element.
+- **The homepage hero owns the first screen** (founder, 02-09-2026: *"why model
+  anything is showing in the landing page view"*). It carries
+  `min-h-[calc(100svh-3.5rem)]` — the viewport less the `h-14` header, in `svh`
+  so a phone's collapsing URL bar cannot pull the next band up into the fold —
+  and a scroll cue at the foot, shown only where the hero really is one screen
+  (`lg` and ≥820px tall). **Anything added to the hero is taken out of the
+  fold:** the right column already runs ~584px, so check 1280×720 and 1440×700
+  before adding a line. The min-height is a floor, never a cap — phones and
+  tablets stack past it and flow, which is the intended behaviour.
+- **The header rail switches at `lg`, not `md`.** Four dropdowns plus Pricing
+  and Blog against the CTA and three icons needs ~1000px; at `md` the clusters
+  collided and pushed the theme toggle off the right edge of an 830px tablet.
+  Tablets get the same sheet as phones (the `Get started` CTA stays visible from
+  `sm` up). Adding a header menu means re-checking 1024px.
 
 ## Conventions
 

@@ -11,12 +11,15 @@ import { StatusLegend } from "@/components/marketing/status-legend";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { products6, featureGroups, openPaid, notOurs } from "@/lib/platform";
 import { FeatureShowcase } from "@/components/marketing/feature-showcase";
+import { JsonLd } from "@/components/site/json-ld";
+import { pageMetadata, softwareApplicationSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Products",
   description:
     "The six Invana products, honestly marked — every feature marked shipping, in build or planned, and exactly what is open source versus paid.",
-};
+  path: "/products",
+});
 
 const allFeatures = featureGroups.flatMap((g) => g.features);
 const shipping = allFeatures.filter((f) => f.status === "shipping").length;
@@ -27,6 +30,11 @@ const statusesInUse = [...new Set(allFeatures.map((f) => f.status))];
 export default function ProductsPage() {
   return (
     <div className="relative">
+      {/* The product itself, as an entity. Only these two pages declare it —
+          it is one thing, and repeating the node on every page would split it.
+          The offer is the free edition, which genuinely is $0; Enterprise has no
+          public price and is deliberately not modelled as a second offer. */}
+      <JsonLd schema={softwareApplicationSchema()} />
       <PageRails />
 
       <PageHead

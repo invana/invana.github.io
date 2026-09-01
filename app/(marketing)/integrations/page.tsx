@@ -1,12 +1,14 @@
 import { getIntegrations, getCategories } from "@/lib/integrations";
 import { IntegrationsDirectory } from "@/components/integrations/browser";
 import { PageHead, PageRails } from "@/components/marketing/section";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Integrations",
   description:
     "Every database and model provider Invana connects to, each marked with what we have actually tested — supported, compatible, planned, or requested.",
-};
+  path: "/integrations",
+});
 
 export default function IntegrationsIndex() {
   const integrations = getIntegrations();

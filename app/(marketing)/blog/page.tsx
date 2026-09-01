@@ -2,12 +2,14 @@ import Link from "next/link";
 import { Badge } from "@/components/dk";
 import { PageHead, PageRails } from "@/components/marketing/section";
 import { getPosts, getAllTags, formatDate } from "@/lib/blog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Blog",
   description:
     "Product updates and engineering notes from the people building Invana — modelling, grounding and governing knowledge graphs in the open.",
-};
+  path: "/blog",
+});
 
 export default async function BlogIndex(props: {
   searchParams: Promise<{ tag?: string }>;

@@ -1,12 +1,14 @@
 import { Mail } from "lucide-react";
 import { ContactForm } from "@/components/marketing/contact-form";
 import { PageRails, EYEBROW } from "@/components/marketing/section";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Start a pilot",
   description:
     "Start a pilot with Invana: preview access, roadmap influence, and help modelling your first domain — in exchange for honest feedback and a reference.",
-};
+  path: "/contact",
+});
 
 const CONTACT_EMAIL = "hi@invana.io";
 

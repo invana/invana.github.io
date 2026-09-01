@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Github, ArrowRight, BookOpen, GitFork, MessageSquare } from "lucide-react";
+import {
+  Github,
+  ArrowRight,
+  ArrowDown,
+  BookOpen,
+  GitFork,
+  MessageSquare,
+} from "lucide-react";
 import { Button } from "@/components/dk";
 import { PoweredBy } from "@/components/marketing/powered-by";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
@@ -44,9 +51,17 @@ export default function Home() {
       {/* note now sits with the how-it-works chips, which is where a      */}
       {/* reader first meets a status marker and can act on knowing.       */}
       {/* ---------------------------------------------------------------- */}
-      <section className="relative">
-        <div className="mx-auto max-w-6xl px-6 pb-20 pt-20 sm:pt-24">
-          <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+      {/* Full page, 02-09-2026 (founder): "Why model anything" was showing   */}
+      {/* in the landing view. The hero now takes the first screen — min-h is */}
+      {/* the viewport minus the h-14 sticky header, in `svh` not `vh` so a   */}
+      {/* phone's collapsing URL bar cannot pull the next band into the fold. */}
+      {/* It is a MINIMUM, never a cap: on phones and tablets the stacked     */}
+      {/* column is taller than one screen and simply flows, which is also    */}
+      {/* why the scroll cue at the foot only appears at lg. Anything added   */}
+      {/* to this hero comes out of the fold — check 1280x720 before you do.  */}
+      <section className="relative flex min-h-[calc(100svh-3.5rem)] items-center">
+        <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:py-12 lg:[@media(max-height:820px)]:py-6">
+          <div className="grid items-start gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <div className="flex flex-wrap gap-2">
                 {hero.kickers.map((k) => (
@@ -97,6 +112,18 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        {/* Scroll cue. A hero that fills the screen removes the half-visible
+            next section that used to say "there is more" — so the affordance
+            has to be put back deliberately. Only at lg, where the hero really
+            is one screen; below that the page already overflows. */}
+        <Link
+          href="#why-model"
+          className="absolute inset-x-0 bottom-6 mx-auto hidden w-fit items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground lg:[@media(min-height:820px)]:flex"
+        >
+          Why model anything
+          <ArrowDown className="size-3.5" aria-hidden />
+        </Link>
       </section>
 
       {/* ---------------------------------------------------------------- */}

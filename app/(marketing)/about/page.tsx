@@ -11,12 +11,14 @@ import {
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { commitments, products6, hero, people } from "@/lib/platform";
 import { domainsWeAreHeadingFor } from "@/lib/solutions";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
     "Why Invana exists: nine years of graph tooling, restarted in the open — one governed ontology for the people and the AI agents that decide on it.",
-};
+  path: "/about",
+});
 
 /**
  * REBUILT 01-09-2026 on Band / SectionHead / FlushGrid.
