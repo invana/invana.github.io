@@ -155,7 +155,7 @@ export default function GetStartedPage() {
               </ul>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <Button asChild className="rounded-full">
+                <Button asChild>
                   <a
                     href="https://docs.invana.io"
                     target="_blank"
@@ -165,7 +165,7 @@ export default function GetStartedPage() {
                     Getting-started guide ↗
                   </a>
                 </Button>
-                <Button asChild variant="outline" className="rounded-full">
+                <Button asChild variant="outline">
                   <a
                     href="https://github.com/invana/invana"
                     target="_blank"
@@ -205,10 +205,10 @@ export default function GetStartedPage() {
               </ul>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <Button asChild className="rounded-full">
+                <Button asChild>
                   <Link href="/contact">Start a pilot with us</Link>
                 </Button>
-                <Button asChild variant="outline" className="rounded-full">
+                <Button asChild variant="outline">
                   <Link href="/pricing">See what it costs</Link>
                 </Button>
               </div>
@@ -232,7 +232,7 @@ export default function GetStartedPage() {
             claim on this site.
           </h2>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="rounded-full">
+            <Button asChild size="lg">
               <a
                 href="https://github.com/invana/invana"
                 target="_blank"
@@ -242,7 +242,7 @@ export default function GetStartedPage() {
                 Read the code ↗
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full">
+            <Button asChild size="lg" variant="outline">
               <Link href="/products">The full feature map</Link>
             </Button>
           </div>

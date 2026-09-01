@@ -62,13 +62,13 @@ export default function Home() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild size="lg" className="rounded-full">
+                <Button asChild size="lg">
                   {/* /get-started became a page on 31-08-2026 (founder
                       directive) — the hero CTA and the header CTA go to the
                       same place, not to a band further down this page. */}
                   <Link href="/get-started">Get started</Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="rounded-full">
+                <Button asChild size="lg" variant="outline">
                   <Link href="/products">Explore the products</Link>
                 </Button>
               </div>
@@ -318,10 +318,10 @@ export default function Home() {
             domain. In exchange we want honest feedback and a reference.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="rounded-full">
+            <Button asChild size="lg">
               <Link href="/contact">Start a pilot with us</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full">
+            <Button asChild size="lg" variant="outline">
               <Link href="/why-invana">Why Invana, honestly</Link>
             </Button>
           </div>

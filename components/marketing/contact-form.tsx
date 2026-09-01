@@ -69,7 +69,7 @@ const TIMELINES = ["Ready to pilot now", "This quarter", "Exploring for later"];
  * below draws one and reserves `pr-10` for it.
  */
 const fieldClass =
-  "w-full appearance-none border border-input bg-background px-4 py-2.5 outline-none placeholder:text-muted-foreground focus:border-primary";
+  "w-full appearance-none rounded-control border border-input bg-background px-4 py-2.5 outline-none placeholder:text-muted-foreground focus:border-primary";
 
 /** A native <select> that matches the text fields beside it. */
 function SelectField({

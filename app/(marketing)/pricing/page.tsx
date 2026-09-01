@@ -82,7 +82,7 @@ export default function PricingPage() {
               ))}
             </ul>
             <div className="mt-8">
-              <Button asChild size="lg" className="rounded-full">
+              <Button asChild size="lg">
                 <a href="https://github.com/invana" target="_blank" rel="noreferrer">
                   Get the code →
                 </a>
@@ -116,7 +116,7 @@ export default function PricingPage() {
               number of pilot partners first.
             </p>
             <div className="mt-4">
-              <Button asChild variant="outline" size="lg" className="rounded-full">
+              <Button asChild variant="outline" size="lg">
                 <Link href="/contact">Talk to us</Link>
               </Button>
             </div>

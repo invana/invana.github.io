@@ -54,6 +54,59 @@
   --color-primary-foreground: hsl(0 0% 100%);
   --color-ring: hsl(142 68% 27%);
   --color-secondary-foreground: hsl(142 30% 28%);
+
+  /* -------------------------------------------------------------------------
+   * CORNER RADIUS — the decided design language (01-09-2026).
+   *
+   *   STRUCTURE is cut.      0      anything that CONTAINS
+   *   CONTROLS are pressed.  2px    anything you PRESS or TYPE INTO
+   *   SHAPE is not radius.   999px  only where round IS the object
+   *
+   * This is a MIRROR, not the source. The decision lives in
+   * `@invana/styling` (design-kit repo, packages/styling/src/index.css) with
+   * the full rationale; it is repeated here only because this site is pinned
+   * to @invana/styling 0.0.14 against the kit's 0.0.19, so the change cannot
+   * reach us until the kit publishes and we upgrade.
+   *
+   * DELETE THIS BLOCK on that upgrade — along with the button bridge below.
+   * ---------------------------------------------------------------------- */
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-control: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Button bridge — TEMPORARY, same upgrade removes it.
+ *
+ * @invana/ui 0.0.14's `buttonVariants` hardcodes `rounded-md`, which the block
+ * above now resolves to 0 — so the kit's Button would come out fully cut
+ * rather than at the 2px controls get. The kit is fixed at source (it points
+ * at `rounded-control` now), but 0.0.14 is what npm gives us today.
+ *
+ * Rather than adding a class to seventeen call sites, this restores the
+ * control radius on the kit's own button and field classes.
+ *
+ * NOT scoped to `.marketing`: the navbar and the footer are siblings of
+ * <main class="marketing">, not children of it, so scoping there left the
+ * header's "Get started" and every mega-menu item cut at 0 while the page
+ * buttons underneath them sat at 2px — a worse inconsistency than the one
+ * being fixed. There is no docs chrome left on this site to leak into
+ * (documentation moved to docs.invana.io on 31-08-2026), so document-wide is
+ * both correct and safe.
+ *
+ * Element-scoped on purpose: `.rounded-md` on a <div> is structure and must
+ * stay at 0. Only things you press or type into are lifted.
+ * ------------------------------------------------------------------------- */
+:is(button, [role="button"], a, summary).rounded-md,
+:is(input, select, textarea).rounded-md,
+[role="menuitem"].rounded-md,
+[role="tab"].rounded-md {
+  border-radius: var(--radius-control);
 }
 
 /* Belt and braces. `@theme` is hoisted by Tailwind and @invana/styling's own

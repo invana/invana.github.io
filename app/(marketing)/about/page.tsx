@@ -179,10 +179,10 @@ export default function AboutPage() {
             {hero.tagline}
           </h2>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="rounded-full">
+            <Button asChild size="lg">
               <Link href="/contact">Start a pilot with us</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full">
+            <Button asChild size="lg" variant="outline">
               <a href="https://github.com/invana" target="_blank" rel="noreferrer">
                 <Github className="mr-2 size-4" />
                 Building in the open

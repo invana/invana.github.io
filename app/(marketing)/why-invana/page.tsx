@@ -244,10 +244,10 @@ export default function WhyInvanaPage() {
             your own graph, and check.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="rounded-full">
+            <Button asChild size="lg">
               <Link href="/contact">Start a pilot with us</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full">
+            <Button asChild size="lg" variant="outline">
               <Link href="/products">The full feature map</Link>
             </Button>
           </div>

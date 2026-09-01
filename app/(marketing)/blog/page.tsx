@@ -89,7 +89,7 @@ function TagChip({
     <Link
       href={href}
       className={
-        "rounded-full border px-3 py-1 text-sm transition-colors " +
+        "rounded-control border px-3 py-1 text-sm transition-colors " +
         (active
           ? "border-primary bg-primary text-primary-foreground"
           : "border-border text-muted-foreground hover:text-foreground")

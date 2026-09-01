@@ -140,7 +140,7 @@ export function IntegrationsDirectory({
               setDraft(e.target.value);
               search({ q: e.target.value });
             }}
-            className="h-11 w-full appearance-none border border-input bg-card pl-11 pr-4 outline-none focus:border-primary"
+            className="h-11 w-full appearance-none rounded-control border border-input bg-card pl-11 pr-4 outline-none focus:border-primary"
           />
         </div>
         <span className="text-sm text-muted-foreground">
@@ -385,7 +385,7 @@ function RailLink({
         onSelect();
       }}
       className={
-        "flex items-center gap-2.5 border px-2.5 py-1.5 text-left text-sm transition-colors lg:w-full lg:justify-between " +
+        "flex items-center gap-2.5 rounded-control border px-2.5 py-1.5 text-left text-sm transition-colors lg:w-full lg:justify-between " +
         (active
           ? "border-border bg-accent font-semibold text-foreground"
           : "border-transparent text-muted-foreground hover:bg-accent hover:text-foreground")
