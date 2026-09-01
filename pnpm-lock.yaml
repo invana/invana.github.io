@@ -8,12 +8,18 @@ importers:
 
   .:
     dependencies:
+      '@hookform/resolvers':
+        specifier: ^5.4.0
+        version: 5.4.0(react-hook-form@7.81.0(react@19.2.7))
+      '@invana/forms':
+        specifier: 0.0.19
+        version: 0.0.19(@invana/styling@0.0.19(tailwindcss@4.3.2))(@invana/ui@0.0.19(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.2))(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react-hook-form@7.81.0(react@19.2.7))(react@19.2.7)
       '@invana/styling':
-        specifier: 0.0.14
-        version: 0.0.14(tailwindcss@4.3.2)
+        specifier: 0.0.19
+        version: 0.0.19(tailwindcss@4.3.2)
       '@invana/ui':
-        specifier: 0.0.14
-        version: 0.0.14(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.2)
+        specifier: 0.0.19
+        version: 0.0.19(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.2)
       fumadocs-core:
         specifier: 16.11.4
         version: 16.11.4(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.2.17)(lucide-react@0.469.0(react@19.2.7))(next@16.2.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(zod@4.4.3)
@@ -38,6 +44,9 @@ importers:
       react-dom:
         specifier: ^19.2.0
         version: 19.2.7(react@19.2.7)
+      react-hook-form:
+        specifier: ^7.81.0
+        version: 7.81.0(react@19.2.7)
       simple-icons:
         specifier: ^16.26.0
         version: 16.26.0
@@ -426,13 +435,22 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@invana/styling@0.0.14':
-    resolution: {integrity: sha512-NjyxFB5tNembCE3uhVfHCjdTjfPkDtnkHUH1vkg3ciVvXmuQIL990ljnyhPQhOe1aYW48qKCWflwqyQAJkX6zg==}
+  '@invana/forms@0.0.19':
+    resolution: {integrity: sha512-+ufZBiQR1KbfBHAwO+VWJpfmIdAby624qrPpEi+Qm3gNfRV2BZERKTzgzeZKFPUStzdIGVZhlGyxBkFn2bqZsg==}
+    peerDependencies:
+      '@invana/styling': 0.0.19
+      '@invana/ui': 0.0.19
+      react: ^18 || ^19
+      react-dom: ^18 || ^19
+      react-hook-form: ^7
+
+  '@invana/styling@0.0.19':
+    resolution: {integrity: sha512-CRGxvtGQEYQKJv6VPpbIiTJ9s4mOey2CyQQdOJ6uIfdmYlX2Iqc4t9E0HxkdYKxly23uC7hB+ABwXSYOqWFRTg==}
     peerDependencies:
       tailwindcss: ^4.1.18
 
-  '@invana/ui@0.0.14':
-    resolution: {integrity: sha512-gqoCeEOdwUTZ68vDZAulFmdwfPs6/5ZGiW8f26HD8LXuX0XwVP/+veP55eZ+BtadEZeqyD5r1AwUnqyIy3cPVQ==}
+  '@invana/ui@0.0.19':
+    resolution: {integrity: sha512-6CJRDCH/husWFBT3hytdKfKgg5gbHzR6ce5SPleFW/MPe6uC/XYDoDQzIfnIAbsMvLe9cT4/QDYrSJPy6juvsg==}
     peerDependencies:
       react: ^18 || ^19
       react-dom: ^18 || ^19
@@ -2459,11 +2477,31 @@ snapshots:
   '@img/sharp-win32-x64@0.34.5':
     optional: true
 
-  '@invana/styling@0.0.14(tailwindcss@4.3.2)':
+  '@invana/forms@0.0.19(@invana/styling@0.0.19(tailwindcss@4.3.2))(@invana/ui@0.0.19(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.2))(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react-hook-form@7.81.0(react@19.2.7))(react@19.2.7)':
+    dependencies:
+      '@invana/styling': 0.0.19(tailwindcss@4.3.2)
+      '@invana/ui': 0.0.19(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.2)
+      '@radix-ui/react-checkbox': 1.3.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@radix-ui/react-label': 2.1.11(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@radix-ui/react-radio-group': 1.4.3(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@radix-ui/react-select': 2.3.3(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@radix-ui/react-slider': 1.4.3(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@radix-ui/react-slot': 1.3.0(@types/react@19.2.17)(react@19.2.7)
+      '@radix-ui/react-switch': 1.3.3(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      class-variance-authority: 0.7.1
+      lucide-react: 1.24.0(react@19.2.7)
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
+      react-hook-form: 7.81.0(react@19.2.7)
+    transitivePeerDependencies:
+      - '@types/react'
+      - '@types/react-dom'
+
+  '@invana/styling@0.0.19(tailwindcss@4.3.2)':
     dependencies:
       tailwindcss: 4.3.2
 
-  '@invana/ui@0.0.14(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.2)':
+  '@invana/ui@0.0.19(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(tailwindcss@4.3.2)':
     dependencies:
       '@hookform/resolvers': 5.4.0(react-hook-form@7.81.0(react@19.2.7))
       '@radix-ui/react-accordion': 1.2.16(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)

@@ -11,6 +11,7 @@
 
 /* Prebuilt component classes are tree-shaken unless we scan their dist. */
 @source "../node_modules/@invana/ui/dist";
+@source "../node_modules/@invana/forms/dist";
 @source "../node_modules/fumadocs-ui/dist";
 
 @custom-variant dark (&:is(.dark *));

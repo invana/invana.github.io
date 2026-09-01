@@ -212,20 +212,38 @@ editing source; `system-design.md` referenced by them lives there too.)
 - `@invana/ui` has **no form fields at all** — no Input, Textarea, Checkbox
   **or Select**. (`RichSelect` is a Popover-based control for app chrome and
   `SearchInput` is a composed widget; neither is a native form field.) They live
-  in **`@invana/forms`**, which *is* published (0.0.19) and *does* ship
-  Radix-based Select/Input/Textarea/Checkbox/RadioGroup/Switch/Slider — it is
-  simply **not installed here**. Adopting it is a deliberate change, not a
-  drop-in: it peers on `react-hook-form@^7` (unused here), depends on
-  `lucide-react@^1` against this site's `^0.469`, and peers on
-  `@invana/ui`/`@invana/styling`, pinned here at 0.0.14 against the kit's 0.0.19
-  — so it likely drags a design-system bump across every page. **Open decision.**
-- Until then: native fields styled with tokens, and **always `appearance-none`**.
-  A native `<select>` keeps the OS's own rounding, fill and chevron and ignores
+  in **`@invana/forms`**, which **is installed here as of 01-09-2026** (0.0.19,
+  with `react-hook-form` and `@hookform/resolvers` alongside it; `@invana/ui`
+  and `@invana/styling` were bumped 0.0.14 → 0.0.19 in the same change).
+  **Forms are built with it, not by hand** — declare the fields as a
+  `FieldConfig[]` and let `ObjectField` render them.
+  `components/marketing/contact-form.tsx` is the reference implementation. The
+  old hand-styled-native-field rule is **retired**; if a form needs a field the
+  kit lacks, add it to the kit rather than reintroducing native inputs here.
+  - Its dist must be scanned for classes in `globals.css`
+    (`@source "../node_modules/@invana/forms/dist"`) — without that a new form
+    renders unstyled.
+  - It ships **no `"use client"` banners**, exactly like `@invana/ui`, so it can
+    only be imported from a client component (or through a `@/components/dk`
+    style shim).
+  - Validation goes through a **zod schema + `zodResolver`**, because
+    `FieldConfig` carries no per-field rules. `FormMessage` then renders the
+    error under the field it belongs to — better than the browser tooltip the
+    native `required` attribute gave us.
+  - **Five known upstream gaps, all worked around and written up at the bottom
+    of `contact-form.tsx`** — read that note before fighting one again:
+    `FieldConfig.placeholder` is silently dropped for every non-text field type;
+    `ObjectFieldProps.control` is typed such that a typed RHF `Control` needs a
+    cast; `SelectTrigger` is `h-9 shadow-sm` against `Input`'s shadowless `h-10`
+    at `size="md"`; `CheckboxGroupField`'s horizontal orientation does not wrap;
+    and the missing `"use client"` banner above.
+- The **`appearance-none` rule still binds any native form control that
+  survives** — the kit's own components already handle it. A native `<select>`
+  keeps the OS's rounding, fill and chevron and ignores
   `background`/`border-radius`/most of `border` until `appearance: none` is set;
   Safari does the same to `type="search"`. This bit us on 01-09-2026 — squaring
   the form fields left the three contact-form selects wearing macOS's rounded
-  button next to square inputs. `SelectField` in `components/marketing/contact-form.tsx`
-  is the pattern: `appearance-none`, `pr-10`, and a `ChevronDown` drawn in.
+  button beside square inputs. Moving to `@invana/forms` is what removed it.
 - Marketing type scale is centralized in `app/globals.css` under `.marketing`
   (redefines `--text-*`). Don't sprinkle `text-lg`/`leading-*` per element.
 
