@@ -9,6 +9,21 @@ import type { ReactNode } from "react";
  * of them land on a single port on each side of the chip — the M1-die reading
  * the founder asked for: one integrated thing, not a suite of tools.
  *
+ * **The models leg** (founder, 02-09-2026: *"in this diagram invana talking to
+ * Models/LLMs is missing"*). A model is neither a source nor a consumer — it is
+ * the one thing Invana *calls out to*, and the only place data leaves. So it
+ * gets a third face of the die rather than a row in either column: a port on
+ * the bottom edge, one edge down to the models rail. Three deliberate choices:
+ * - **A different axis means a different relation.** Left↔right is flow of
+ *   data; down is a call. No legend needed.
+ * - **The only two-headed edge on the page**, and the only *static* one — the
+ *   marching `dgm-wire` dash says "stream"; a call is a question and an answer,
+ *   so it stays a solid hairline with an arrowhead at each end.
+ * - **Labelled by where the model runs**, not by trust tier. `products.md`
+ *   §2 has Provider registry ✅ and Local models ✅, but Provider trust levels
+ *   and "data that can't leave" are 🔨 — the ladder belongs on the Governance
+ *   page, not in a picture that carries no build state.
+ *
  * Honesty rules this component holds (website CLAUDE.md):
  * - **Simulate is not drawn.** Scenario simulation was removed from the plan
  *   outright (founder directive, 31-08-2026) — not deferred, absent.
@@ -43,6 +58,27 @@ const CONSUMERS: { label: string }[] = [
   { label: "Your own apps" },
 ];
 
+/* The models Invana calls. Named providers only where `lib/integration-status.ts`
+   says `supported` — Anthropic, OpenAI and Ollama are the three we have run
+   against a live instance. Text, never logos: a logo in this rail would read as
+   a partnership we don't have. */
+const MODELS: { label: string; sub: string }[] = [
+  { label: "On your machine", sub: "Ollama · your own hardware" },
+  { label: "Your provider account", sub: "Anthropic · OpenAI" },
+];
+
+/* The one line the leg exists to make. Kept inside the drawing rather than in a
+   <figcaption>: the caption under this figure was removed on 02-09-2026 because
+   it re-narrated the picture and carried build state. This is neither.
+
+   NOT "the model gets the ontology, not your database" — that was the first
+   draft and it is false. `nl.explain` (results → prose) sends rows to the
+   provider, which is the entire reason provider trust levels and classification
+   exist. Claiming the data never arrives would contradict our own governance
+   story. What is true today, and shipping: you pick the provider, and one of
+   the choices runs on your own hardware. */
+const MODELS_LINE = "You choose which model sees your data.";
+
 /* Geometry — one place, so nothing drifts. */
 const SRC_TOP = 74;
 const SRC_STEP = 62;
@@ -52,8 +88,10 @@ const CON_STEP = 94;
 const CON_H = 80;
 const PORT_L = { x: 368, y: 261 };
 const PORT_R = { x: 752, y: 261 };
+const PORT_B = { x: 560, y: 464 }; // the models port, on the board's bottom edge
 const TAP_L = 262; // where an edge leaves a source chip
 const TAP_R = 858; // where an edge meets a consumer chip
+const RAIL_TOP = 524; // top of the models rail, directly under the board
 
 const srcY = (i: number) => SRC_TOP + i * SRC_STEP + SRC_H / 2;
 const conY = (i: number) => CON_TOP + i * CON_STEP + CON_H / 2;
@@ -107,6 +145,7 @@ const BOARD: { label: string; sub?: string; kind: "bus" | "part" | "core" }[] = 
   { label: "Agents", kind: "part" },
   { label: "Governance", kind: "part" },
   { label: "Domains", kind: "part" },
+  { label: "Providers", kind: "part" },
   { label: "Ingestion", kind: "part" },
   { label: "Graph engine", sub: "Cypher + Gremlin, one client", kind: "bus" },
 ];
@@ -174,6 +213,21 @@ function StackedBoard() {
           </div>
         ))}
       </Column>
+
+      {/* The models leg reads as the third thing after the board on a phone —
+          the drawing hangs it off the bottom edge, which a single column can't
+          express. The two-headed arrow is what carries "a call, not a feed". */}
+      <Arrow dual />
+
+      <Column label="Models you choose">
+        {MODELS.map((m) => (
+          <div key={m.label} className="border border-border bg-card px-3 py-2.5">
+            <p className="text-sm font-semibold">{m.label}</p>
+            <p className="text-xs text-muted-foreground">{m.sub}</p>
+          </div>
+        ))}
+        <p className="pt-1 text-sm font-medium">{MODELS_LINE}</p>
+      </Column>
     </div>
   );
 }
@@ -189,10 +243,10 @@ function Column({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function Arrow() {
+function Arrow({ dual }: { dual?: boolean }) {
   return (
     <p aria-hidden className="text-center text-sm leading-none text-primary">
-      ▼
+      {dual ? "▼ ▲" : "▼"}
     </p>
   );
 }
@@ -208,9 +262,9 @@ export function ConnectServe() {
 
       <div className="hidden overflow-x-auto md:block">
         <svg
-          viewBox="0 0 1120 480"
+          viewBox="0 0 1120 650"
           role="img"
-          aria-label="Six kinds of source on the left — databases, warehouses and lakes, files and documents, business apps, datasets and standards, and anything with an API — each sending one curved edge into a single port on the left of Invana. Invana is drawn as one board: an access bus of Studio, REST, MCP and CLI along the top; Modeller and Explorer; a large central Ontology block holding types, relationships, rules and policies; Agents, Governance and Domains; Ingestion; and a graph engine speaking Cypher and Gremlin along the bottom. From a single port on its right, one curved edge runs to each consumer: humans, AI agents, MCP clients and your own apps."
+          aria-label="Six kinds of source on the left — databases, warehouses and lakes, files and documents, business apps, datasets and standards, and anything with an API — each sending one curved edge into a single port on the left of Invana. Invana is drawn as one board: an access bus of Studio, REST, MCP and CLI along the top; Modeller and Explorer; a large central Ontology block holding types, relationships, rules and policies; Agents, Governance, Domains and Providers; Ingestion; and a graph engine speaking Cypher and Gremlin along the bottom. From a single port on its right, one curved edge runs to each consumer: humans, AI agents, MCP clients and your own apps. From a third port on its bottom edge, a single two-headed arrow runs down to the models you choose — running on your own machine with Ollama, or on your own provider account with Anthropic or OpenAI. You choose which model sees your data."
           className="block h-auto w-full min-w-200 text-foreground"
         >
           {/* ---------------- left: what you connect ---------------- */}
@@ -301,11 +355,16 @@ export function ConnectServe() {
             types · relationships · rules · policies
           </text>
 
-          {/* what builds on it — scenario simulation is out of the plan entirely */}
-          {["Agents", "Governance", "Domains"].map((label, i) => (
+          {/* What builds on it — scenario simulation is out of the plan entirely.
+              Four blocks since 02-09-2026, not three: Providers is where the
+              models leg below originates, so it has to be a block on the board
+              rather than an edge off blank chassis. 4 × 82 with 8px gutters
+              fills the same 352 the three did; the label drops to 10.5 so
+              "Governance" keeps its padding. */}
+          {["Agents", "Governance", "Domains", "Providers"].map((label, i) => (
             <g key={label}>
-              <rect x={384 + i * 120} y={290} width={112} height={50} fill={CARD} stroke={BORDER} strokeWidth={1.2} />
-              <text x={440 + i * 120} y={320} textAnchor="middle" fontSize={11} fontWeight={500} fill="currentColor">
+              <rect x={384 + i * 90} y={290} width={82} height={50} fill={CARD} stroke={BORDER} strokeWidth={1.2} />
+              <text x={425 + i * 90} y={320} textAnchor="middle" fontSize={10.5} fontWeight={500} fill="currentColor">
                 {label}
               </text>
             </g>
@@ -326,9 +385,10 @@ export function ConnectServe() {
             Cypher + Gremlin, one client
           </text>
 
-          {/* the two ports */}
+          {/* the three ports */}
           <circle cx={PORT_L.x} cy={PORT_L.y} r={5} fill={PRIMARY} />
           <circle cx={PORT_R.x} cy={PORT_R.y} r={5} fill={PRIMARY} />
+          <circle cx={PORT_B.x} cy={PORT_B.y} r={5} fill={PRIMARY} />
 
           {/* ---------------- edges out: one per consumer ---------------- */}
           {CONSUMERS.map((c, i) => {
@@ -367,6 +427,53 @@ export function ConnectServe() {
               </g>
             );
           })}
+
+          {/* ---------------- down: the models Invana calls ---------------- */}
+          {/* One edge, two arrowheads, no march. Every other edge on this page
+              streams in one direction; this one asks and is answered. */}
+          <path
+            d={`M${PORT_B.x},474 V${RAIL_TOP - 2}`}
+            fill="none"
+            stroke={PRIMARY}
+            strokeWidth={1.5}
+          />
+          <path
+            d={`M${PORT_B.x - 7},482 L${PORT_B.x},474 L${PORT_B.x + 7},482`}
+            fill="none"
+            stroke={PRIMARY}
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d={`M${PORT_B.x - 7},${RAIL_TOP - 10} L${PORT_B.x},${RAIL_TOP - 2} L${PORT_B.x + 7},${RAIL_TOP - 10}`}
+            fill="none"
+            stroke={PRIMARY}
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          <text x={368} y={508} fontSize={10.5} letterSpacing="0.16em" fontWeight={500} fill={SOFT}>
+            MODELS YOU CHOOSE
+          </text>
+          <rect x={368} y={RAIL_TOP} width={384} height={88} fill="none" stroke={BORDER} strokeWidth={1.4} />
+
+          {MODELS.map((m, i) => (
+            <g key={m.label}>
+              <rect x={384 + i * 180} y={540} width={172} height={56} fill={CARD} stroke={BORDER} strokeWidth={1.2} />
+              <text x={470 + i * 180} y={565} textAnchor="middle" fontSize={12.5} fontWeight={600} fill="currentColor">
+                {m.label}
+              </text>
+              <text x={470 + i * 180} y={583} textAnchor="middle" fontSize={11} fill={SOFT}>
+                {m.sub}
+              </text>
+            </g>
+          ))}
+
+          <text x={560} y={636} textAnchor="middle" fontSize={12} fontWeight={500} fill="currentColor">
+            {MODELS_LINE}
+          </text>
         </svg>
       </div>
     </figure>

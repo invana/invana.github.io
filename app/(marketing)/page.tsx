@@ -14,11 +14,15 @@ import {
   whyModel,
   whyModelQuestions,
 } from "@/lib/platform";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  // `metaDescription` is SEO/meta only — never the visible lead.
+export const metadata: Metadata = pageMetadata({
+  // `metaDescription` is SEO/meta only — never the visible lead. No `title`:
+  // the root default (`hero.titleTag`) is this page's title, and passing it
+  // again would render "Invana — … — Invana" through the template.
   description: hero.metaDescription,
-};
+  path: "/",
+});
 
 export default function Home() {
   return (
