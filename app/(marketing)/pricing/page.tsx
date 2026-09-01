@@ -40,9 +40,9 @@ const enterpriseIncludes = [
 /**
  * REBUILT 01-09-2026 on the shared page system, and de-duplicated.
  *
- * REVISED the same day (D27/D28): "Free forever" left the h1 — a promise about
- * the company's future, not the product's behaviour — and the page now leads on
- * the two editions instead.
+ * REVISED the same day (D28): the page leads on the two editions. The h1 says
+ * "free forever" by founder direction (01-09-2026), overriding the D27 phrase
+ * ban for this line — see decisions/ before changing it back.
  *
  * The h1 was the single word "Pricing" — a nav label where every other page
  * leads with a sentence, while the actual news (the free self-hosted edition)
@@ -58,7 +58,7 @@ export default function PricingPage() {
 
       <PageHead
         eyebrow="Pricing"
-        title="Two editions. The open-source one is free."
+        title="Two editions. The open-source one is free forever."
         lead={
           <>
             Invana is Apache 2.0 and free to run on your own infrastructure.
@@ -77,7 +77,7 @@ export default function PricingPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
               Invana · Open source · Apache 2.0
             </p>
-            {/* Not "Free forever" — that is the h1, and the two cards read as
+            {/* The h1 carries the "free forever" line; the two cards read as
                 a pair: what you get free / what an organisation pays for. */}
             <h2 className="mt-3 text-2xl font-bold">What you get free</h2>
             <p className="mt-2 max-w-2xl text-foreground">
