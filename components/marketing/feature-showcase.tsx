@@ -1,20 +1,21 @@
 import type { ReactNode } from "react";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { Ont } from "@/components/marketing/grounded-ask";
-import { featureGroups } from "@/lib/platform";
+import { capabilityGroups } from "@/lib/platform";
 
 /**
- * The feature surface on /products: one row per group, alternating two-column
- * layout — the owning product, the group's pointer and its features on one
- * side, an explainer visual on the other. Visuals reuse the ontology-colour
- * device (--ont-* tokens) and the storyboard's artifact-card language.
+ * The capability surface on /platform: one row per group, alternating
+ * two-column layout — the owning feature, the group's pointer and its
+ * capabilities on one side, an explainer visual on the other. Visuals reuse the
+ * ontology-colour device (--ont-* tokens) and the storyboard's artifact-card
+ * language.
  *
- * This is now the ONLY place the feature list is rendered. /products used to
- * print every feature here and then print all 22 again, verbatim, in a flat
+ * This is now the ONLY place the capability list is rendered. The page used to
+ * print every one here and then print all 22 again, verbatim, in a flat
  * "feature map" table three thousand pixels lower — the same names and the same
  * sentences from the same array, roughly 700 of the page's 2,171 words. Every
- * feature therefore carries its status chip here, including the shipping ones
- * that used to be left unmarked because the table below was doing that job.
+ * capability therefore carries its status chip here, including the shipping
+ * ones that used to be left unmarked because the table below did that job.
  */
 
 /* ------------------------------- visuals -------------------------------- */
@@ -213,30 +214,31 @@ const visuals: Record<string, () => ReactNode> = {
 export function FeatureShowcase() {
   return (
     <div className="space-y-14 lg:space-y-16">
-      {featureGroups.map((g, i) => {
+      {capabilityGroups.map((g, i) => {
         const Visual = visuals[g.id];
         const flip = i % 2 === 1;
         return (
           <div key={g.id} id={g.id} className="grid scroll-mt-20 items-center gap-8 lg:grid-cols-2 lg:gap-14">
             <div className={flip ? "lg:order-2" : ""}>
-              {/* The owning product, named. Six of these seven groups are one
-                  product's feature set; the seventh (self-hosting) is how all
-                  of them run, and says so rather than inventing a product. */}
+              {/* The owning feature, named. Six of these seven groups are one
+                  feature's capability set; the seventh (self-hosting) is how
+                  all of them run, and says so rather than inventing a seventh
+                  feature. */}
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                {g.product ?? "Every product"}
+                {g.feature ?? "Every feature"}
               </p>
               <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{g.name}</h3>
               <p className="mt-2 text-foreground">{g.pointer}</p>
               <ul className="mt-5 space-y-3.5">
-                {g.features.map((f) => (
-                  <li key={f.name} className="grid grid-cols-[auto_1fr] items-baseline gap-x-3">
+                {g.capabilities.map((c) => (
+                  <li key={c.name} className="grid grid-cols-[auto_1fr] items-baseline gap-x-3">
                     <span className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-primary" />
                     <span className="min-w-0 text-sm">
-                      <span className="font-medium">{f.name}</span>
+                      <span className="font-medium">{c.name}</span>
                       <span className="ml-2 inline-block align-middle">
-                        <StatusChip status={f.status} />
+                        <StatusChip status={c.status} />
                       </span>
-                      <span className="text-foreground"> — {f.line}</span>
+                      <span className="text-foreground"> — {c.line}</span>
                     </span>
                   </li>
                 ))}

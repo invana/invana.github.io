@@ -9,7 +9,7 @@ import {
  * feature exist?" This one answers "have we run this against a live instance?"
  *
  * The two used to be pixel-identical: same mono uppercase, same tinted fill,
- * same dot, same four tones. A reader who had learned on /products that a grey
+ * same dot, same four tones. A reader who had learned on /platform that a grey
  * chip means "sequenced, not cut" met a grey chip on /integrations meaning
  * "nobody has asked for this". So the forms are now deliberately different:
  *

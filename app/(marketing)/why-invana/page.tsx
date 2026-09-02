@@ -232,7 +232,7 @@ export default function WhyInvanaPage() {
               on 01-09-2026 (D27) — an over-promise. The keepable version of the
               same assurance is that self-host is complete and Apache 2.0. */}
           Self-hosting is not a deployment option here — it is the product
-          decision everything else follows from. You run all six products, in
+          decision everything else follows from. You run all six features, in
           full, under Apache 2.0, on your own infrastructure.
         </SectionHead>
         <div className="mt-10">
@@ -265,7 +265,7 @@ export default function WhyInvanaPage() {
               <Link href="/contact">Start a pilot with us</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/products">The full feature map</Link>
+              <Link href="/platform">The full capability map</Link>
             </Button>
           </div>
           <a

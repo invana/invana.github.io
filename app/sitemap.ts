@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = (
     [
       ["/", 1.0],
-      ["/products", 0.9],
+      ["/platform", 0.9],
       ["/solutions", 0.9],
       ["/pricing", 0.8],
       ["/get-started", 0.8],

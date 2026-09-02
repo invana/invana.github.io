@@ -22,8 +22,8 @@ export function SiteFooter() {
             {hero.description}
           </p>
         </div>
-        <FooterCol title="Product">
-          <FooterLink href="/products">Products</FooterLink>
+        <FooterCol title="Platform">
+          <FooterLink href="/platform">Platform</FooterLink>
           <FooterLink href="/solutions">Solutions</FooterLink>
           <FooterLink href="/why-invana">How we compare</FooterLink>
           <FooterLink href="/integrations">Integrations</FooterLink>

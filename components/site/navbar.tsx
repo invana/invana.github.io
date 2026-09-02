@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 import { SiteSearch } from "@/components/site/site-search";
 import type { SearchEntry } from "@/lib/search";
-import { products6 } from "@/lib/platform";
+import { features6 } from "@/lib/platform";
 import { solutions } from "@/lib/solutions";
 
 export interface NavEntry {
@@ -67,7 +67,7 @@ const CHANGELOG_URL = "https://github.com/invana/invana/blob/main/CHANGELOG.md";
 
 /* The "Resources" menu was removed on 31-08-2026 (founder directive). Its three
    entries did not need a menu of their own: Integrations belongs with the
-   Products and Developers menus, and Blog + Changelog are already top-level. */
+   Platform and Developers menus, and Blog + Changelog are already top-level. */
 
 const developerGroups: NavGroup[] = [
   {
@@ -113,12 +113,12 @@ const companyGroups: NavGroup[] = [
  *
  * TRIMMED 01-09-2026. The two rails carried eleven links between them, three
  * destinations twice, and entries duplicating something already visible in the
- * same panel: "Solutions" sat in the Products rail beside the Solutions menu
+ * same panel: "Solutions" sat in the Platform rail beside the Solutions menu
  * itself, and "Integrations" sat directly under the integration logo strip.
  * Each rail now carries only what its own menu does not already show. */
-const productsExplore: NavEntry[] = [
+const platformExplore: NavEntry[] = [
   { href: "/why-invana", title: "Why Invana — how we compare" },
-  { href: "/products", title: "The full feature map" },
+  { href: "/platform", title: "The full capability map" },
   { href: DOCS_URL, title: "Docs ↗" },
   { href: GITHUB_URL, title: "Open source projects ↗" },
   { href: CHANGELOG_URL, title: "Changelog ↗" },
@@ -126,7 +126,7 @@ const productsExplore: NavEntry[] = [
 
 const solutionsExplore: NavEntry[] = [
   { href: "/solutions", title: "All eight solutions" },
-  { href: "/products", title: "The products behind them" },
+  { href: "/platform", title: "The platform behind them" },
   { href: "/pricing", title: "Pricing" },
 ];
 
@@ -200,38 +200,42 @@ function NavDropdown({
   );
 }
 
-/** Products mega menu — the six products (08-2026.2), integration logos, and
- * quick links. Products are what someone opens, so each card carries the name
+/** Platform mega menu — the six features (08-2026.2), integration logos, and
+ * quick links. A feature is what someone opens, so each card carries the name
  * and the job — no build-order code (the T1–T5 tiers are internal and were
- * pulled from every surface on 31-08-2026). "Platform" is retired as a
- * navigation label (31-08-2026) — the two menus are Products and Solutions. */
-function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
+ * pulled from every surface on 31-08-2026).
+ *
+ * The label was "Products" from 31-08-2026 to 02-09-2026, when D31 reversed it:
+ * the hero calls Invana an "Open-source platform", so the menu it points at is
+ * the Platform and the six inside it are its features. The two menus are
+ * Platform and Solutions. */
+function PlatformDropdown({ brands }: { brands: NavBrand[] }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="sm" className="gap-1">
-          Products <ChevronDown className="size-3.5 opacity-60" />
+          Platform <ChevronDown className="size-3.5 opacity-60" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className={MENU_PANEL}>
         <div className="flex divide-x divide-border">
-          {/* Products + integrations */}
+          {/* Features + integrations */}
           <div className="w-lg p-4">
-            <p className="mb-3 text-sm font-semibold">The six products</p>
+            <p className="mb-3 text-sm font-semibold">The six features</p>
             <div className="grid grid-cols-2 gap-2">
-              {products6.map((pr) => (
+              {features6.map((ft) => (
                 <DropdownMenuItem
-                  key={pr.id}
+                  key={ft.id}
                   asChild
                   className="border border-border p-3"
                 >
-                  <Link href="/products#products" className="flex items-start gap-3">
+                  <Link href="/platform#features" className="flex items-start gap-3">
                     <span className="min-w-0">
                       <span className="block truncate font-medium">
-                        {pr.name}
+                        {ft.name}
                       </span>
                       <span className="block truncate text-xs text-muted-foreground">
-                        {pr.job}
+                        {ft.job}
                       </span>
                     </span>
                   </Link>
@@ -266,7 +270,7 @@ function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
           {/* Why Invana? sidebar */}
           <div className="flex w-64 flex-col p-4">
             <p className="mb-3 text-sm font-semibold">Explore</p>
-            {productsExplore.map((e) => (
+            {platformExplore.map((e) => (
               <DropdownMenuItem key={e.href} asChild>
                 <Link href={e.href}>{e.title}</Link>
               </DropdownMenuItem>
@@ -291,7 +295,7 @@ function ProductsDropdown({ brands }: { brands: NavBrand[] }) {
 }
 
 /** Solutions mega menu — the eight outcomes (solutions.md §2), in the same card
- * grid as the products menu. Outcome name leads; the technical role sits
+ * grid as the platform menu. Outcome name leads; the technical role sits
  * underneath, because that is what an engineer searches for.
  *
  * NOTE: the plan's universal / needs-a-domain split is internal go-to-market
@@ -379,7 +383,7 @@ function ThemeToggle() {
 }
 
 /** One row in the mobile sheet — title and optional description, matching the
- * desktop product cards. */
+ * desktop feature cards. */
 function MobileLink({
   href,
   title,
@@ -495,20 +499,20 @@ function MobileNav() {
 
         <div className="min-h-0 flex-1 overflow-y-auto p-2">
           <Accordion type="single" collapsible className="w-full">
-            <MobileSection value="products" label="Products">
-              {products6.map((pr) => (
+            <MobileSection value="platform" label="Platform">
+              {features6.map((ft) => (
                 <MobileLink
-                  key={pr.id}
-                  href="/products#products"
-                  title={pr.name}
-                  desc={pr.job}
+                  key={ft.id}
+                  href="/platform#features"
+                  title={ft.name}
+                  desc={ft.job}
                   onNavigate={close}
                 />
               ))}
               <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Explore
               </p>
-              {productsExplore.map((e) => (
+              {platformExplore.map((e) => (
                 <MobileLink
                   key={e.href}
                   href={e.href}
@@ -552,7 +556,7 @@ function MobileNav() {
 
           {/* Mirrors the desktop top-level links. Changelog and Docs left this
               list with their desktop buttons (31-08-2026) — both still sit in
-              the Products and Developers sections above. */}
+              the Platform and Developers sections above. */}
           <div className="mt-2 flex flex-col border-t border-border pt-2">
             {[
               { href: "/pricing", title: "Pricing" },
@@ -609,7 +613,7 @@ export function SiteNavbar({
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">
-            <ProductsDropdown brands={integrationBrands} />
+            <PlatformDropdown brands={integrationBrands} />
             <SolutionsDropdown />
             <NavDropdown label="Developers" groups={developerGroups} />
             <NavDropdown label="Company" groups={companyGroups} />
@@ -625,7 +629,7 @@ export function SiteNavbar({
         {/* Right cluster — one CTA, then the two utilities. The Changelog and
             Docs buttons were removed from here on 31-08-2026 (founder
             directive): both are off-site links and both are still reachable —
-            Docs in the Developers menu and the Products Explore rail,
+            Docs in the Developers menu and the Platform Explore rail,
             Changelog in that same rail and the footer. The header's right edge
             is for the action, not for outbound reading. */}
         {/* gap-4, not the left rail's gap-1: the left items are ghost buttons

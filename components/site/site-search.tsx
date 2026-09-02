@@ -49,7 +49,7 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
     const order = [
       "Pages",
       "Solutions",
-      "Products",
+      "Platform",
       "Integrations",
       "Blog",
       "Elsewhere",
@@ -87,7 +87,7 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
         {/* CommandDialog renders a DialogContent with no title of its own;
             without this Radix warns and screen readers announce nothing. */}
         <DialogTitle className="sr-only">Search Invana</DialogTitle>
-        <CommandInput placeholder="Search pages, solutions, products, posts…" />
+        <CommandInput placeholder="Search pages, solutions, features, posts…" />
         <CommandList>
           <CommandEmpty>Nothing here matches that.</CommandEmpty>
           {groups.map(({ group, items }) => (

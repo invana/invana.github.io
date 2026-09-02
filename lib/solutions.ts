@@ -6,10 +6,10 @@ import type { Status } from "./platform";
 /* (§4). Add to the plan first, then mirror here — never invent entries.      */
 /*                                                                            */
 /* The naming rule (solutions.md §1): if the name is a thing we built it is a */
-/* product or a feature; if it is something the customer can now do it is a   */
-/* solution. Solutions are verb-first, in the customer's voice. `role` is the */
-/* technical name — it sells worse and it gets found better, so it renders as */
-/* the subhead and the SEO title, never as the heading.                       */
+/* platform feature or a capability; if it is something the customer can now  */
+/* do, it is a solution. Solutions are verb-first, in the customer's voice.   */
+/* `role` is the technical name — it sells worse and it gets found better, so */
+/* it renders as the subhead and the SEO title, never as the heading.         */
 /* ========================================================================== */
 
 /** INTERNAL ONLY — never rendered on a public surface.
@@ -33,7 +33,7 @@ export interface Solution {
    * were the wall of text the founder cut on 02-09-2026. Still shipped text —
    * a closed <details> is in the DOM and is indexed. */
   body: string;
-  /** Products and features it is delivered with (products.md §2). */
+  /** Platform features and capabilities it is delivered with (products.md §2). */
   deliveredWith: string[];
   /** Capabilities products.md §2 does not yet list — shown as an honest gap. */
   gaps?: string[];

@@ -245,7 +245,7 @@ export default function GetStartedPage() {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/products">The full feature map</Link>
+              <Link href="/platform">The full capability map</Link>
             </Button>
           </div>
         </div>

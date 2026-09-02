@@ -9,28 +9,28 @@ import {
 } from "@/components/marketing/section";
 import { StatusLegend } from "@/components/marketing/status-legend";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
-import { products6, featureGroups, openPaid, notOurs } from "@/lib/platform";
+import { features6, capabilityGroups, openPaid, notOurs } from "@/lib/platform";
 import { FeatureShowcase } from "@/components/marketing/feature-showcase";
 import { JsonLd } from "@/components/site/json-ld";
 import { pageMetadata, softwareApplicationSchema } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Products",
+  title: "Platform",
   description:
-    "The six Invana products, honestly marked — every feature marked shipping, in build or planned, and exactly what is open source versus paid.",
-  path: "/products",
+    "The six features of the Invana platform, honestly marked — every capability marked shipping, in build or planned, and exactly what is open source versus paid.",
+  path: "/platform",
 });
 
-const allFeatures = featureGroups.flatMap((g) => g.features);
-const shipping = allFeatures.filter((f) => f.status === "shipping").length;
+const allCapabilities = capabilityGroups.flatMap((g) => g.capabilities);
+const shipping = allCapabilities.filter((c) => c.status === "shipping").length;
 
 /** Statuses actually present in the listing — the legend shows only these. */
-const statusesInUse = [...new Set(allFeatures.map((f) => f.status))];
+const statusesInUse = [...new Set(allCapabilities.map((c) => c.status))];
 
-export default function ProductsPage() {
+export default function PlatformPage() {
   return (
     <div className="relative">
-      {/* The product itself, as an entity. Only these two pages declare it —
+      {/* The platform itself, as an entity. Only these two pages declare it —
           it is one thing, and repeating the node on every page would split it.
           The offer is the free edition, which genuinely is $0; Enterprise has no
           public price and is deliberately not modelled as a second offer. */}
@@ -38,12 +38,12 @@ export default function ProductsPage() {
       <PageRails />
 
       <PageHead
-        eyebrow="Products"
-        title="The whole surface, honestly marked."
+        eyebrow="Platform"
+        title="One platform, six features, honestly marked."
         lead={
           <>
             Everything Invana has or intends to have, with an honest marker on
-            each feature.{" "}
+            each capability.{" "}
             <span className="text-foreground">
               Nothing here is cut, only sequenced
             </span>{" "}
@@ -53,7 +53,7 @@ export default function ProductsPage() {
       >
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <span className="border border-primary/40 bg-primary/10 px-3 py-1.5 font-mono text-sm text-primary">
-            {shipping} features work today
+            {shipping} capabilities work today
           </span>
           <Link
             href="/why-invana"
@@ -65,29 +65,29 @@ export default function ProductsPage() {
         </div>
       </PageHead>
 
-      {/* The six products */}
-      <Band id="products">
+      {/* The six features */}
+      <Band id="features">
         <SectionHead
-          eyebrow="The products"
-          title="Six products, defined by the job each one does"
+          eyebrow="The features"
+          title="Six features, defined by the job each one does"
         >
-          Each product is named for the job it does. Knowing what a product is{" "}
-          <em>not</em> responsible for is what keeps every feature in the right
-          place — so each carries its boundary too. Studio, the workspace they
-          all live in, is deliberately not a seventh product.
+          Each feature is named for the job it does. Knowing what a feature is{" "}
+          <em>not</em> responsible for is what keeps every capability in the
+          right place — so each carries its boundary too. Studio, the workspace
+          they all live in, is deliberately not a seventh.
         </SectionHead>
         <div className="mt-10">
           <FlushGrid columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {products6.map((p) => (
-              <div key={p.id} className="relative flex flex-col bg-background p-6">
+            {features6.map((f) => (
+              <div key={f.id} className="relative flex flex-col bg-background p-6">
                 <CellCorners />
-                <p className="font-semibold">{p.name}</p>
-                <p className="pt-2 flex-1 text-sm text-foreground">{p.job}</p>
+                <p className="font-semibold">{f.name}</p>
+                <p className="pt-2 flex-1 text-sm text-foreground">{f.job}</p>
                 <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
                   <span className="font-semibold uppercase tracking-[0.14em]">
                     Not its job:
                   </span>{" "}
-                  {p.notItsJob}
+                  {f.notItsJob}
                 </p>
               </div>
             ))}
@@ -98,26 +98,26 @@ export default function ProductsPage() {
       {/*
         The features — ONE listing.
 
-        This page used to carry two: a showcase of all 22 features with their
-        visuals, headed "Seven capabilities, one platform", and then a flat
-        "feature map" table printing the same 22 names and the same 22
+        This page used to carry two: a showcase of all 22 capabilities with
+        their visuals, headed "Seven capabilities, one platform", and then a
+        flat "feature map" table printing the same 22 names and the same 22
         sentences from the same array, three thousand pixels lower. Roughly 700
         of the page's 2,171 words were the second copy. The heading also set up
-        a second taxonomy — six products, then seven capabilities, with
+        a second taxonomy — six things, then seven capabilities, with
         near-synonymous names — so a reader could not tell whether that was six
         things renamed or thirteen things.
 
-        Now: one list, grouped by the product that owns it, every feature
+        Now: one list, grouped by the feature that owns it, every capability
         carrying its status. The seventh group is self-hosting, which is how all
-        six products run rather than a product of its own, and says so.
+        six features run rather than a feature of its own, and says so.
       */}
-      <Band id="features">
+      <Band id="capabilities">
         <SectionHead
-          eyebrow="The features"
-          title="Every feature, by the product that owns it"
+          eyebrow="The capabilities"
+          title="Every capability, by the feature that owns it"
         >
-          Six products, six sets of features — plus self-hosting, which is how
-          all of them run. The markers come from the code, not from the
+          Six features, six sets of capabilities — plus self-hosting, which is
+          how all of them run. The markers come from the code, not from the
           marketing. If you are evaluating Invana today, read only what is
           shipping.
         </SectionHead>

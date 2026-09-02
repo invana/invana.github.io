@@ -1,8 +1,8 @@
 /**
- * Products content registry — the single source of truth for the marketing
- * site's product story: the ratified hero, the five how-it-works steps, the
- * seven feature groups, the six products, the commitments, the personas, the
- * honest boundary and the open-vs-paid line.
+ * Platform content registry — the single source of truth for the marketing
+ * site's platform story: the ratified hero, the five how-it-works steps, the
+ * seven capability groups, the six features, the commitments, the personas,
+ * the honest boundary and the open-vs-paid line.
  *
  * Mirrors the company plan of record `mvp/08-2026.2/products.md`. Do not invent
  * entries here; add them to the plan first, then mirror them.
@@ -13,9 +13,16 @@
  * that D9 and the 08-2026.2 inversion replaced, and the only thing still
  * importing them was a component nothing rendered. Recoverable from git.
  *
+ * NAME REUSED, DIFFERENT SHAPE: `capabilityGroups` below is NOT the deleted
+ * pre-inversion export of the same name. It is the 02-09-2026 rename of
+ * `featureGroups` — when the six became *features* of the platform (D31), the
+ * things inside them could no longer also be called features. Old export:
+ * four L1-L4 layers. New export: seven groups of capabilities, six of them
+ * owned by one of the six features.
+ *
  * Scenario simulation is OUT (founder directive, 31-08-2026: "remove
  * simulation, we only want to do impact analysis but not simulation yet").
- * Branch / propagate / compare is not a capability, not a product and not a
+ * Branch / propagate / compare is not a capability, not a feature and not a
  * roadmap entry - it does not appear on any surface until it is decided again.
  * Impact analysis - "what breaks if this fails" - stays and ships, because a
  * blast-radius question is a multi-hop traversal the grounded asking path
@@ -52,7 +59,7 @@ export const statusLegend: { status: Status; meaning: string }[] = [
 /* 08-2026.2 — the current plan of record                                     */
 /*                                                                            */
 /* Everything below mirrors `company/mvp/08-2026.2/products.md` (§1 hero,     */
-/* How it works, the feature grid, §2 the six products, §5 open vs paid).     */
+/* How it works, the capability grid, §2 the six features, §5 open vs paid). */
 /* Statuses live in products.md §2 and move only on code evidence recorded    */
 /* in §6 — never here first.                                                  */
 /* ========================================================================== */
@@ -190,41 +197,41 @@ export const howItWorks: {
   },
 ];
 
-/** The website feature grid — seven capability groups (products.md §2).
+/** The website capability grid — seven groups (products.md §2).
  * The pointer is the group's lead-in line; statuses come from products.md §2
  * and move only on the code evidence recorded in its §6. */
-export interface FeatureGroupEntry {
+export interface CapabilityEntry {
   name: string;
   line: string;
   status: Status;
 }
-export interface FeatureGroup {
+export interface CapabilityGroup {
   id: string;
   name: string;
   pointer: string;
   /**
-   * The product that owns this group of features, or null where the group is
-   * not a product at all.
+   * The platform feature that owns this group of capabilities, or null where
+   * the group is not one of the six.
    *
-   * Added 01-09-2026. /products used to present six products and then seven
+   * Added 01-09-2026. This page used to present six things and then seven
    * "capabilities" as two parallel lists with no stated relationship, and the
    * two used near-synonymous names (Modeller / Ontology Modelling, Explorer /
    * Exploring & Asking). A reader could not tell whether that was six things
-   * renamed or thirteen things. It is six products plus self-hosting, which is
-   * how all of them run rather than a product of its own — so say that.
+   * renamed or thirteen things. It is six features plus self-hosting, which is
+   * how all of them run rather than a feature of its own — so say that.
    *
-   * Derived from each product's job in products.md §2; not a new claim.
+   * Derived from each feature's job in products.md §2; not a new claim.
    */
-  product: string | null;
-  features: FeatureGroupEntry[];
+  feature: string | null;
+  capabilities: CapabilityEntry[];
 }
-export const featureGroups: FeatureGroup[] = [
+export const capabilityGroups: CapabilityGroup[] = [
   {
     id: "modelling",
     name: "Ontology Modelling",
     pointer: "Write your domain down once; everything else inherits it.",
-    product: "Modeller",
-    features: [
+    feature: "Modeller",
+    capabilities: [
       { name: "Ontology Modeller", line: "A visual ontology editor — define your domain's things, relationships and rules on a canvas. One definition, inherited everywhere.", status: "shipping" },
       { name: "Introspection", line: "Point it at your existing database and get a draft model in minutes. Edit and publish — never start from an empty page.", status: "shipping" },
       { name: "Generative modelling", line: "Describe your domain in plain prose and have a model proposed from it.", status: "shipping" },
@@ -236,7 +243,7 @@ export const featureGroups: FeatureGroup[] = [
     id: "connecting",
     name: "Connecting Data",
     pointer: "The graph database you already run, behind one layer.",
-    product: "Ingestion",
+    feature: "Ingestion",
     /* SPLIT 01-09-2026. This was one row — "One query layer, every graph DB:
        Neo4j, Memgraph, JanusGraph, Neptune, ArcadeDB" — marked `shipping`,
        while the connector packages for the Gremlin family are not written
@@ -245,7 +252,7 @@ export const featureGroups: FeatureGroup[] = [
        caption reads "Neo4j is the connector we have run end to end"). A
        Shipping chip on the page headed "honestly marked" is the one place the
        status system cannot afford to be wrong. Two rows, two honest statuses. */
-    features: [
+    capabilities: [
       { name: "One query layer — Neo4j today", line: "Connect over Bolt and ask through one client, so nothing you build is tied to a database vendor.", status: "shipping" },
       { name: "Every other engine, on the same SPI", line: "Memgraph, JanusGraph, Neptune and ArcadeDB behind the same open connector interface — both query dialects, one client.", status: "planned" },
       { name: "Your data stays put", line: "Invana connects to the databases you already run. No copies, no hosting, no data leaving your network.", status: "shipping" },
@@ -255,8 +262,8 @@ export const featureGroups: FeatureGroup[] = [
     id: "exploring",
     name: "Exploring & Asking",
     pointer: "See the graph, question it in plain English, check its working.",
-    product: "Explorer",
-    features: [
+    feature: "Explorer",
+    capabilities: [
       { name: "Ask in plain English", line: "Questions grounded in your model — the generated query is shown before it runs, and read-only is enforced in code.", status: "shipping" },
       { name: "Honest refusal", line: "Outside the model, Invana says “I can't answer that” instead of inventing something plausible.", status: "shipping" },
       { name: "The graph canvas", line: "Explore at real scale — expand from any node, style your domain, save a canvas and come back tomorrow.", status: "shipping" },
@@ -269,8 +276,8 @@ export const featureGroups: FeatureGroup[] = [
     id: "agents",
     name: "Grounding Agents",
     pointer: "The same ontology, served to your AI as bounded context.",
-    product: "Agents",
-    features: [
+    feature: "Agents",
+    capabilities: [
       { name: "Bounded context over MCP", line: "The AI tools you already run get a scoped, governed slice of the model — a stated boundary with evidence, not a pile of retrieved text.", status: "building" },
       { name: "Never more than the person", line: "An AI acting for someone can only see and do what that person could — the answer to the question every security reviewer asks.", status: "building" },
       { name: "Workflows as documents", line: "Procedures as declared steps, not scripts — versioned, reviewable, and recorded step by step by the engine.", status: "building" },
@@ -280,8 +287,8 @@ export const featureGroups: FeatureGroup[] = [
     id: "governing",
     name: "Governing People & Agents",
     pointer: "One record of who asked, what ran, what changed.",
-    product: "Governance",
-    features: [
+    feature: "Governance",
+    capabilities: [
       { name: "One record for people and agents", line: "A person's question and an AI's question are the same record with a different name on it — comparable, auditable, exportable.", status: "shipping" },
       { name: "Approve the change, not the capability", line: "See the exact change on the exact records before it applies — and a stop for everything, in one action.", status: "building" },
     ],
@@ -290,8 +297,8 @@ export const featureGroups: FeatureGroup[] = [
     id: "sharing",
     name: "Sharing Knowledge",
     pointer: "A domain as an artifact you can version, ship, and install.",
-    product: "Domains",
-    features: [
+    feature: "Domains",
+    capabilities: [
       { name: "Domain packages", line: "Export a domain — the model, the rules, the mappings — as a versioned package another team can install.", status: "planned" },
       { name: "Install anywhere", line: "An open format: install a package into any fresh deployment and mount your own data through it — no vendor cloud in the loop.", status: "planned" },
     ],
@@ -300,8 +307,8 @@ export const featureGroups: FeatureGroup[] = [
     id: "selfhosting",
     name: "Self-Hosting",
     pointer: "Your infrastructure, your models, nothing leaves.",
-    product: null,
-    features: [
+    feature: null,
+    capabilities: [
       { name: "Runs anywhere you do", line: "One command to a working install; fully air-gapped if you need it; credentials encrypted at rest.", status: "shipping" },
       { name: "Local models", line: "Bring your own AI provider — hosted or entirely local, so questions never leave your network.", status: "shipping" },
     ],
@@ -366,15 +373,24 @@ export const notOurs = [
   { title: "Acting without a record", why: "Invana grounds decisions and records them. It does not act on your business without a decision, a gate and a record." },
 ];
 
-/** The six products (products.md §2) — defined by the job each does.
- * Studio is the workspace, not a seventh product.
+/** The six platform features (products.md §2) — defined by the job each does.
+ * Studio is the workspace, not a seventh.
  *
- * INTERNAL, NEVER RENDERED: the T1–T5 tier each product sits on. Tiers are
- * build order and go-to-market sequencing — internal vocabulary that does not
- * ship (founder directive, 31-08-2026: "I don't want to see any such internal
- * notes in the entire website"). The mapping lives in
+ * PUBLIC VOCABULARY (founder directive, 02-09-2026): on the site these six are
+ * **features of one platform**, not products. The hero calls Invana an
+ * "Open-source platform", so the page it points at cannot then hand the reader
+ * six separate products — that is two product models in two scrolls. The plan
+ * of record still files them under `products.md` because they are the things
+ * that get built and will be organised as products later; the site does not
+ * borrow that word. This reverses the 31-08-2026 line that retired "platform"
+ * as a page name — see `decisions/2026-09-02-d31-platform-and-six-features.md`.
+ *
+ * INTERNAL, NEVER RENDERED: the T1–T5 tier each one sits on. Tiers are build
+ * order and go-to-market sequencing — internal vocabulary that does not ship
+ * (founder directive, 31-08-2026: "I don't want to see any such internal notes
+ * in the entire website"). The mapping lives in
  * `company/mvp/08-2026.2/products.md` §2 and stays there. */
-export const products6: { id: string; name: string; job: string; notItsJob: string }[] = [
+export const features6: { id: string; name: string; job: string; notItsJob: string }[] = [
   { id: "ingestion", name: "Ingestion", job: "Where knowledge comes from and how it stays current — bind your databases, import datasets, keep everything fresh.", notItsJob: "Deciding what the data means, or storing it." },
   { id: "modeller", name: "Modeller", job: "The visual ontology editor — every definition: what things are, how they relate, what the rules are. Written once, inherited everywhere.", notItsJob: "Holding data or executing anything." },
   { id: "explorer", name: "Explorer", job: "Asking and seeing — plain-English questions with the query in the open, answers on an interactive canvas with their evidence.", notItsJob: "Dashboards and BI — never ours." },
@@ -387,7 +403,7 @@ export const products6: { id: string; name: string; job: string; notItsJob: stri
 export const openPaid = {
   licence: "Apache 2.0 — the whole platform, not a permissive client library wrapped around a commercial core.",
   rows: [
-    { label: "Invana — open source", body: "All six products — Ingestion · Modeller · Explorer · Domains · Agents · Governance — self-hosted, air-gapped, Apache 2.0, free." },
+    { label: "Invana — open source", body: "All six features — Ingestion · Modeller · Explorer · Domains · Agents · Governance — self-hosted, air-gapped, Apache 2.0, free." },
     { label: "Invana Enterprise — paid", body: "Everything in the open-source edition, plus the organisation layer: SSO/OIDC · role-based access control · teams and orgs · retention policies · compliance exports · SLA and air-gap support. A licence on the same install, not a fork." },
     { label: "Paid, later", body: "Certified domain packages · training and certification · OEM embedding." },
     // Was `{ label: "Never", body: "Hosted SaaS." }` until 01-09-2026 — D27

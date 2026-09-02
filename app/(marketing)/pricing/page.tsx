@@ -16,15 +16,15 @@ import { pageMetadata, softwareApplicationSchema } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
-    "Two editions, both self-hosted. Invana is Apache 2.0 and free — all six products, every safety feature. Invana Enterprise adds SSO, RBAC, retention, compliance exports and an SLA, and we can host and operate it for you.",
+    "Two editions, both self-hosted. Invana is Apache 2.0 and free — all six features, every safety capability. Invana Enterprise adds SSO, RBAC, retention, compliance exports and an SLA, and we can host and operate it for you.",
   path: "/pricing",
 });
 
 const freeIncludes = [
-  "All six products — Ingestion · Modeller · Explorer · Domains · Agents · Governance",
+  "All six features — Ingestion · Modeller · Explorer · Domains · Agents · Governance",
   "Self-hosted on your infrastructure, fully air-gapped if you need it",
   "Local AI models supported — nothing has to leave your network",
-  "Every safety feature: the read-only guard, the ledger, approval gates, the kill switch, the agent register",
+  "Every safety capability: the read-only guard, the ledger, approval gates, the kill switch, the agent register",
   "Apache 2.0 — the whole platform, not a permissive client library wrapped around a commercial core",
 ];
 
@@ -57,7 +57,7 @@ const enterpriseIncludes = [
 export default function PricingPage() {
   return (
     <div className="relative">
-      {/* The product itself, as an entity. Only these two pages declare it —
+      {/* The platform itself, as an entity. Only these two pages declare it —
           it is one thing, and repeating the node on every page would split it.
           The offer is the free edition, which genuinely is $0; Enterprise has no
           public price and is deliberately not modelled as a second offer. */}
@@ -72,7 +72,7 @@ export default function PricingPage() {
             Invana is Apache 2.0 and free to run on your own infrastructure.
             Invana Enterprise is a paid licence on the same install, and it adds
             what an <span className="text-foreground">organisation</span> needs
-            around the product — not what a deployment needs.
+            around the platform — not what a deployment needs.
           </>
         }
       />
@@ -144,7 +144,7 @@ export default function PricingPage() {
         <div className="mt-8 border-l-2 border-primary bg-card px-6 py-6 lg:px-8">
           <p className="max-w-3xl text-lg">
             <span className="font-semibold">Safety is free, scale is paid.</span>{" "}
-            Nothing that makes AI safe to run is behind a paywall — a product
+            Nothing that makes AI safe to run is behind a paywall — a platform
             whose central claim is{" "}
             <em>&ldquo;you can verify this yourself&rdquo;</em> cannot put
             verification behind a purchase order.
@@ -160,18 +160,19 @@ export default function PricingPage() {
       <Band id="self-hosted">
         <SectionHead eyebrow="How it is delivered" title="Self-hosted, both editions">
           You run Invana on your own infrastructure, with the model provider you
-          choose — including a local one. The free edition is the whole product,
-          not a trial of it: all six products, every safety feature, Apache 2.0.
+          choose — including a local one. The free edition is the whole
+          platform, not a trial of it: all six features, every safety
+          capability, Apache 2.0.
           If you would rather not run Enterprise yourself, we can host and
           operate it for you.
         </SectionHead>
         <p className="mt-8 text-sm text-muted-foreground">
-          {/* The link text used to read "platform page" — a word retired as a
-              page name on 31-08-2026, and a label that did not match its own
-              destination. */}
+          {/* Read "platform page" until 31-08-2026, then "products page" while
+              "platform" was retired as a page name, and "platform page" again
+              from 02-09-2026 (D31). The label matches its destination. */}
           The full open-vs-paid line, feature by feature, is on the{" "}
-          <Link href="/products#open-paid" className="font-medium text-primary">
-            products page
+          <Link href="/platform#open-paid" className="font-medium text-primary">
+            platform page
           </Link>
           .
         </p>

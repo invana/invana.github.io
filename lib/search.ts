@@ -1,6 +1,6 @@
 import { getPosts } from "@/lib/blog";
 import { solutions } from "@/lib/solutions";
-import { products6 } from "@/lib/platform";
+import { features6 } from "@/lib/platform";
 import { getIntegrations } from "@/lib/integrations";
 
 /**
@@ -38,11 +38,11 @@ const pages: SearchEntry[] = [
     keywords: "overview start hero ontology knowledge graph operating system",
   },
   {
-    href: "/products",
-    title: "Products",
-    desc: "The six products, and the full feature map with build status.",
+    href: "/platform",
+    title: "Platform",
+    desc: "The six features, and the full capability map with build status.",
     group: "Pages",
-    keywords: "features matrix what is built ingestion modeller explorer domains agents governance",
+    keywords: "products features matrix what is built ingestion modeller explorer domains agents governance",
   },
   {
     href: "/solutions",
@@ -135,12 +135,12 @@ export function buildSearchIndex(): SearchEntry[] {
       // deliberately absent.
       keywords: `${s.role} ${s.industries.join(" ")}`,
     })),
-    ...products6.map((p) => ({
-      // No per-product route exists — /products is one page with band anchors.
-      href: "/products#products",
-      title: p.name,
-      desc: p.job,
-      group: "Products",
+    ...features6.map((f) => ({
+      // No per-feature route exists — /platform is one page with band anchors.
+      href: "/platform#features",
+      title: f.name,
+      desc: f.job,
+      group: "Platform",
     })),
     ...getIntegrations().map((i) => ({
       href: `/integrations/${i.slug}`,

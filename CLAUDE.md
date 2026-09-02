@@ -14,8 +14,9 @@ because the blog's MDX pipeline and content components use it.
 **Marketing copy comes from the company repo's current plan version**, today
 `../company/mvp/08-2026.2/`:
 
-- **`products.md`** (renamed from `platform.md`, 31-08-2026) — **what exists**:
-  the six products, the complete feature matrix with licence and build columns,
+- **`products.md`** (renamed from `platform.md`, 31-08-2026; the *filename*
+  stayed after D31 reversed the public vocabulary) — **what exists**: the six
+  features, the complete capability matrix with licence and build columns,
   the licence and paid line, permanent exclusions, the standing agenda (§5) and
   the code-verified build evidence (§6). It also holds the ratified hero (§1).
 - **`solutions.md`** (new, 31-08-2026) — **what we sell**: the eight verb-first
@@ -34,28 +35,43 @@ Decisions live in `../company/decisions/` (through D24). The pre-inversion
 `solutions.md`. The **"08-2026.2" block at the bottom of `lib/platform.ts` is
 current** (hero, howItWorks, featureGroups, commitments, people, notOurs); the
 exports above it (layers, capabilities, coordinates, rivals, evidence, currents,
-useCases, journey) are pre-inversion and survive only because `/products` and
+useCases, journey) are pre-inversion and survive only because `/platform` and
 `/why-invana` still render them — rewrite those pages against the new block,
 then delete the legacy exports. **Add to the plan first, then mirror here** —
 never invent entries in either lib file.
 
-**Navigation vocabulary (founder directive, 31-08-2026):** "platform" is retired
-as a navigation label, a page name and a document title. It survives only as an
-ordinary noun inside a sentence. **The two header menus are `/products` and
-`/solutions`**; `/platform` is a redirect. Solution names are verb-first and in
-the customer's voice ("Model your domain"); the technical role ("Ontology
-editor") is the subhead and the SEO title, never the heading. No solution is
-called a "layer".
+**Navigation vocabulary (founder directive, 02-09-2026 — D31, reversing the
+31-08-2026 line that retired "platform"):** the site sells **one platform with
+six features**. The hero already calls Invana an "Open-source platform", so the
+page it points at is the Platform; handing the reader six separate *products*
+one scroll later is two product models in two scrolls. **The two header menus
+are `/platform` and `/solutions`**; `/products` is a 308 redirect. Three
+levels, three words, never interchanged:
 
-**Header structure (founder directive, 31-08-2026):** four menus — **Products ·
+| Level | Word | What it is |
+|---|---|---|
+| The whole | **platform** | Invana |
+| The six | **feature** | Ingestion · Modeller · Explorer · Domains · Agents · Governance (`features6`) |
+| The ~22 | **capability** | the rows inside each feature (`capabilityGroups[].capabilities`) |
+
+"Product" survives only as an ordinary noun in a sentence ("nothing unbuilt is
+dressed as a product") and as the plan-of-record filename `products.md` — the
+company repo still files the six there because they are the things that get
+built and the founder will organise them as products later. The site does not
+borrow that word. Solution names are verb-first and in the customer's voice
+("Model your domain"); the technical role ("Ontology editor") is the subhead and
+the SEO title, never the heading. No solution is called a "layer".
+
+**Header structure (founder directive, 31-08-2026; the first menu renamed
+Products → Platform on 02-09-2026, D31):** four menus — **Platform ·
 Solutions · Developers · Company** — plus Pricing and Blog on the left, and on
 the right edge a single **Get started** CTA (→ `/get-started`), **search**, the
 GitHub icon and the theme toggle. **The `Changelog ↗` and `Docs ↗` buttons were removed from
 the right edge** (founder, 31-08-2026): that slot is for the action, not for
 outbound reading, and neither destination was lost — Docs stays in the
-Developers menu and the Products Explore rail, Changelog in that rail and the
+Developers menu and the Platform Explore rail, Changelog in that rail and the
 footer. **"Resources" was removed**; **Integrations
-hangs off Products (logo strip + Explore rail) and Developers**.
+hangs off Platform (logo strip + Explore rail) and Developers**.
 
 **Search — added 01-09-2026 (founder), reversing the 31-08-2026 "there is no
 search box" line that stood here.** It is an **icon button immediately right of
@@ -77,7 +93,7 @@ surfaces cannot drift. The company-repo home for this is
 
 **Developers menu (founder directive, 31-08-2026):** three entries only —
 `Docs ↗` · Integrations · **Open source projects ↗** (→ `github.com/invana`).
-Products and Solutions were removed: they are their own header menus, and a
+Platform and Solutions were removed: they are their own header menus, and a
 developer opening "Developers" is not looking for the marketing shelf. The
 GitHub entry is named for what a visitor is looking for — our open source
 projects — not for the site it happens to be hosted on.
@@ -143,7 +159,7 @@ Positioning guardrails that copy must hold (08-2026.2 products.md §4, D19, D20)
   - **Which hero string feeds which surface** is the table above `hero` in
     `lib/platform.ts` — the `<title>` comes from `titleTag` (≤60 chars), not from
     the tagline. Never write either string inline.
-- **Lead with the products, agents second.** The 08-2026.2 inversion: the graph
+- **Lead with the platform, agents second.** The 08-2026.2 inversion: the graph
   platform (model · explore · ask) is the story; agents and governance are what
   it grows into. Gatehouse framing is withdrawn — no flight-recorder hero, no
   standalone governance product on the site.
@@ -181,12 +197,13 @@ it is Explorer's, not a product of its own. Consequences already applied: four
 tiers not five, **eight solutions not nine** (*Test before you commit* removed),
 and Simulate's non-simulation features moved to Governance.
 
-**The six products (08-2026.2, founder decision 29-08-2026):** Ingestion ·
+**The six features (08-2026.2, founder decision 29-08-2026; called *products*
+until D31, 02-09-2026):** Ingestion ·
 Modeller · Explorer · Domains · Agents · Governance — defined by the job each
-does; **Studio is the workspace, not a seventh product**. Tiers (T1–T5) are
+does; **Studio is the workspace, not a seventh**. Tiers (T1–T5) are
 architecture, not navigation. `lib/marketing-products.ts` still carries the
-pre-inversion four (Modeller · Graph Engine · Agents · Studio) — rewrite it and
-`/products/*` against products.md §2, then retire the old registry.
+pre-inversion four (Modeller · Graph Engine · Agents · Studio) — rewrite it
+against products.md §2, then retire the old registry.
 
 **Pre-launch trim (28-08-2026).** Removed: `/solutions` (+9), `/use-cases` (+3),
 `/api-reference`, `/cookbooks`. The first two claimed outcomes with no

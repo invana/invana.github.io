@@ -17,7 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 /* NOTE: `solution.reach` (universal / needs-a-domain) is internal go-to-market
  * vocabulary and is deliberately not rendered anywhere on this page. */
 
-/* ONE page, band anchors — the same shape as /products.
+/* ONE page, band anchors — the same shape as /platform.
  *
  * There used to be a `/solutions/<id>` route as well: eight generated pages,
  * each carrying the same lead, a delivered-with list, a "Where it gets used"
@@ -32,8 +32,8 @@ import { pageMetadata } from "@/lib/seo";
  * changed, and why each move was the one available:
  *
  *  - Eight full-width rows became a two-column flush grid of boxes — the same
- *    `FlushGrid` / `CellCorners` cell /products already uses for the six
- *    products, so the two header menus now look like siblings. Halves the
+ *    `FlushGrid` / `CellCorners` cell /platform already uses for the six
+ *    features, so the two header menus now look like siblings. Halves the
  *    column height and gives every solution a visible edge.
  *  - The card leads with `solution.line` — one sentence, verb-first, already
  *    written for exactly this job — instead of `solution.body`, four sentences
@@ -44,7 +44,7 @@ import { pageMetadata } from "@/lib/seo";
  *    the copy in the DOM for search engines and for the reader who wants it,
  *    and costs nothing at rest. Same idiom as the contact form's optional
  *    block — native element, no JavaScript, closed by default.
- *  - `deliveredWith` reads "Product — what it does"; the product half is now
+ *  - `deliveredWith` reads "Feature — what it does"; the feature half is now
  *    split out and set in the foreground so the list scans as pointers rather
  *    than as five more sentences.
  *  - Every standfirst on the page was cut to one sentence.
@@ -67,7 +67,7 @@ const TITLE_WORD = `${WORD[0].toUpperCase()}${WORD.slice(1)}`;
 
 const statusesInUse = [...new Set(solutions.map((s) => s.status))];
 
-/** `deliveredWith` entries are written "Product — what it does". Split on the
+/** `deliveredWith` entries are written "Feature — what it does". Split on the
  * FIRST em dash only: several tails carry their own punctuation (`Governance —
  * grants: domain → type → …`), and splitting on all of them would strand half
  * the line. An entry without one degrades to a plain bullet. */
@@ -96,7 +96,7 @@ export default function SolutionsPage() {
         title={`${TITLE_WORD} things you can do with one model.`}
         lead={
           <>
-            Products are what you open. These are what you can{" "}
+            The platform is what you open. These are what you can{" "}
             <span className="text-foreground">do</span> — each one delivered by
             the same governed model.
           </>
@@ -104,10 +104,10 @@ export default function SolutionsPage() {
       >
         <div className="mt-8">
           <Link
-            href="/products"
+            href="/platform"
             className="inline-flex items-center gap-2 text-sm font-medium text-primary"
           >
-            The products these are built from
+            The platform these are built from
             <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -120,7 +120,7 @@ export default function SolutionsPage() {
           title={`${TITLE_WORD} outcomes, one governed model behind all of them`}
         >
           Nothing here is a separate purchase: each one is the same six
-          products, assembled for a different job.
+          features, assembled for a different job.
         </SectionHead>
 
         <div className="mt-8">
@@ -154,13 +154,13 @@ export default function SolutionsPage() {
                     their disclosure rows up along the bottom of each row. */}
                 <ul className="mt-6 flex-1 space-y-2.5 border-t border-border pt-5">
                   {s.deliveredWith.map((d) => {
-                    const [product, does] = splitDelivered(d);
+                    const [feature, does] = splitDelivered(d);
                     return (
                       <li key={d} className="flex items-start gap-2.5 text-sm">
                         <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
                         <span className="text-muted-foreground">
                           <span className="font-medium text-foreground">
-                            {product}
+                            {feature}
                           </span>
                           {does && ` — ${does}`}
                         </span>

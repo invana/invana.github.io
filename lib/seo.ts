@@ -188,7 +188,7 @@ export function websiteSchema() {
 }
 
 /**
- * The product itself. Sits on /products and /pricing — the two pages a
+ * The platform itself. Sits on /platform and /pricing — the two pages a
  * "is there an open-source Palantir-style ontology" search should land on.
  *
  * The offer is the free edition, which genuinely is $0 (D19, Apache 2.0).
@@ -213,7 +213,7 @@ export function softwareApplicationSchema() {
       price: "0",
       priceCurrency: "USD",
       description:
-        "Invana, Apache 2.0 — all six products, self-hosted. Invana Enterprise is a paid licence on the same install.",
+        "Invana, Apache 2.0 — all six features, self-hosted. Invana Enterprise is a paid licence on the same install.",
     },
   };
 }

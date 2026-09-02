@@ -97,7 +97,7 @@ export default function Home() {
                   <Link href="/get-started">Get started</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <Link href="/products">Explore the products</Link>
+                  <Link href="/platform">Explore the platform</Link>
                 </Button>
               </div>
             </div>
@@ -199,7 +199,7 @@ export default function Home() {
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
             <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
           </span>
-          Building in the open. Every feature on this site is marked{" "}
+          Building in the open. Every capability on this site is marked{" "}
           <span className="text-primary">shipping</span>,{" "}
           <span className="text-warning">in build</span>, or{" "}
           <span className="text-foreground">planned</span> — nothing unbuilt is
@@ -236,10 +236,10 @@ export default function Home() {
         </p>
 
         <Link
-          href="/products"
+          href="/platform"
           className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary"
         >
-          Every feature, with its honest status
+          Every capability, with its honest status
           <ArrowRight className="size-4" />
         </Link>
       </Band>

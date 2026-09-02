@@ -9,7 +9,7 @@ import {
   SectionHead,
 } from "@/components/marketing/section";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
-import { commitments, products6, hero, people } from "@/lib/platform";
+import { commitments, features6, hero, people } from "@/lib/platform";
 import { domainsWeAreHeadingFor } from "@/lib/solutions";
 import { pageMetadata } from "@/lib/seo";
 
@@ -31,7 +31,7 @@ export const metadata: Metadata = pageMetadata({
  * reader, to keyboard heading navigation and to search. Visiting it from the
  * Company menu felt like leaving the site.
  *
- * The six-product strip also restated `products6` word for word — a product
+ * The six-feature strip also restated `features6` word for word — a feature
  * catalogue, on the page about why the company exists, one header click from
  * the real one. It is now six names and the link, and the founder's story gets
  * the room that bought.
@@ -133,20 +133,20 @@ export default function AboutPage() {
 
       {/* What we're building — names and a link, not the catalogue again */}
       <Band id="building">
-        <SectionHead eyebrow="What we’re building" title="Six products on one governed model">
+        <SectionHead eyebrow="What we’re building" title="Six features on one governed model">
           Each one defined by the job it does.
         </SectionHead>
         <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg font-medium">
-          {products6.map((p, i) => (
-            <span key={p.id} className="flex items-center gap-3">
+          {features6.map((f, i) => (
+            <span key={f.id} className="flex items-center gap-3">
               {i > 0 && <span className="text-muted-foreground">·</span>}
-              {p.name}
+              {f.name}
             </span>
           ))}
         </p>
         <div className="mt-8">
           <Button asChild variant="outline">
-            <Link href="/products#products">What each one does →</Link>
+            <Link href="/platform#features">What each one does →</Link>
           </Button>
         </div>
       </Band>
@@ -157,7 +157,7 @@ export default function AboutPage() {
           eyebrow="Who uses it"
           title="Four people, four first mornings"
         >
-          The jobs the product does today, told as the people doing them.
+          The jobs the platform does today, told as the people doing them.
         </SectionHead>
         <div className="mt-10">
           <FlushGrid columns="grid-cols-1 sm:grid-cols-2">
