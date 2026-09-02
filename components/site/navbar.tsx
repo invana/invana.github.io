@@ -31,6 +31,7 @@ import {
 import { SiteSearch } from "@/components/site/site-search";
 import type { SearchEntry } from "@/lib/search";
 import { features6 } from "@/lib/platform";
+import { GITHUB_REPO_URL, formatStars } from "@/lib/github";
 import { solutions } from "@/lib/solutions";
 
 export interface NavEntry {
@@ -592,10 +593,13 @@ function MobileNav() {
 export function SiteNavbar({
   integrationBrands = [],
   searchIndex = [],
+  githubStars = null,
 }: {
   integrationBrands?: NavBrand[];
   /** Built server-side in lib/search.ts and handed down, like the brands. */
   searchIndex?: SearchEntry[];
+  /** Fetched server-side in lib/github.ts; `null` hides the number. */
+  githubStars?: number | null;
 }) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
@@ -647,9 +651,32 @@ export function SiteNavbar({
               the CTA for the eye, and the palette it opens is the same width
               on every viewport. ⌘K opens it from anywhere. */}
           <SiteSearch entries={searchIndex} />
-          <Button variant="ghost" size="icon" asChild aria-label="GitHub">
-            <a href="https://github.com/invana" target="_blank" rel="noreferrer">
+          {/* Star button (founder, 03-09-2026) — replaces the icon-only
+              GitHub link. Header, not hero: the hero's two CTAs stay a pair,
+              and this is for the developer who already likes the page and
+              needs one tap to act. The count is baked in at build and is a
+              fact about the repo — it ships alone, no growth language. On
+              phones it collapses to the icon so the right cluster still fits
+              beside the search and theme buttons. */}
+          <Button
+            variant="outline"
+            size="sm"
+            asChild
+            className="px-2 sm:px-3"
+            aria-label={
+              githubStars === null
+                ? "Star Invana on GitHub"
+                : `Star Invana on GitHub — ${githubStars} stars`
+            }
+          >
+            <a href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">
               <Github className="size-4" />
+              <span className="hidden sm:inline">Star</span>
+              {githubStars !== null && (
+                <span className="hidden font-mono text-xs text-muted-foreground sm:inline">
+                  {formatStars(githubStars)}
+                </span>
+              )}
             </a>
           </Button>
           <ThemeToggle />

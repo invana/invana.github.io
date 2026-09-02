@@ -4,7 +4,6 @@ import { Github, ArrowRight, BookOpen, GitFork, MessageSquare } from "lucide-rea
 import { Button } from "@/components/dk";
 import { PoweredBy } from "@/components/marketing/powered-by";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
-import { GroundedAsk } from "@/components/marketing/grounded-ask";
 import { ConnectServe } from "@/components/marketing/connect-serve";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { Band, SectionHead } from "@/components/marketing/section";
@@ -53,57 +52,70 @@ export default function Home() {
       {/* to this hero comes out of the fold — check 1280x720 before you do.  */}
       {/* No scroll cue at the foot — one was drafted and cut the same night  */}
       {/* (founder, 02-09-2026, "this is not needed"). Don't reintroduce it.   */}
+      {/* Centred, 03-09-2026 (founder): the GroundedAsk panel came out of the  */}
+      {/* hero and the copy plus the two CTAs now sit centred as one column,  */}
+      {/* the buttons in a row. The panel component still exists — its `Ont`  */}
+      {/* chips feed the feature showcase — but the hero no longer renders it. */}
+      {/* Same night the ConnectServe diagram was tried under the buttons and */}
+      {/* moved back to the why-model band — a product image will take that   */}
+      {/* slot later (founder, 03-09-2026). Leave the space under the CTAs.   */}
       <section className="relative flex min-h-[calc(100svh-3.5rem)] items-center">
         <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:py-12 lg:[@media(max-height:820px)]:py-6">
-          <div className="grid items-start gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <div className="flex flex-wrap gap-2">
-                {hero.kickers.map((k) => (
-                  <span
-                    key={k}
-                    className="border border-border bg-card px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground"
-                  >
-                    {k}
-                  </span>
-                ))}
-              </div>
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            {/* The three kickers (`hero.kickers`) are hidden here since
+                03-09-2026 (founder) — the h1 opens the fold on its own. The
+                data stays in lib/platform.ts for the other surfaces. */}
 
-              {/* Wording is `hero.tagline`; the split is presentation only.
-                  Accent on "ontology-governed" — the differentiating half. */}
-              <h1 className="mt-7 text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-                An <span className="text-primary">ontology-governed</span>{" "}
-                operating system for humans and AI agents.
-              </h1>
+            {/* Wording is `hero.tagline`; the split is presentation only.
+                Accent on "ontology-governed" — the differentiating half. */}
+            <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+              An <span className="text-primary">ontology-governed</span>{" "}
+              operating system for humans and AI agents.
+            </h1>
 
-              {/* Wording is `hero.description`; the split is presentation only
-                  — one raised phrase, since the h1 above already carries an
-                  accent. Revised 02-09-2026 (final): "open-source" modifies
-                  "platform", not "knowledge graphs" — the graphs are the
-                  customer's. "on your own infrastructure" and "answer by
-                  answer" were traded for the two verbs; the opening article came
-                  off so it does not echo the h1's "An". */}
-              <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-                Open-source platform to model and build knowledge graphs your AI
-                agents use as{" "}
-                <span className="text-foreground">grounded context</span> and
-                your people can audit.
-              </p>
+            {/* Wording is `hero.description`; the split is presentation only
+                — one raised phrase, since the h1 above already carries an
+                accent. Revised 02-09-2026 (final): "open-source" modifies
+                "platform", not "knowledge graphs" — the graphs are the
+                customer's. "on your own infrastructure" and "answer by
+                answer" were traded for the two verbs; the opening article came
+                off so it does not echo the h1's "An". */}
+            <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+              Open-source platform to model and build knowledge graphs your AI
+              agents use as{" "}
+              <span className="text-foreground">grounded context</span> and
+              your people can audit.
+            </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild size="lg">
-                  {/* /get-started became a page on 31-08-2026 (founder
-                      directive) — the hero CTA and the header CTA go to the
-                      same place, not to a band further down this page. */}
-                  <Link href="/get-started">Get started</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/platform">Explore the platform</Link>
-                </Button>
-              </div>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button asChild size="lg">
+                {/* /get-started became a page on 31-08-2026 (founder
+                    directive) — the hero CTA and the header CTA go to the
+                    same place, not to a band further down this page. */}
+                <Link href="/get-started">Get started</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="/platform">Explore the platform</Link>
+              </Button>
             </div>
+          </div>
 
-            <div>
-              <GroundedAsk />
+          {/* Product image — PLACEHOLDER (founder, 03-09-2026: "i will add
+              product image later"). A 16:9 frame in the site's flat card
+              style so the fold is laid out before the screenshot exists.
+              Swap the inner block for the real image; keep the frame. */}
+          <div className="mx-auto mt-12 w-full max-w-5xl sm:mt-16">
+            <div
+              aria-hidden
+              className="relative flex aspect-video w-full items-center justify-center border border-border bg-card"
+            >
+              <CellCorners />
+              <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                <span className="border border-dashed border-border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em]">
+                  Product image
+                </span>
+                <span className="text-xs">Screenshot coming here</span>
+              </div>
             </div>
           </div>
         </div>
@@ -114,7 +126,11 @@ export default function Home() {
       {/* Why model anything — the education beat                          */}
       {/* ---------------------------------------------------------------- */}
       <Band id="why-model">
+        {/* Centred (founder, 03-09-2026), to match the hero above it. The
+            three cells below stay a flush grid — they are the one element in
+            the band that reads left-to-right by design. */}
         <SectionHead
+          center
           eyebrow="Why model anything"
           title="The relationships your agents don't have to rediscover every time."
           subtitle="An ontology: the things in your data, and how they connect."
@@ -126,8 +142,8 @@ export default function Home() {
             lives: it describes the reader's world, so it needs no connector
             claim behind it — multi-database domains is 🔭 and app connectors
             are 🔜. The tail avoids "rediscover"; the h2 above owns that word. */}
-        <div className="mt-6">
-          <ul className="flex flex-wrap gap-2">
+        <div className="mt-6 text-center">
+          <ul className="flex flex-wrap justify-center gap-2">
             {whyModelQuestions.map((q) => (
               <li
                 key={q}
@@ -137,7 +153,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
             Spread across the systems you run — part of it behind a query
             language, the rest in someone&rsquo;s head. Every analyst, dashboard
             and AI tool starts from scratch.
@@ -166,7 +182,7 @@ export default function Home() {
               </div>
             ))}
           </FlushGrid>
-          <p className="mt-6 text-lg font-medium">
+          <p className="mt-6 text-center text-lg font-medium">
             One model, one truth, one record.
           </p>
         </div>
