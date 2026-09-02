@@ -24,6 +24,19 @@ import type { ReactNode } from "react";
  *   and "data that can't leave" are 🔨 — the ladder belongs on the Governance
  *   page, not in a picture that carries no build state.
  *
+ * **The graph-database leg** (founder, later the same day: *"just like model,
+ * graphdbs is always bring your own/switchable. i want it be represented in
+ * the homepage"*). The graph database is the same kind of thing as the model:
+ * Invana never hosts the graph — it reads and writes the one you already run,
+ * over either dialect — and you can swap it. It had been drawn as a *source*
+ * (`Databases · Neo4j · Postgres · MongoDB`), which is the wrong relation: a
+ * source flows in; the graph database is what the engine talks to on every
+ * query. So it moved to a **second port on the bottom edge**, with a rail of
+ * its own beside the models rail — same port, same two-headed edge, same card.
+ * Drawing the two identically is the whole "bring your own" claim; no caption
+ * has to say *swappable*. The `Databases` source row now names only what
+ * flows in (Postgres · MySQL · MongoDB — `products.md` §2 *Source connectors*).
+ *
  * Honesty rules this component holds (website CLAUDE.md):
  * - **Simulate is not drawn.** Scenario simulation was removed from the plan
  *   outright (founder directive, 31-08-2026) — not deferred, absent.
@@ -34,6 +47,11 @@ import type { ReactNode } from "react";
  *   under it; nothing here may be drawn that products.md §2 does not list.
  * - Source rows are categories, not claimed connectors — `products.md` §2
  *   "Source connectors" (🔜) lists exactly these six.
+ * - The graph-database rail is labelled by dialect — the engine speaks both,
+ *   and that is ✅ (`products.md` §2 *One query layer, every graph DB*). The
+ *   names under each are §2's *Connect* list; only Neo4j is `supported` on
+ *   `/integrations`, the rest are `planned`. The *Powered By* card three bands
+ *   down carries the "Neo4j today" qualifier.
  *
  * Square corners and hairline strokes on purpose: the site's whole visual
  * language is `border border-border bg-card`, and a rounded diagram inside it
@@ -43,7 +61,9 @@ import type { ReactNode } from "react";
 type Glyph = "db" | "layers" | "file" | "app" | "seal" | "api";
 
 const SOURCES: { label: string; sub: string; glyph: Glyph }[] = [
-  { label: "Databases", sub: "Neo4j · Postgres · MongoDB", glyph: "db" },
+  /* Graph databases are not in this column: they are the rail on the bottom
+     edge. What is left here is what flows *in*. */
+  { label: "Databases", sub: "Postgres · MySQL · MongoDB", glyph: "db" },
   { label: "Warehouses & lakes", sub: "Snowflake · BigQuery · S3", glyph: "layers" },
   { label: "Files & documents", sub: "CSV · PDF · Drive", glyph: "file" },
   { label: "Business apps", sub: "Gmail · Jira · Slack · Bitbucket", glyph: "app" },
@@ -67,9 +87,29 @@ const MODELS: { label: string; sub: string }[] = [
   { label: "Your provider account", sub: "Anthropic · OpenAI" },
 ];
 
-/* The one line the leg exists to make. Kept inside the drawing rather than in a
-   <figcaption>: the caption under this figure was removed on 02-09-2026 because
-   it re-narrated the picture and carried build state. This is neither.
+/* The graph databases Invana runs on. Labelled by the dialect the engine speaks
+   to them — both dialects are complete — and named from `products.md` §2
+   *Connect*. Text, never logos, for the same reason as the models. */
+const GRAPH_DBS: { label: string; sub: string }[] = [
+  { label: "Speaks Cypher", sub: "Neo4j · Memgraph" },
+  { label: "Speaks Gremlin", sub: "JanusGraph · Neptune · ArcadeDB" },
+];
+
+/* The two rails on the bottom edge, drawn the same way on purpose. Order is
+   left to right in the SVG and top to bottom on a phone. The models rail sits
+   under the Providers block; the database rail under the graph engine. */
+const RAILS: { title: string; items: { label: string; sub: string }[] }[] = [
+  { title: "Graph databases you choose", items: GRAPH_DBS },
+  { title: "Models you choose", items: MODELS },
+];
+
+/* The one line the two legs exist to make. Kept inside the drawing rather than
+   in a <figcaption>: the caption under this figure was removed on 02-09-2026
+   because it re-narrated the picture and carried build state. This is neither.
+
+   The second half was "You choose which model sees your data." on its own
+   until the database rail arrived; one line now closes both rails, so the
+   picture makes one claim rather than two.
 
    NOT "the model gets the ontology, not your database" — that was the first
    draft and it is false. `nl.explain` (results → prose) sends rows to the
@@ -77,7 +117,8 @@ const MODELS: { label: string; sub: string }[] = [
    exist. Claiming the data never arrives would contradict our own governance
    story. What is true today, and shipping: you pick the provider, and one of
    the choices runs on your own hardware. */
-const MODELS_LINE = "You choose which model sees your data.";
+const CHOOSE_LINE =
+  "You choose which database holds your graph — and which model sees it.";
 
 /* Geometry — one place, so nothing drifts. */
 const SRC_TOP = 74;
@@ -88,10 +129,16 @@ const CON_STEP = 94;
 const CON_H = 80;
 const PORT_L = { x: 368, y: 261 };
 const PORT_R = { x: 752, y: 261 };
-const PORT_B = { x: 560, y: 464 }; // the models port, on the board's bottom edge
 const TAP_L = 262; // where an edge leaves a source chip
 const TAP_R = 858; // where an edge meets a consumer chip
-const RAIL_TOP = 524; // top of the models rail, directly under the board
+const RAIL_TOP = 524; // top of the two rails, directly under the board
+const RAIL_W = 252; // same width as the side columns, so the cards match theirs
+const RAIL_H = 148;
+const RAIL_X = [300, 568]; // left edges; 24px clear of each side column, 16px apart
+const RAIL_CARD_TOP = 552; // the header sits inside the box, above the cards
+const RAIL_CARD_STEP = 60;
+const RAIL_CARD_H = 52; // = SRC_H
+const BOARD_BOTTOM = 464;
 
 const srcY = (i: number) => SRC_TOP + i * SRC_STEP + SRC_H / 2;
 const conY = (i: number) => CON_TOP + i * CON_STEP + CON_H / 2;
@@ -214,20 +261,25 @@ function StackedBoard() {
         ))}
       </Column>
 
-      {/* The models leg reads as the third thing after the board on a phone —
-          the drawing hangs it off the bottom edge, which a single column can't
-          express. The two-headed arrow is what carries "a call, not a feed". */}
+      {/* The two legs read as the third thing after the board on a phone —
+          the drawing hangs them off the bottom edge, which a single column
+          can't express. The two-headed arrow is what carries "a call, not a
+          feed"; drawing both rails the same way is what carries "swappable". */}
       <Arrow dual />
 
-      <Column label="Models you choose">
-        {MODELS.map((m) => (
-          <div key={m.label} className="border border-border bg-card px-3 py-2.5">
-            <p className="text-sm font-semibold">{m.label}</p>
-            <p className="text-xs text-muted-foreground">{m.sub}</p>
-          </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {RAILS.map((r) => (
+          <Column key={r.title} label={r.title}>
+            {r.items.map((m) => (
+              <div key={m.label} className="border border-border bg-card px-3 py-2.5">
+                <p className="text-sm font-semibold">{m.label}</p>
+                <p className="text-xs text-muted-foreground">{m.sub}</p>
+              </div>
+            ))}
+          </Column>
         ))}
-        <p className="pt-1 text-sm font-medium">{MODELS_LINE}</p>
-      </Column>
+      </div>
+      <p className="text-sm font-medium">{CHOOSE_LINE}</p>
     </div>
   );
 }
@@ -262,9 +314,9 @@ export function ConnectServe() {
 
       <div className="hidden overflow-x-auto md:block">
         <svg
-          viewBox="0 0 1120 650"
+          viewBox="0 0 1120 724"
           role="img"
-          aria-label="Six kinds of source on the left — databases, warehouses and lakes, files and documents, business apps, datasets and standards, and anything with an API — each sending one curved edge into a single port on the left of Invana. Invana is drawn as one board: an access bus of Studio, REST, MCP and CLI along the top; Modeller and Explorer; a large central Ontology block holding types, relationships, rules and policies; Agents, Governance, Domains and Providers; Ingestion; and a graph engine speaking Cypher and Gremlin along the bottom. From a single port on its right, one curved edge runs to each consumer: humans, AI agents, MCP clients and your own apps. From a third port on its bottom edge, a single two-headed arrow runs down to the models you choose — running on your own machine with Ollama, or on your own provider account with Anthropic or OpenAI. You choose which model sees your data."
+          aria-label="Six kinds of source on the left — databases, warehouses and lakes, files and documents, business apps, datasets and standards, and anything with an API — each sending one curved edge into a single port on the left of Invana. Invana is drawn as one board: an access bus of Studio, REST, MCP and CLI along the top; Modeller and Explorer; a large central Ontology block holding types, relationships, rules and policies; Agents, Governance, Domains and Providers; Ingestion; and a graph engine speaking Cypher and Gremlin along the bottom. From a single port on its right, one curved edge runs to each consumer: humans, AI agents, MCP clients and your own apps. From two ports on its bottom edge, two two-headed arrows run down to the two things you supply and can swap: the graph database that holds your graph — Neo4j or Memgraph speaking Cypher, JanusGraph, Neptune or ArcadeDB speaking Gremlin — and the models Invana calls, running on your own machine with Ollama or on your own provider account with Anthropic or OpenAI. You choose which database holds your graph, and which model sees it."
           className="block h-auto w-full min-w-200 text-foreground"
         >
           {/* ---------------- left: what you connect ---------------- */}
@@ -385,10 +437,12 @@ export function ConnectServe() {
             Cypher + Gremlin, one client
           </text>
 
-          {/* the three ports */}
+          {/* the four ports: one in, one out, two down */}
           <circle cx={PORT_L.x} cy={PORT_L.y} r={5} fill={PRIMARY} />
           <circle cx={PORT_R.x} cy={PORT_R.y} r={5} fill={PRIMARY} />
-          <circle cx={PORT_B.x} cy={PORT_B.y} r={5} fill={PRIMARY} />
+          {RAIL_X.map((x) => (
+            <circle key={x} cx={x + RAIL_W / 2} cy={BOARD_BOTTOM} r={5} fill={PRIMARY} />
+          ))}
 
           {/* ---------------- edges out: one per consumer ---------------- */}
           {CONSUMERS.map((c, i) => {
@@ -428,51 +482,67 @@ export function ConnectServe() {
             );
           })}
 
-          {/* ---------------- down: the models Invana calls ---------------- */}
-          {/* One edge, two arrowheads, no march. Every other edge on this page
-              streams in one direction; this one asks and is answered. */}
-          <path
-            d={`M${PORT_B.x},474 V${RAIL_TOP - 2}`}
-            fill="none"
-            stroke={PRIMARY}
-            strokeWidth={1.5}
-          />
-          <path
-            d={`M${PORT_B.x - 7},482 L${PORT_B.x},474 L${PORT_B.x + 7},482`}
-            fill="none"
-            stroke={PRIMARY}
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d={`M${PORT_B.x - 7},${RAIL_TOP - 10} L${PORT_B.x},${RAIL_TOP - 2} L${PORT_B.x + 7},${RAIL_TOP - 10}`}
-            fill="none"
-            stroke={PRIMARY}
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          {/* ---------------- down: what Invana calls, and what you can swap ---------------- */}
+          {/* Two legs, each one edge with two arrowheads and no march. Every
+              other edge on this page streams in one direction; these ask and
+              are answered. Same port, same edge, same rail, same card: the
+              picture says "swappable" by drawing both the same way. */}
+          {RAILS.map((r, n) => {
+            const x = RAIL_X[n];
+            const cx = x + RAIL_W / 2;
+            return (
+              <g key={r.title}>
+                <path
+                  d={`M${cx},${BOARD_BOTTOM + 10} V${RAIL_TOP - 2}`}
+                  fill="none"
+                  stroke={PRIMARY}
+                  strokeWidth={1.5}
+                />
+                <path
+                  d={`M${cx - 7},${BOARD_BOTTOM + 18} L${cx},${BOARD_BOTTOM + 10} L${cx + 7},${BOARD_BOTTOM + 18}`}
+                  fill="none"
+                  stroke={PRIMARY}
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d={`M${cx - 7},${RAIL_TOP - 10} L${cx},${RAIL_TOP - 2} L${cx + 7},${RAIL_TOP - 10}`}
+                  fill="none"
+                  stroke={PRIMARY}
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
 
-          <text x={368} y={508} fontSize={10.5} letterSpacing="0.16em" fontWeight={500} fill={SOFT}>
-            MODELS YOU CHOOSE
-          </text>
-          <rect x={368} y={RAIL_TOP} width={384} height={88} fill="none" stroke={BORDER} strokeWidth={1.4} />
+                {/* The header lives inside the box, as the phone Column does —
+                    above it, it sat exactly where the arrow comes down. */}
+                <rect x={x} y={RAIL_TOP} width={RAIL_W} height={RAIL_H} fill="none" stroke={BORDER} strokeWidth={1.4} />
+                <text x={x + 14} y={RAIL_TOP + 17} fontSize={10.5} letterSpacing="0.16em" fontWeight={500} fill={SOFT}>
+                  {r.title.toUpperCase()}
+                </text>
 
-          {MODELS.map((m, i) => (
-            <g key={m.label}>
-              <rect x={384 + i * 180} y={540} width={172} height={56} fill={CARD} stroke={BORDER} strokeWidth={1.2} />
-              <text x={470 + i * 180} y={565} textAnchor="middle" fontSize={12.5} fontWeight={600} fill="currentColor">
-                {m.label}
-              </text>
-              <text x={470 + i * 180} y={583} textAnchor="middle" fontSize={11} fill={SOFT}>
-                {m.sub}
-              </text>
-            </g>
-          ))}
+                {r.items.map((m, i) => {
+                  const y = RAIL_CARD_TOP + i * RAIL_CARD_STEP;
+                  const cy = y + RAIL_CARD_H / 2;
+                  return (
+                    <g key={m.label}>
+                      <rect x={x + 14} y={y} width={224} height={RAIL_CARD_H} fill={CARD} stroke={BORDER} strokeWidth={1.2} />
+                      <text x={cx} y={cy - 3} textAnchor="middle" fontSize={12.5} fontWeight={600} fill="currentColor">
+                        {m.label}
+                      </text>
+                      <text x={cx} y={cy + 15} textAnchor="middle" fontSize={11} fill={SOFT}>
+                        {m.sub}
+                      </text>
+                    </g>
+                  );
+                })}
+              </g>
+            );
+          })}
 
-          <text x={560} y={636} textAnchor="middle" fontSize={12} fontWeight={500} fill="currentColor">
-            {MODELS_LINE}
+          <text x={560} y={706} textAnchor="middle" fontSize={12} fontWeight={500} fill="currentColor">
+            {CHOOSE_LINE}
           </text>
         </svg>
       </div>
