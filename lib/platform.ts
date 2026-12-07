@@ -49,7 +49,6 @@ export interface Feature {
   /** One line, as the Studio sign-in page says it. */
   blurb: string;
   status: Status;
-  points: { lead: string; body: string }[];
 }
 
 /** The five core features, in the README's order and words. */
@@ -61,12 +60,6 @@ export const features: Feature[] = [
     blurb:
       "Worlds and guardrails apply on every read. The assistant proposes; you accept each step.",
     status: "available",
-    points: [
-      { lead: "Worlds", body: "decide which models and types a person or the assistant sees, bounded by a time window, a map area and regions." },
-      { lead: "Guardrails", body: "mask a field as ••• or keep it from ever leaving, targeted by property, wildcard or tag." },
-      { lead: "The same rules on every read:", body: "queries, records, loads and boards." },
-      { lead: "Proposals, not writes:", body: "the assistant proposes, and a person accepts each step." },
-    ],
   },
   {
     id: "graph-database",
@@ -75,11 +68,6 @@ export const features: Feature[] = [
     blurb:
       "Five graph databases, Cypher or Gremlin from one query plan, and your own as a small connector package.",
     status: "available",
-    points: [
-      { lead: "Five databases today:", body: "Neo4j, Memgraph, ArcadeDB, JanusGraph and TinkerGraph." },
-      { lead: "Cypher or Gremlin", body: "(Apache TinkerPop): one query plan compiles to either language." },
-      { lead: "Add your own:", body: "any database that speaks Cypher over Bolt, or Gremlin, is a small connector package on a shared base (TinkerGraph's is 16 lines)." },
-    ],
   },
   {
     id: "ontology-editor",
@@ -88,12 +76,6 @@ export const features: Feature[] = [
     blurb:
       "Drafts, versions and diffs, LinkML · OWL · SHACL · RDF, and conformance that repairs drift.",
     status: "available",
-    points: [
-      { lead: "A full model editor", body: "with drafts, publish, versions and diffs." },
-      { lead: "Import and export", body: "LinkML, OWL, SHACL and RDF." },
-      { lead: "Stitches", body: "join types across models into one global model." },
-      { lead: "Conformance", body: "finds where the data drifts from its model, and repairs it." },
-    ],
   },
   {
     id: "assistant",
@@ -102,13 +84,6 @@ export const features: Feature[] = [
     blurb:
       "Ask in plain words; get a live board of graphs, tables, maps and charts you can trace.",
     status: "available",
-    points: [
-      { lead: "Ask in plain words,", body: "and the assistant builds an interactive board of up to 12 panels." },
-      { lead: "More than a graph:", body: "graph canvas, tables, records, maps, metrics, rankings, bar charts, time series and narrative." },
-      { lead: "Live, not static:", body: "each panel is a live query you can trace." },
-      { lead: "No made-up numbers:", body: "every number in the narrative points at a panel's value." },
-      { lead: "Conversations are kept", body: "and pick up where they left off." },
-    ],
   },
   {
     id: "observability",
@@ -117,12 +92,6 @@ export const features: Feature[] = [
     blurb:
       "Every LLM call, tool call and query traced, with usage per person, connection and model.",
     status: "available",
-    points: [
-      { lead: "Every LLM call, tool call and query", body: "is traced." },
-      { lead: "Each conversation opens as a trace", body: "of its steps, with the tokens in and out." },
-      { lead: "Usage", body: "per person, per connection and per model, refusals and failures included." },
-      { lead: "OpenTelemetry", body: "logs, traces and metrics, with an optional HyperDX profile." },
-    ],
   },
 ];
 

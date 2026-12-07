@@ -20,6 +20,7 @@ redirect off-site (`next.config.mjs`).
 | `README.md` › Run from source, What is running | `app/(marketing)/developers/page.tsx` | the quickstart |
 | `README.md` › Connectors + each `manifest.yaml` | `content/connectors/*.json` | one file per connector |
 | `studio/packages/auth/src/SignInPage.tsx` | `lib/platform.ts` | the tagline and each feature's one-line blurb |
+| `FEATURES` in `@invana/ui` (design-kit; Studio's Welcome wizard draws the same) | `components/marketing/feature-band.tsx` | each feature's three numbered pointers and its example on `/platform` |
 
 The `company/` plan docs (`mvp/08-2026.2/`) and `.knowledge/` are **no longer
 sources** for this site.

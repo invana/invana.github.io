@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Band, PageHead, PageRails, SectionHead } from "@/components/marketing/section";
+import { FeatureBand } from "@/components/marketing/feature-band";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { StatusLegend } from "@/components/marketing/status-legend";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
@@ -45,26 +46,19 @@ export default function PlatformPage() {
 
       {features.map((f) => (
         <Band key={f.id} id={f.id}>
-          <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
-            <div>
-              <div className="flex items-center gap-3">
-                <f.icon aria-hidden className="size-7 text-primary" strokeWidth={1.75} />
-                <StatusChip status={f.status} />
-              </div>
-              <h2 className="mt-4 text-balance text-3xl font-medium tracking-tight">{f.title}</h2>
-              <p className="mt-3 max-w-md text-lg text-muted-foreground">{f.blurb}</p>
-            </div>
-            <ul className="flex flex-col gap-4 lg:pt-2">
-              {f.points.map((p) => (
-                <li key={p.lead} className="flex gap-3">
-                  <Check aria-hidden className="mt-1 size-4 shrink-0 text-primary" />
-                  <p className="text-foreground">
-                    <span className="font-semibold">{p.lead}</span> {p.body}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <FeatureBand
+            id={f.id}
+            header={
+              <>
+                <div className="flex items-center gap-3">
+                  <f.icon aria-hidden className="size-7 text-primary" strokeWidth={1.75} />
+                  <StatusChip status={f.status} />
+                </div>
+                <h2 className="mt-4 text-balance text-3xl font-medium tracking-tight">{f.title}</h2>
+                <p className="mt-3 max-w-md text-lg text-muted-foreground">{f.blurb}</p>
+              </>
+            }
+          />
         </Band>
       ))}
 
