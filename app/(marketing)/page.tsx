@@ -6,6 +6,7 @@ import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { RepoActivity } from "@/components/marketing/repo-activity";
 import { Band, SectionHead } from "@/components/marketing/section";
+import { EcosystemDiagram } from "@/components/marketing/ecosystem-diagram";
 import { BrandMark } from "@/components/connectors/browser";
 import { features, hero, interfaces } from "@/lib/platform";
 import { getConnectors } from "@/lib/connectors";
@@ -122,6 +123,19 @@ export default function Home() {
               </Link>
             </div>
           </FlushGrid>
+        </div>
+      </Band>
+
+      <Band id="how-it-fits">
+        <SectionHead
+          center
+          eyebrow="How it fits together"
+          title="One board between what you run and who asks"
+        >
+          You bring the graph database and the LLMs; Invana governs every read. Every block links to its feature, and every name is a connector that ships today.
+        </SectionHead>
+        <div className="mt-10">
+          <EcosystemDiagram />
         </div>
       </Band>
 

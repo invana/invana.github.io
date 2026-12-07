@@ -70,7 +70,7 @@ Under the hood, Invana is a stack of layers every system you build stands on. Ev
 4. **Audit layer** — What was decided, on what evidence, why
 5. **Reversibility layer** — Undo any automated action
 
-[See the architecture →](/#layers)
+[See the architecture →](/#how-it-fits)
 
 ---
 
