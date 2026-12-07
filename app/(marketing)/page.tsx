@@ -37,14 +37,9 @@ export default function Home() {
       <section className="relative flex min-h-[calc(100svh-3.5rem)] items-center">
         <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:py-12 lg:[@media(max-height:820px)]:py-6">
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-              <p className="border border-dashed border-border px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Open source · under active development
-              </p>
-              <RepoActivity />
-            </div>
+            {/* The title is the first thing read; the status label sits under the CTAs. */}
             {/* Wording is `hero.tagline`; the split only accents the differentiating half. */}
-            <h1 className="mt-6 text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+            <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
               The <span className="text-primary">ontology-governed</span> operating
               system for humans and AI agents.
             </h1>
@@ -56,6 +51,12 @@ export default function Home() {
               <Button asChild size="lg" variant="outline">
                 <Link href="/platform">Explore the platform</Link>
               </Button>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <p className="border border-dashed border-border px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                Open source · under active development
+              </p>
+              <RepoActivity />
             </div>
           </div>
 
