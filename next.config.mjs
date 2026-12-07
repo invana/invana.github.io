@@ -1,3 +1,26 @@
+import fs from "node:fs";
+
+/**
+ * Dev only: `content/connectors/*.json` is read with `fs` at render time, so Next's
+ * module watcher never sees an edit — the page stayed stale, or 500'd on a
+ * half-saved file, until a manual reload. Touching `lib/connectors.ts` when
+ * `content/` changes makes Next recompile it and hot-reload the open page.
+ */
+function watchContent() {
+  if (globalThis.__invanaContentWatch) return;
+  globalThis.__invanaContentWatch = true;
+  let timer;
+  fs.watch("content", { recursive: true }, () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const now = new Date();
+      fs.utimesSync("lib/connectors.ts", now, now);
+    }, 150);
+  });
+}
+
+if (process.argv.includes("dev")) watchContent();
+
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
