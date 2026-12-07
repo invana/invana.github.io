@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ["/platform", 0.9],
       ["/developers", 0.8],
       ["/developers/connectors", 0.8],
-      ["/pricing", 0.8],
       ["/about", 0.5],
       ["/contact", 0.5],
     ] as const

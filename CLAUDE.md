@@ -29,17 +29,25 @@ sources** for this site.
 | Route | What |
 |---|---|
 | `/` | hero, the five core features, Use it your way, Connects to, open source, pilot CTA |
-| `/platform` | each core feature in full, Use it your way, open source vs paid |
+| `/platform` | each core feature in full, Use it your way, the open-source line |
 | `/developers` | hub of developer resources (`lib/developers.ts`) + the quickstart (`#quickstart`) |
 | `/developers/connectors` · `/[slug]` | the connector directory and one page per connector |
-| `/pricing` · `/about` · `/contact` | as named |
+| `/about` · `/contact` | as named; `/contact` is the pilot programme intake |
 
-Header: **Platform · Developers · Company · Pricing**, then the **Get started**
+Header: **Platform · Developers · Company**, then the **Get started**
 CTA (→ `/developers#quickstart`), search, the GitHub star button and the theme
 toggle. The Developers menu, the `/developers` hub, the footer and search all
 read `lib/developers.ts`; list a resource there only once it is live.
 
+The hero's weekly commit and line counts are fetched **live from the visitor's
+browser** on every load (founder, 07-12-2026), never at build:
+`components/marketing/repo-activity.tsx`. It is the site's only third-party call
+from the browser.
+
 ## Vocabulary
+
+- **No Enterprise or paid edition** is mentioned anywhere until it launches
+  (founder, 07-12-2026). `/pricing` was removed and redirects to `/platform`.
 
 - **Connector**, never *integration*: the package that connects Invana to a kind
   of system. A **connection** is one configured instance (Studio › Settings ›
@@ -163,7 +171,7 @@ nothing until a Search Console token is pasted in.
   min-height is a floor, never a cap — phones and tablets stack past it and
   flow, which is the intended behaviour. **No scroll cue at the foot** — one was
   drafted and cut the same night (founder: *"this is not needed"*).
-- **The header rail switches at `lg`, not `md`.** The menus plus Pricing
+- **The header rail switches at `lg`, not `md`.** The menus
   against the CTA and three icons needed ~1000px; at `md` the clusters
   collided and pushed the theme toggle off the right edge of an 830px tablet.
   Tablets get the same sheet as phones (the `Get started` CTA stays visible from

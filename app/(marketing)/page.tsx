@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, GitFork, Github, MessageSquare } from "lucide-rea
 import { Button } from "@/components/dk";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { StatusChip } from "@/components/marketing/status-chip";
+import { RepoActivity } from "@/components/marketing/repo-activity";
 import { Band, SectionHead } from "@/components/marketing/section";
 import { BrandMark } from "@/components/connectors/browser";
 import { features, hero, interfaces } from "@/lib/platform";
@@ -36,9 +37,12 @@ export default function Home() {
       <section className="relative flex min-h-[calc(100svh-3.5rem)] items-center">
         <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:py-12 lg:[@media(max-height:820px)]:py-6">
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <p className="border border-dashed border-border px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              Open source · in beta
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <p className="border border-dashed border-border px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                Open source · under active development
+              </p>
+              <RepoActivity />
+            </div>
             {/* Wording is `hero.tagline`; the split only accents the differentiating half. */}
             <h1 className="mt-6 text-balance text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
               The <span className="text-primary">ontology-governed</span> operating
@@ -106,7 +110,7 @@ export default function Home() {
               <CellCorners />
               <p className="text-sm text-muted-foreground">
                 Every feature is marked from the code, not from the marketing.
-                Invana is open source and in beta.
+                Invana is open source and under active development.
               </p>
               <Link
                 href="/platform"

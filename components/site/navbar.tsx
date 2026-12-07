@@ -57,7 +57,6 @@ const companyEntries: NavEntry[] = [
 /** The Platform menu's side rail; what the menu body does not already show. */
 const platformExplore: NavEntry[] = [
   { href: "/platform", title: "The whole platform" },
-  { href: "/pricing", title: "Pricing" },
   { href: DOCS_URL, title: "Docs ↗" },
   { href: GITHUB_URL, title: "Open source projects ↗" },
   { href: CHANGELOG_URL, title: "Changelog ↗" },
@@ -242,10 +241,6 @@ function MobileNav() {
               ))}
             </MobileSection>
           </Accordion>
-
-          <div className="mt-2 flex flex-col border-t border-border pt-2">
-            <MobileLink entry={{ href: "/pricing", title: "Pricing" }} onNavigate={close} />
-          </div>
         </div>
 
         <div className="shrink-0 space-y-2 border-t border-border p-4">
@@ -266,7 +261,7 @@ function MobileNav() {
 }
 
 /**
- * The site header: Platform · Developers · Company · Pricing on the left; the
+ * The site header: Platform · Developers · Company on the left; the
  * Get started CTA, search, the GitHub star button and the theme toggle on the
  * right. The desktop rail switches on at `lg`; below it, the sheet.
  */
@@ -294,9 +289,6 @@ export function SiteNavbar({
             <PlatformDropdown connectors={connectors} />
             <ListDropdown label="Developers" entries={developerEntries} />
             <ListDropdown label="Company" entries={companyEntries} />
-            <Button variant="ghost" size="sm" asChild>
-              <Link href="/pricing">Pricing</Link>
-            </Button>
           </div>
         </div>
 

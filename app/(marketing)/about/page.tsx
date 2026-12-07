@@ -72,9 +72,7 @@ export default function AboutPage() {
           <p className="text-foreground">
             Founded by Ravi Raja Merugu, and deliberately open source and
             self-hosted: your data never visits us, the code is Apache 2.0, and
-            every safety mechanism ships free. What is paid is what an
-            organisation needs around it — never the software itself, and never
-            a hosted service.
+            every safety mechanism ships free.
           </p>
         </div>
       </Band>

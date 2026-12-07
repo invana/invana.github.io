@@ -5,22 +5,22 @@ import { Band, PageHead, PageRails, SectionHead } from "@/components/marketing/s
 import { StatusChip } from "@/components/marketing/status-chip";
 import { StatusLegend } from "@/components/marketing/status-legend";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
-import { features, interfaces, openPaid } from "@/lib/platform";
+import { features, interfaces, openSource } from "@/lib/platform";
 import { JsonLd } from "@/components/site/json-ld";
 import { pageMetadata, softwareApplicationSchema } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Platform",
   description:
-    "The five core features of Invana — governed access, your graph database with no copy, an ontology editor, the assistant and live boards, LLM observability — each marked as built today, and what is open source versus paid.",
+    "The five core features of Invana — governed access, your graph database with no copy, an ontology editor, the assistant and live boards, LLM observability — each marked as built today. Open source under Apache 2.0, and self-hosted.",
   path: "/platform",
 });
 
-/** The platform: the five core features in full, the ways in, and the open-vs-paid line. */
+/** The platform: the five core features in full, the ways in, and the open-source line. */
 export default function PlatformPage() {
   return (
     <div className="relative">
-      {/* The platform as an entity; only /platform and /pricing declare it. */}
+      {/* The platform as an entity; declared on this page only. */}
       <JsonLd schema={softwareApplicationSchema()} />
       <PageRails />
 
@@ -32,7 +32,7 @@ export default function PlatformPage() {
             Connect your sources, model them, and let people and agents work
             under one set of rules.{" "}
             <span className="text-foreground">
-              Invana is open source and in beta
+              Invana is open source and under active development
             </span>
             , and every feature here is marked as the code stands today.
           </>
@@ -93,22 +93,18 @@ export default function PlatformPage() {
         </Link>
       </Band>
 
-      <Band id="open-paid">
-        <SectionHead eyebrow="Open source, and what is paid" title="Safety is free, scale is paid">
-          {openPaid.licence}
+      <Band id="open-source">
+        <SectionHead eyebrow="Open source" title="The whole platform, Apache 2.0">
+          {openSource.licence}
         </SectionHead>
-        <div className="mt-10 border border-border">
-          {openPaid.rows.map((r) => (
-            <div
-              key={r.label}
-              className="grid gap-x-8 gap-y-1 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[10rem_1fr]"
-            >
-              <p className="font-medium">{r.label}</p>
-              <p className="max-w-2xl text-sm text-foreground">{r.body}</p>
-            </div>
+        <ul className="mt-10 flex max-w-3xl flex-col gap-4">
+          {openSource.points.map((p) => (
+            <li key={p} className="flex gap-3">
+              <Check aria-hidden className="mt-1 size-4 shrink-0 text-primary" />
+              <p className="text-foreground">{p}</p>
+            </li>
           ))}
-        </div>
-        <p className="mt-8 max-w-2xl text-muted-foreground">{openPaid.principle}</p>
+        </ul>
       </Band>
 
       <Band id="cta">

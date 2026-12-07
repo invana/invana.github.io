@@ -43,13 +43,6 @@ const pages: SearchEntry[] = [
     keywords: "install setup quickstart clone docker run from source api cli python",
   },
   {
-    href: "/pricing",
-    title: "Pricing",
-    desc: "Two editions, both self-hosted. The open-source one is free; what Enterprise adds.",
-    group: "Pages",
-    keywords: "cost licence license apache 2.0 open source enterprise sso free editions hosted managed",
-  },
-  {
     href: "/about",
     title: "About",
     desc: "The purpose and the vision because of which we exist.",

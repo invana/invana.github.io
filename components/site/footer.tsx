@@ -13,7 +13,6 @@ export function SiteFooter() {
         </div>
         <FooterCol title="Platform">
           <FooterLink href="/platform">Platform</FooterLink>
-          <FooterLink href="/pricing">Pricing</FooterLink>
         </FooterCol>
         <FooterCol title="Developers">
           <FooterLink href="/developers">Developers</FooterLink>

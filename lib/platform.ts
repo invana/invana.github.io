@@ -9,7 +9,7 @@ import {
 
 /**
  * Platform content: the hero, the five core features, the ways to use Invana,
- * the open-vs-paid line, and the About page's commitments and people.
+ * the open-source line, and the About page's commitments and people.
  *
  * Mirrors two sources in the `invana` repo, and never invents beyond them:
  * `README.md` (Core features, Use it your way) and the Studio sign-in page
@@ -35,7 +35,7 @@ export const hero = {
   description:
     "Decision intelligence on one governed knowledge graph: connect your sources, model them, and let people and agents work under one set of rules.",
   /** The social card's chips. */
-  kickers: ["Open source", "Self-hosted", "Beta"],
+  kickers: ["Open source", "Self-hosted", "Under active development"],
   /** The `<title>`, at most 60 characters. */
   titleTag: "Invana — Ontology-governed OS for humans and AI agents",
   metaDescription:
@@ -134,15 +134,14 @@ export const interfaces: { name: string; what: string; status: Status }[] = [
   { name: "Python", what: "invana.backend is the SDK the API and the CLI are built on.", status: "partial" },
 ];
 
-/** Open source and what is paid; /pricing and /platform. */
-export const openPaid = {
-  licence: "Apache 2.0: the whole platform, not a permissive client library wrapped around a commercial core.",
-  rows: [
-    { label: "Invana — open source", body: "All five core features — governed access, your graph database with no copy, the ontology editor, the assistant and live boards, LLM observability — self-hosted, Apache 2.0, free." },
-    { label: "Invana Enterprise — paid", body: "Everything in the open-source edition, plus the organisation layer: SSO/OIDC · role-based access control · teams and orgs · retention policies · compliance exports · SLA and air-gap support. A licence on the same install, not a fork." },
-    { label: "How it is delivered", body: "Self-hosted, both editions: you run it on your own infrastructure. Or, for Enterprise, we can host and operate it for you." },
+/** The open-source line on /platform. */
+export const openSource = {
+  licence: "Everything on this site is open source and runs on your own infrastructure.",
+  points: [
+    "All five core features — governed access, your graph database with no copy, the ontology editor, the assistant and live boards, LLM observability.",
+    "Every safety feature: worlds, guardrails, proposals instead of writes, and a trace of every LLM and tool call.",
+    "Self-hosted on your own infrastructure, with local LLMs through Ollama or LM Studio if prompts must not leave your network.",
   ],
-  principle: "Safety is free, scale is paid. Nothing that keeps LLMs in bounds is behind a paywall: worlds, guardrails, proposals instead of writes, and a trace of every call ship in the open-source edition. What is paid is what an organisation needs rather than what a deployment needs: who may do what, how long records are kept, what the auditor gets, and who answers the phone.",
 };
 
 export const commitments = [

@@ -59,6 +59,7 @@ const config = {
        * /get-started became the /developers quickstart. Indexed, so they redirect.
        */
       { source: "/get-started", destination: "/developers#quickstart", permanent: true },
+      { source: "/pricing", destination: "/platform#open-source", permanent: true },
       { source: "/solutions", destination: "/platform", permanent: true },
       { source: "/why-invana", destination: "/platform", permanent: true },
       { source: "/blog", destination: "/", permanent: true },
