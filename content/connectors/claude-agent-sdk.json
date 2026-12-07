@@ -1,0 +1,26 @@
+{
+  "slug": "claude-agent-sdk",
+  "name": "Claude Agent SDK",
+  "category": "LLM providers",
+  "status": "supported",
+  "tagline": "Claude through the Claude Code CLI on the engine host, with no tools of its own.",
+  "description": "Use Claude through the Claude Code CLI installed on the engine host. Invana gives it no tools of its own: every tool call goes through Invana's tool registry.",
+  "logo": "/connectors/claude-agent-sdk.svg",
+  "website": "https://code.claude.com/docs/en/agent-sdk",
+  "package": null,
+  "protocol": "claude-agent",
+  "tags": [
+    "claude",
+    "cloud"
+  ],
+  "highlights": [
+    {
+      "title": "Traced.",
+      "body": "Every LLM call is traced, with the tokens in and out, and counted per person, connection and model."
+    },
+    {
+      "title": "Where prompts go.",
+      "body": "This is a hosted API: prompts and the schema it needs leave your network. Where that is not acceptable, use Ollama or LM Studio."
+    }
+  ]
+}

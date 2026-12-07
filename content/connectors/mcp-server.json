@@ -1,0 +1,27 @@
+{
+  "slug": "mcp-server",
+  "name": "Any MCP server",
+  "category": "MCP servers",
+  "status": "supported",
+  "tagline": "Any remote MCP server's tools, over streamable HTTP.",
+  "description": "Point Invana at any remote MCP server and its tools join the assistant's tool registry. Every server below is reached this way.",
+  "logo": "/connectors/mcp-server.svg",
+  "website": "https://modelcontextprotocol.io",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp",
+    "streamable-http"
+  ],
+  "featured": true,
+  "highlights": [
+    {
+      "title": "Allow, Ask or Deny.",
+      "body": "Each tool the server offers is set per tool: run it, ask a person first, or never run it."
+    },
+    {
+      "title": "Traced.",
+      "body": "Every tool call is traced with the conversation it came from."
+    }
+  ]
+}

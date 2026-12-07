@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-square",
+  "name": "Square",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "Square's remote MCP server: payments, orders and catalog.",
+  "description": "Square runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "square",
+  "website": "https://squareup.com",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "Square",
+    "url": "https://squareup.com",
+    "reviewed": false
+  }
+}

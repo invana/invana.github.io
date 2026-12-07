@@ -46,14 +46,7 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
   // Fixed group order, so the palette reads the same way every time rather
   // than in whatever order the index happened to be built.
   const groups = useMemo(() => {
-    const order = [
-      "Pages",
-      "Solutions",
-      "Platform",
-      "Integrations",
-      "Blog",
-      "Elsewhere",
-    ];
+    const order = ["Pages", "Platform", "Connectors", "Developers"];
     return order
       .map((group) => ({
         group,

@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-zapier",
+  "name": "Zapier",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "Zapier's remote MCP server: actions across the apps Zapier connects.",
+  "description": "Zapier runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "zapier",
+  "website": "https://zapier.com",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "Zapier",
+    "url": "https://zapier.com",
+    "reviewed": false
+  }
+}

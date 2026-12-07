@@ -1,0 +1,23 @@
+{
+  "slug": "s3",
+  "name": "S3",
+  "category": "Files",
+  "status": "supported",
+  "tagline": "S3 and S3-compatible stores; CSV, JSON and JSON Lines files as datasets.",
+  "description": "Read CSV, JSON and JSON Lines files from S3, or any S3-compatible store such as MinIO or RustFS, as datasets you load into a graph.",
+  "logo": "/connectors/s3.svg",
+  "website": "https://aws.amazon.com/s3/",
+  "package": null,
+  "protocol": "s3",
+  "tags": [
+    "csv",
+    "json",
+    "jsonl"
+  ],
+  "highlights": [
+    {
+      "title": "Read as datasets.",
+      "body": "Read where it lives: Invana reads it as datasets you load into a graph, and copies nothing out on its own."
+    }
+  ]
+}

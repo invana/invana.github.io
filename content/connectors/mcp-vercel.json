@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-vercel",
+  "name": "Vercel",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "Vercel's remote MCP server: projects, deployments and logs.",
+  "description": "Vercel runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "vercel",
+  "website": "https://vercel.com",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "Vercel",
+    "url": "https://vercel.com",
+    "reviewed": false
+  }
+}

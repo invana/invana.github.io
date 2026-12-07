@@ -1,0 +1,30 @@
+{
+  "slug": "memgraph",
+  "name": "Memgraph",
+  "category": "Graph databases",
+  "status": "supported",
+  "tagline": "Memgraph, the in-memory graph database, over Bolt.",
+  "description": "Connect Invana to Memgraph over Bolt. Invana's query plan compiles to Cypher for it, the same plan it compiles for Neo4j.",
+  "logo": "/connectors/memgraph.png",
+  "website": "https://memgraph.com",
+  "package": "invana-memgraph",
+  "protocol": "cypher",
+  "tags": [
+    "cypher",
+    "bolt"
+  ],
+  "highlights": [
+    {
+      "title": "No copy.",
+      "body": "Your graph stays in the database you run. Invana reads and writes it there."
+    },
+    {
+      "title": "One query plan.",
+      "body": "The same plan compiles to Cypher for this database, so nothing you build is tied to it."
+    },
+    {
+      "title": "Governed on every read.",
+      "body": "Worlds and guardrails apply to every query, record, load and board."
+    }
+  ]
+}

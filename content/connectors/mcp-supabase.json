@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-supabase",
+  "name": "Supabase",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "Supabase's remote MCP server: projects, tables and edge functions.",
+  "description": "Supabase runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "supabase",
+  "website": "https://supabase.com",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "Supabase",
+    "url": "https://supabase.com",
+    "reviewed": false
+  }
+}

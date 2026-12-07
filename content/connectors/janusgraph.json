@@ -1,0 +1,30 @@
+{
+  "slug": "janusgraph",
+  "name": "JanusGraph",
+  "category": "Graph databases",
+  "status": "supported",
+  "tagline": "JanusGraph, a distributed graph database, over Gremlin Server.",
+  "description": "Connect Invana to JanusGraph over Gremlin Server. Invana's query plan compiles to Gremlin for it.",
+  "logo": "/connectors/janusgraph.svg",
+  "website": "https://janusgraph.org",
+  "package": "invana-janusgraph",
+  "protocol": "gremlin",
+  "tags": [
+    "gremlin",
+    "tinkerpop"
+  ],
+  "highlights": [
+    {
+      "title": "No copy.",
+      "body": "Your graph stays in the database you run. Invana reads and writes it there."
+    },
+    {
+      "title": "One query plan.",
+      "body": "The same plan compiles to Gremlin for this database, so nothing you build is tied to it."
+    },
+    {
+      "title": "Governed on every read.",
+      "body": "Worlds and guardrails apply to every query, record, load and board."
+    }
+  ]
+}

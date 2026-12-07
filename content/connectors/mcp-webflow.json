@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-webflow",
+  "name": "Webflow",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "Webflow's remote MCP server: sites, pages and CMS collections.",
+  "description": "Webflow runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "webflow",
+  "website": "https://webflow.com",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "Webflow",
+    "url": "https://webflow.com",
+    "reviewed": false
+  }
+}

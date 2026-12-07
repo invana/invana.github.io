@@ -1,0 +1,21 @@
+{
+  "slug": "postgresql",
+  "name": "PostgreSQL",
+  "category": "SQL databases",
+  "status": "supported",
+  "tagline": "PostgreSQL 14 and later; tables and views as datasets.",
+  "description": "Read PostgreSQL tables and views, and databases that speak its protocol, as datasets you load into a graph.",
+  "logo": "/connectors/postgresql.svg",
+  "website": "https://www.postgresql.org",
+  "package": "invana-postgres",
+  "protocol": "sql",
+  "tags": [
+    "sql"
+  ],
+  "highlights": [
+    {
+      "title": "Read as datasets.",
+      "body": "Read where it lives: Invana reads it as datasets you load into a graph, and copies nothing out on its own."
+    }
+  ]
+}

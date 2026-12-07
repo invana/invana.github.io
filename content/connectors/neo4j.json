@@ -1,0 +1,30 @@
+{
+  "slug": "neo4j",
+  "name": "Neo4j",
+  "category": "Graph databases",
+  "status": "supported",
+  "tagline": "Neo4j 5 and later, over Bolt.",
+  "description": "Connect Invana to the Neo4j you already run. Your graph stays in Neo4j; Invana models it, explores it and asks it questions in Cypher.",
+  "logo": "/connectors/neo4j.png",
+  "website": "https://neo4j.com",
+  "package": "invana-neo4j",
+  "protocol": "cypher",
+  "tags": [
+    "cypher",
+    "bolt"
+  ],
+  "highlights": [
+    {
+      "title": "No copy.",
+      "body": "Your graph stays in the database you run. Invana reads and writes it there."
+    },
+    {
+      "title": "One query plan.",
+      "body": "The same plan compiles to Cypher for this database, so nothing you build is tied to it."
+    },
+    {
+      "title": "Governed on every read.",
+      "body": "Worlds and guardrails apply to every query, record, load and board."
+    }
+  ]
+}

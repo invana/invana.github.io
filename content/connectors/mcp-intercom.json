@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-intercom",
+  "name": "Intercom",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "Intercom's remote MCP server: conversations and contacts.",
+  "description": "Intercom runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "intercom",
+  "website": "https://www.intercom.com",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "Intercom",
+    "url": "https://www.intercom.com",
+    "reviewed": false
+  }
+}

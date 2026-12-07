@@ -1,0 +1,22 @@
+{
+  "slug": "email",
+  "name": "Email",
+  "category": "Tools",
+  "status": "supported",
+  "tagline": "Sends mail over SMTP, and searches and reads it over IMAP, on any mail server.",
+  "description": "Let the assistant send mail over SMTP, and search and read it over IMAP, on any mail server you sign it into.",
+  "logo": "/connectors/email.svg",
+  "website": "https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol",
+  "package": null,
+  "protocol": "smtp",
+  "tags": [
+    "smtp",
+    "imap"
+  ],
+  "highlights": [
+    {
+      "title": "Allow, Ask or Deny.",
+      "body": "Each of its tools is set per tool: run it, ask a person first, or never run it."
+    }
+  ]
+}

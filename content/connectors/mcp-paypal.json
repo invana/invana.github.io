@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-paypal",
+  "name": "PayPal",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "PayPal's remote MCP server: orders, invoices and transactions.",
+  "description": "PayPal runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "paypal",
+  "website": "https://www.paypal.com",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "PayPal",
+    "url": "https://www.paypal.com",
+    "reviewed": false
+  }
+}

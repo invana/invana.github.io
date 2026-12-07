@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-stripe",
+  "name": "Stripe",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "Stripe's remote MCP server: customers, payments and invoices.",
+  "description": "Stripe runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "stripe",
+  "website": "https://stripe.com",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "Stripe",
+    "url": "https://stripe.com",
+    "reviewed": false
+  }
+}

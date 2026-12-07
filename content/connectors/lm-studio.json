@@ -1,0 +1,25 @@
+{
+  "slug": "lm-studio",
+  "name": "LM Studio",
+  "category": "LLM providers",
+  "status": "supported",
+  "tagline": "The LLMs an LM Studio server (0.4 or later) has downloaded, run on your own machine.",
+  "description": "Use the LLMs LM Studio has downloaded, served from your own machine.",
+  "logo": "/connectors/lm-studio.png",
+  "website": "https://lmstudio.ai",
+  "package": null,
+  "protocol": "openai",
+  "tags": [
+    "local"
+  ],
+  "highlights": [
+    {
+      "title": "Traced.",
+      "body": "Every LLM call is traced, with the tokens in and out, and counted per person, connection and model."
+    },
+    {
+      "title": "Where prompts go.",
+      "body": "Runs on your own hardware, so prompts never leave your network."
+    }
+  ]
+}

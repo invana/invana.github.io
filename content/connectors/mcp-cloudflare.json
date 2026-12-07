@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-cloudflare",
+  "name": "Cloudflare",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "Cloudflare's remote MCP server: workers, DNS and observability.",
+  "description": "Cloudflare runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "cloudflare",
+  "website": "https://www.cloudflare.com",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "Cloudflare",
+    "url": "https://www.cloudflare.com",
+    "reviewed": false
+  }
+}

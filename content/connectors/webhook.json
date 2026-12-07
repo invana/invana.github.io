@@ -1,0 +1,21 @@
+{
+  "slug": "webhook",
+  "name": "Webhook",
+  "category": "Tools",
+  "status": "supported",
+  "tagline": "Sends signed events to one URL.",
+  "description": "Send signed events to one URL, so your own systems can act on what happens in Invana.",
+  "logo": "/connectors/webhook.svg",
+  "website": "https://en.wikipedia.org/wiki/Webhook",
+  "package": null,
+  "protocol": "http",
+  "tags": [
+    "http"
+  ],
+  "highlights": [
+    {
+      "title": "Allow, Ask or Deny.",
+      "body": "Each of its tools is set per tool: run it, ask a person first, or never run it."
+    }
+  ]
+}

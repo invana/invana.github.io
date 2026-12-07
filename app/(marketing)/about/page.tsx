@@ -9,8 +9,7 @@ import {
   SectionHead,
 } from "@/components/marketing/section";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
-import { commitments, features6, hero, people } from "@/lib/platform";
-import { domainsWeAreHeadingFor } from "@/lib/solutions";
+import { commitments, features, hero, people } from "@/lib/platform";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,22 +19,19 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
-/**
- * REBUILT 01-09-2026 on Band / SectionHead / FlushGrid.
- *
- * This page used to be constructed entirely by hand and it showed: rounded-xl
- * cards against the site's square ones, py-28/32 bands against Band's py-20/24,
- * a centred max-w-4xl lg:text-6xl hero against every other page's left-aligned
- * sm:text-5xl, and section titles set as styled <p> — so an 822-word page in
- * six sections carried exactly one heading and was a flat wall to a screen
- * reader, to keyboard heading navigation and to search. Visiting it from the
- * Company menu felt like leaving the site.
- *
- * The six-feature strip also restated `features6` word for word — a feature
- * catalogue, on the page about why the company exists, one header click from
- * the real one. It is now six names and the link, and the founder's story gets
- * the room that bought.
- */
+/** The sectors we are heading for, stated as direction, not as customers. */
+const domainsWeAreHeadingFor = [
+  "Financial services",
+  "Healthcare & life sciences",
+  "Manufacturing & supply chain",
+  "Energy & infrastructure",
+  "Commerce & media",
+  "Legal, audit & compliance",
+  "Public sector & research",
+  "Software & security",
+];
+
+/** Why Invana exists: the story, the direction, the commitments and the people it is for. */
 export default function AboutPage() {
   return (
     <div className="relative">
@@ -93,10 +89,6 @@ export default function AboutPage() {
           already run graph data and already answer to a regulator, and grow
           outward from there, in the open.
         </SectionHead>
-        {/* One industry list, derived from the sweep on /solutions rather than
-            a second hand-typed list that disagreed with it — /about named six
-            domains, /solutions sixteen, with different groupings for the same
-            sectors. See `domainsWeAreHeadingFor` in lib/solutions.ts. */}
         <div className="mt-10">
           <FlushGrid columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {domainsWeAreHeadingFor.map((d) => (
@@ -133,20 +125,18 @@ export default function AboutPage() {
 
       {/* What we're building — names and a link, not the catalogue again */}
       <Band id="building">
-        <SectionHead eyebrow="What we’re building" title="Six features on one governed model">
-          Each one defined by the job it does.
-        </SectionHead>
+        <SectionHead eyebrow="What we’re building" title="Five core features on one governed knowledge graph" />
         <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg font-medium">
-          {features6.map((f, i) => (
+          {features.map((f, i) => (
             <span key={f.id} className="flex items-center gap-3">
               {i > 0 && <span className="text-muted-foreground">·</span>}
-              {f.name}
+              {f.title}
             </span>
           ))}
         </p>
         <div className="mt-8">
           <Button asChild variant="outline">
-            <Link href="/platform#features">What each one does →</Link>
+            <Link href="/platform">What each one does →</Link>
           </Button>
         </div>
       </Band>

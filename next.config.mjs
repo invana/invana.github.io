@@ -1,7 +1,3 @@
-import { createMDX } from "fumadocs-mdx/next";
-
-const withMDX = createMDX();
-
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
@@ -58,18 +54,25 @@ const config = {
       { source: "/products", destination: "/platform", permanent: true },
 
       /**
-       * Cypher and Gremlin were directory entries until 02-09-2026, when query
-       * languages became a tag on the databases that speak them rather than
-       * cards of their own (founder: a language is not something you bring).
-       * Both pages were in the sitemap and `/integrations/cypher` was one of
-       * the five `supported` pages, so they redirect to the databases view
-       * where the languages are now surfaced, rather than 404.
+       * Pages removed on 07-12-2026, when the site moved to the README's five
+       * core features: integrations became connectors under /developers, and
+       * /get-started became the /developers quickstart. Indexed, so they redirect.
        */
-      ...["cypher", "gremlin"].map((slug) => ({
-        source: `/integrations/${slug}`,
-        destination: "/integrations?kind=connector&category=databases",
-        permanent: true,
-      })),
+      { source: "/get-started", destination: "/developers#quickstart", permanent: true },
+      { source: "/solutions", destination: "/platform", permanent: true },
+      { source: "/why-invana", destination: "/platform", permanent: true },
+      { source: "/blog", destination: "/", permanent: true },
+      { source: "/blog/:path*", destination: "/", permanent: true },
+      { source: "/integrations", destination: "/developers/connectors", permanent: true },
+      { source: "/integrations/openai", destination: "/developers/connectors/openai-compatible", permanent: true },
+      ...["neo4j", "memgraph", "arcadedb", "janusgraph", "anthropic", "ollama", "lm-studio", "postgresql"].map(
+        (slug) => ({
+          source: `/integrations/${slug}`,
+          destination: `/developers/connectors/${slug}`,
+          permanent: true,
+        })
+      ),
+      { source: "/integrations/:path*", destination: "/developers/connectors", permanent: true },
 
       /**
        * The pre-inversion four product pages (Modeller · Graph Engine · Agents
@@ -82,11 +85,11 @@ const config = {
        */
       ...["modeller", "graph-engine", "agents", "studio"].map((slug) => ({
         source: `/products/${slug}`,
-        destination: "/platform#features",
+        destination: "/platform",
         permanent: true,
       })),
     ];
   },
 };
 
-export default withMDX(config);
+export default config;

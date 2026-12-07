@@ -16,15 +16,15 @@ import { pageMetadata, softwareApplicationSchema } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
-    "Two editions, both self-hosted. Invana is Apache 2.0 and free — all six features, every safety capability. Invana Enterprise adds SSO, RBAC, retention, compliance exports and an SLA, and we can host and operate it for you.",
+    "Two editions, both self-hosted. Invana is Apache 2.0 and free — all five core features, every safety capability. Invana Enterprise adds SSO, RBAC, retention, compliance exports and an SLA, and we can host and operate it for you.",
   path: "/pricing",
 });
 
 const freeIncludes = [
-  "All six features — Ingestion · Modeller · Explorer · Domains · Agents · Governance",
-  "Self-hosted on your infrastructure, fully air-gapped if you need it",
-  "Local AI models supported — nothing has to leave your network",
-  "Every safety capability: the read-only guard, the ledger, approval gates, the kill switch, the agent register",
+  "All five core features — governed access · your graph database, no copy · ontology editor · assistant and live boards · LLM observability",
+  "Self-hosted on your infrastructure",
+  "Local LLMs supported through Ollama and LM Studio — prompts never have to leave your network",
+  "Every safety capability: worlds, guardrails, proposals instead of writes, and a trace of every LLM and tool call",
   "Apache 2.0 — the whole platform, not a permissive client library wrapped around a commercial core",
 ];
 
@@ -144,7 +144,7 @@ export default function PricingPage() {
         <div className="mt-8 border-l-2 border-primary bg-card px-6 py-6 lg:px-8">
           <p className="max-w-3xl text-lg">
             <span className="font-semibold">Safety is free, scale is paid.</span>{" "}
-            Nothing that makes AI safe to run is behind a paywall — a platform
+            Nothing that keeps LLMs in bounds is behind a paywall — a platform
             whose central claim is{" "}
             <em>&ldquo;you can verify this yourself&rdquo;</em> cannot put
             verification behind a purchase order.
@@ -161,7 +161,7 @@ export default function PricingPage() {
         <SectionHead eyebrow="How it is delivered" title="Self-hosted, both editions">
           You run Invana on your own infrastructure, with the model provider you
           choose — including a local one. The free edition is the whole
-          platform, not a trial of it: all six features, every safety
+          platform, not a trial of it: all five core features, every safety
           capability, Apache 2.0.
           If you would rather not run Enterprise yourself, we can host and
           operate it for you.

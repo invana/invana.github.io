@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-notion",
+  "name": "Notion",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "Notion's remote MCP server: pages and databases in a workspace.",
+  "description": "Notion runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "notion",
+  "website": "https://www.notion.so",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "Notion",
+    "url": "https://www.notion.so",
+    "reviewed": false
+  }
+}

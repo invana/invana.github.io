@@ -1,0 +1,26 @@
+{
+  "slug": "anthropic",
+  "name": "Anthropic",
+  "category": "LLM providers",
+  "status": "supported",
+  "tagline": "Claude through the Anthropic API, signed in with an API key.",
+  "description": "Use Claude for the assistant: plain-word questions, live boards and model drafting.",
+  "logo": "/connectors/anthropic.svg",
+  "website": "https://www.anthropic.com",
+  "package": null,
+  "protocol": "anthropic",
+  "tags": [
+    "claude",
+    "cloud"
+  ],
+  "highlights": [
+    {
+      "title": "Traced.",
+      "body": "Every LLM call is traced, with the tokens in and out, and counted per person, connection and model."
+    },
+    {
+      "title": "Where prompts go.",
+      "body": "This is a hosted API: prompts and the schema it needs leave your network. Where that is not acceptable, use Ollama or LM Studio."
+    }
+  ]
+}

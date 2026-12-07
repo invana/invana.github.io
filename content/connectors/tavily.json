@@ -1,0 +1,22 @@
+{
+  "slug": "tavily",
+  "name": "Tavily web search",
+  "category": "Tools",
+  "status": "supported",
+  "tagline": "Web search and page extraction, through Tavily's MCP server.",
+  "description": "Give the assistant web search and page extraction through Tavily's MCP server. Queries leave your network.",
+  "logo": "/connectors/tavily.svg",
+  "website": "https://tavily.com",
+  "package": "invana-tavily",
+  "protocol": "mcp",
+  "tags": [
+    "search",
+    "mcp"
+  ],
+  "highlights": [
+    {
+      "title": "Allow, Ask or Deny.",
+      "body": "Each of its tools is set per tool: run it, ask a person first, or never run it."
+    }
+  ]
+}

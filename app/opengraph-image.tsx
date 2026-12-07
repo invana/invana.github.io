@@ -26,7 +26,7 @@ export const contentType = "image/png";
    "ontology-governed" would be the worst of them, so the breaks are explicit —
    re-set these by hand if `hero.tagline` changes. */
 const HEAD_LINES = [
-  "An ontology-governed",
+  "The ontology-governed",
   "operating system for",
   "humans and AI agents.",
 ];

@@ -1,0 +1,30 @@
+{
+  "slug": "tinkergraph",
+  "name": "TinkerGraph",
+  "category": "Graph databases",
+  "status": "supported",
+  "tagline": "Apache TinkerPop's in-memory graph, behind a Gremlin Server.",
+  "description": "Connect Invana to TinkerGraph behind a Gremlin Server. Its connector is 16 lines on the shared Gremlin base, which makes it the reference for writing your own.",
+  "logo": "/connectors/tinkergraph.png",
+  "website": "https://tinkerpop.apache.org",
+  "package": "invana-tinkergraph",
+  "protocol": "gremlin",
+  "tags": [
+    "gremlin",
+    "tinkerpop"
+  ],
+  "highlights": [
+    {
+      "title": "No copy.",
+      "body": "Your graph stays in the database you run. Invana reads and writes it there."
+    },
+    {
+      "title": "One query plan.",
+      "body": "The same plan compiles to Gremlin for this database, so nothing you build is tied to it."
+    },
+    {
+      "title": "Governed on every read.",
+      "body": "Worlds and guardrails apply to every query, record, load and board."
+    }
+  ]
+}

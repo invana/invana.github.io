@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-github",
+  "name": "GitHub",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "GitHub's remote MCP server: repositories, issues and pull requests.",
+  "description": "GitHub runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "github",
+  "website": "https://github.com",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "GitHub",
+    "url": "https://github.com",
+    "reviewed": false
+  }
+}

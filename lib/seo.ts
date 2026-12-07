@@ -17,10 +17,9 @@
  * | `og:title` / `og:description` | the homepage's, on all 40+ pages | its own |
  * | `og:url` | root only | its own |
  * | `twitter:*` | the homepage's | its own |
- * | RSS discovery | not in `<head>` | `alternates.types` |
  *
  * The canonical is the load-bearing one. The site links
- * `/integrations?category=…` and `/blog?tag=…` itself, and every link shared
+ * `/developers/connectors?category=…` itself, and every link shared
  * from LinkedIn or a newsletter comes back with `?utm_*` — without a canonical
  * each of those is a separate URL competing with the page it came from.
  */
@@ -105,13 +104,6 @@ export function pageMetadata({
     description,
     alternates: {
       canonical: url,
-      // Feed discovery on every page, not only /blog — this is what a reader
-      // adds when they are on the page they liked, not the index.
-      types: {
-        "application/rss+xml": [
-          { url: absoluteUrl("/blog/rss.xml"), title: `${SITE.name} blog` },
-        ],
-      },
     },
     openGraph: {
       type,
@@ -213,7 +205,7 @@ export function softwareApplicationSchema() {
       price: "0",
       priceCurrency: "USD",
       description:
-        "Invana, Apache 2.0 — all six features, self-hosted. Invana Enterprise is a paid licence on the same install.",
+        "Invana, Apache 2.0 — all five core features, self-hosted. Invana Enterprise is a paid licence on the same install.",
     },
   };
 }
@@ -228,31 +220,5 @@ export function breadcrumbSchema(trail: { name: string; path: string }[]) {
       name: item.name,
       item: absoluteUrl(item.path),
     })),
-  };
-}
-
-export function blogPostingSchema(post: {
-  title: string;
-  description?: string;
-  path: string;
-  date: string | Date;
-  authors?: { name: string }[];
-  tags?: string[];
-}) {
-  const published = new Date(post.date).toISOString();
-  return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    url: absoluteUrl(post.path),
-    mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(post.path) },
-    datePublished: published,
-    dateModified: published,
-    keywords: post.tags,
-    author: post.authors?.length
-      ? post.authors.map((a) => ({ "@type": "Person", name: a.name }))
-      : [{ "@type": "Organization", "@id": ORG_ID, name: SITE.name }],
-    publisher: { "@id": ORG_ID },
   };
 }

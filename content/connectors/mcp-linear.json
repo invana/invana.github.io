@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-linear",
+  "name": "Linear",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "Linear's remote MCP server: issues, projects and cycles.",
+  "description": "Linear runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "linear",
+  "website": "https://linear.app",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "Linear",
+    "url": "https://linear.app",
+    "reviewed": false
+  }
+}

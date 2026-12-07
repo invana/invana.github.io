@@ -1,0 +1,22 @@
+{
+  "slug": "timescaledb",
+  "name": "TimescaleDB",
+  "category": "SQL databases",
+  "status": "supported",
+  "tagline": "PostgreSQL with TimescaleDB; hypertables, tables and views as datasets.",
+  "description": "Read TimescaleDB hypertables, tables and views as datasets you load into a graph.",
+  "logo": "/connectors/timescaledb.svg",
+  "website": "https://www.timescale.com",
+  "package": "invana-postgres",
+  "protocol": "sql",
+  "tags": [
+    "sql",
+    "time-series"
+  ],
+  "highlights": [
+    {
+      "title": "Read as datasets.",
+      "body": "Read where it lives: Invana reads it as datasets you load into a graph, and copies nothing out on its own."
+    }
+  ]
+}

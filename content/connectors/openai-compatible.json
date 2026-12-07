@@ -1,0 +1,27 @@
+{
+  "slug": "openai-compatible",
+  "name": "OpenAI-compatible",
+  "category": "LLM providers",
+  "status": "supported",
+  "tagline": "OpenAI, or any server with its chat completions API: vLLM, LocalAI, Ollama's /v1.",
+  "description": "Use OpenAI, or any server that speaks its chat completions API, such as vLLM or LocalAI on your own hardware.",
+  "logo": "/connectors/openai-compatible.svg",
+  "website": "https://platform.openai.com",
+  "package": null,
+  "protocol": "openai",
+  "tags": [
+    "openai",
+    "vllm",
+    "localai"
+  ],
+  "highlights": [
+    {
+      "title": "Traced.",
+      "body": "Every LLM call is traced, with the tokens in and out, and counted per person, connection and model."
+    },
+    {
+      "title": "Where prompts go.",
+      "body": "Whether prompts leave your network depends on where the server runs: OpenAI is hosted, vLLM and LocalAI can run on your own hardware."
+    }
+  ]
+}

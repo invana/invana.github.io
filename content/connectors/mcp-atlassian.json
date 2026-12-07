@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-atlassian",
+  "name": "Atlassian",
+  "category": "MCP servers",
+  "status": "compatible",
+  "tagline": "Atlassian's remote MCP server: Jira issues and Confluence pages.",
+  "description": "Atlassian runs a remote MCP server. Add it as an MCP server connection and its tools join the assistant's tool registry, each set to Allow, Ask or Deny.",
+  "brandIcon": "atlassian",
+  "website": "https://www.atlassian.com",
+  "package": null,
+  "protocol": "mcp",
+  "tags": [
+    "mcp"
+  ],
+  "provenance": {
+    "maintainer": "Atlassian",
+    "url": "https://www.atlassian.com",
+    "reviewed": false
+  }
+}
