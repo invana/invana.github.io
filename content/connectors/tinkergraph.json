@@ -24,7 +24,7 @@
     },
     {
       "title": "Governed on every read.",
-      "body": "Worlds and guardrails apply to every query, record, load and board."
+      "body": "Every read runs in a World, and every agent's call is checked against its policy."
     }
   ]
 }

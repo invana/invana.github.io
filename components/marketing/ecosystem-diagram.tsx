@@ -105,7 +105,7 @@ const BOARD = {
   ],
   core: { label: "Ontology", sub: "types · relationships · rules", extra: "LinkML · OWL · SHACL · RDF" },
   trio: [
-    { label: "Governed access", sub: "worlds · guardrails", href: "/platform#governed-access" },
+    { label: "Governed access", sub: "policies · worlds", href: "/platform#governed-access" },
     { label: "Observability", sub: "every LLM and tool call", href: "/platform#observability" },
   ],
   connections: { label: "Connections", sub: "one package per system" },

@@ -12,9 +12,9 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
-    "@invana/forms": "0.0.19",
-    "@invana/styling": "0.0.19",
-    "@invana/ui": "0.0.19",
+    "@invana/forms": "0.0.42",
+    "@invana/styling": "0.0.42",
+    "@invana/ui": "0.0.42",
     "fumadocs-core": "16.11.4",
     "fumadocs-ui": "16.11.4",
     "lucide-react": "^0.469.0",

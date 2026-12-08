@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, GitFork, Github, MessageSquare } from "lucide-react";
-import { Button } from "@/components/dk";
+import { Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/dk";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { RepoActivity } from "@/components/marketing/repo-activity";
@@ -61,21 +61,34 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Product image: placeholder until the screenshot exists; keep the frame. */}
-          <div className="mx-auto mt-12 w-full max-w-5xl sm:mt-16">
-            <div
-              aria-hidden
-              className="relative flex aspect-video w-full items-center justify-center border border-border bg-card"
-            >
-              <CellCorners />
-              <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                <span className="border border-dashed border-border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em]">
-                  Product image
-                </span>
-                <span className="text-xs">Screenshot coming here</span>
-              </div>
-            </div>
-          </div>
+          {/* Product image: one tab per feature; each frame is a placeholder until its capture exists. */}
+          <Tabs variant="tiles" defaultValue={hero.tabs[0].id} className="mx-auto mt-12 w-full sm:mt-16">
+            <TabsList>
+              {hero.tabs.map((t) => (
+                <TabsTrigger key={t.id} value={t.id}>
+                  <span className="text-base font-semibold">{t.title}</span>
+                  <span className="text-sm text-muted-foreground">{t.line}</span>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            {hero.tabs.map((t) => (
+              <TabsContent key={t.id} value={t.id} className="mt-0">
+                <figure>
+                  {/* The design's frame: 1120×664. Flush under the tabs: the strip's rule is its top edge. */}
+                  <div className="relative flex aspect-[140/83] w-full items-center justify-center border border-t-0 border-border bg-card">
+                    <CellCorners />
+                    <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                      <span className="border border-dashed border-border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em]">
+                        {t.title} · screenshot
+                      </span>
+                      <span className="text-xs">Coming soon</span>
+                    </div>
+                  </div>
+                  <figcaption className="mt-3 text-center text-sm text-muted-foreground">{t.caption}</figcaption>
+                </figure>
+              </TabsContent>
+            ))}
+          </Tabs>
         </div>
       </section>
 

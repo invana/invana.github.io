@@ -40,6 +40,33 @@ export const hero = {
   titleTag: "Invana — Ontology-governed OS for humans and AI agents",
   metaDescription:
     "Open-source, self-hosted decision intelligence on one governed knowledge graph: governed LLM access, your graph database with no copy, an ontology editor, live boards and LLM observability.",
+  /** The product image's tabs under the hero. */
+  tabs: [
+    {
+      id: "model",
+      title: "Model",
+      line: "Your datasets, stitched into one model.",
+      caption: "Define it once. Every dataset, person and agent uses it.",
+    },
+    {
+      id: "ask",
+      title: "Ask",
+      line: "Plain words in, a live board out.",
+      caption: "Every number in the narrative points at a live panel.",
+    },
+    {
+      id: "trust",
+      title: "Trust",
+      line: "Allow, ask or deny every tool an agent can call.",
+      caption: "You decide, tool by tool: Allow, Ask or Deny.",
+    },
+    {
+      id: "privacy",
+      title: "Privacy",
+      line: "You decide what each agent sees, and where it is sent.",
+      caption: "Each agent sees only what its policy allows, and goes only where you send it.",
+    },
+  ],
 };
 
 export interface Feature {
@@ -58,8 +85,8 @@ export const features: Feature[] = [
     title: "Governed access",
     icon: ShieldCheck,
     blurb:
-      "Worlds and guardrails apply on every read. The assistant proposes; you accept each step.",
-    status: "available",
+      "A policy decides what each agent sees and where it may send it, and every call is checked and recorded.",
+    status: "partial",
   },
   {
     id: "graph-database",
@@ -95,6 +122,21 @@ export const features: Feature[] = [
   },
 ];
 
+/** README › Core features › Governed AI access, point by point with its status. */
+export const governance: { name: string; what: string; status: Status }[] = [
+  { name: "A policy for every agent", what: "Per field Hidden, Metadata only, Masked or Readable, plus the files and tools it may use.", status: "available" },
+  { name: "A cap on every destination", what: "Each LLM provider and MCP server gets at most what its cap allows, and the stricter side wins.", status: "available" },
+  { name: "Private or Cloud, decided by the address", what: "Sending more to a Cloud destination needs a fresh sign-in.", status: "available" },
+  { name: "Every call checked before it leaves", what: "Each LLM call and query is a recorded step, each field at its level, each refusal named. Tool and file steps are next.", status: "partial" },
+  { name: "You see what the LLM never saw", what: "An answer says what a policy held back.", status: "available" },
+  { name: "Check access and Activity", what: "What an agent gets where it sends and which side limited it, and what each run sent, refused and used.", status: "partial" },
+  { name: "A signed evidence pack", what: "Policies, history and activity, hashed and signed by your install.", status: "available" },
+  { name: "Approvals", what: "Allow, Ask or Deny each tool an agent can call.", status: "partial" },
+  { name: "Masked values as stand-ins", what: "PERSON_NAME_1 to the LLM, swapped back only for you. Not yet built.", status: "partial" },
+  { name: "Worlds", what: "Named subgraphs of a Graph, bounded by models, types, a time window, a map area and regions.", status: "available" },
+  { name: "Proposals, not writes", what: "The assistant proposes, and a person accepts each step.", status: "available" },
+];
+
 /** README › Use it your way. */
 export const interfaces: { name: string; what: string; status: Status }[] = [
   { name: "Studio", what: "The web app: model, explore and ask.", status: "available" },
@@ -108,7 +150,7 @@ export const openSource = {
   licence: "Everything on this site is open source and runs on your own infrastructure.",
   points: [
     "All five core features — governed access, your graph database with no copy, the ontology editor, the assistant and live boards, LLM observability.",
-    "Every safety feature: worlds, guardrails, proposals instead of writes, and a trace of every LLM and tool call.",
+    "Every safety feature: a policy for every agent and LLM, worlds, proposals instead of writes, and a trace of every LLM and tool call.",
     "Self-hosted on your own infrastructure, with local LLMs through Ollama or LM Studio if prompts must not leave your network.",
   ],
 };

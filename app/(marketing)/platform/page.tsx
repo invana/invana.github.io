@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Band, PageHead, PageRails, SectionHead } from "@/components/marketing/section";
 import { FeatureBand } from "@/components/marketing/feature-band";
 import { StatusChip } from "@/components/marketing/status-chip";
 import { StatusLegend } from "@/components/marketing/status-legend";
 import { FlushGrid, CellCorners } from "@/components/marketing/flush-grid";
-import { features, interfaces, openSource } from "@/lib/platform";
+import { features, governance, interfaces, openSource } from "@/lib/platform";
 import { JsonLd } from "@/components/site/json-ld";
 import { pageMetadata, softwareApplicationSchema } from "@/lib/seo";
 
@@ -45,7 +46,8 @@ export default function PlatformPage() {
       </PageHead>
 
       {features.map((f) => (
-        <Band key={f.id} id={f.id}>
+        <Fragment key={f.id}>
+        <Band id={f.id}>
           <FeatureBand
             id={f.id}
             header={
@@ -60,6 +62,29 @@ export default function PlatformPage() {
             }
           />
         </Band>
+        {f.id === "governed-access" && (
+          <Band id="governance">
+            <SectionHead eyebrow="Governed AI access" title="What every agent may see, and where it may send it">
+              Every LLM call and query passes one gateway. Each agent has a policy, each LLM provider and MCP server
+              has a cap, the stricter wins, and the record of what was sent is yours.
+            </SectionHead>
+            <div className="mt-10">
+              <FlushGrid columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                {governance.map((g) => (
+                  <div key={g.name} className="relative flex flex-col bg-background p-6">
+                    <CellCorners />
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="font-semibold">{g.name}</p>
+                      <StatusChip status={g.status} />
+                    </div>
+                    <p className="pt-2 text-sm text-foreground">{g.what}</p>
+                  </div>
+                ))}
+              </FlushGrid>
+            </div>
+          </Band>
+        )}
+        </Fragment>
       ))}
 
       <Band id="use-it">
